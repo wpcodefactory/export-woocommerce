@@ -1,10 +1,8 @@
 === Export Products, Orders & Customers for WooCommerce ===
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: woocommerce, export
-Requires at least: 5.5
-Tested up to: 7.1
-Requires PHP: 7.4
-Stable tag: 2.4.4
+Tested up to: 7.2
+Stable tag: 2.4.5
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -57,6 +55,11 @@ With this plugin, you can do the following:
 3. Start by visiting plugin settings at "WPFactory > Export".
 
 == Changelog ==
+
+= 2.4.5 - 16/12/2026 =
+* Fix - Security - Path traversal / arbitrary file write in the AJAX export temporary file path validation.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Tested up to: 7.2.
 
 = 2.4.4 - 26/11/2026 =
 * Fix - Tool forms fixed.

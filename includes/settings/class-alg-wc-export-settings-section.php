@@ -2,7 +2,7 @@
 /**
  * Export WooCommerce - Section Settings
  *
- * @version 2.4.2
+ * @version 2.4.5
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Section' ) ) :
 	/**
 	 * Alg_WC_Export_Settings_Section class.
 	 *
-	 * @version 2.4.2
+	 * @version 2.4.5
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Export_Settings_Section {
@@ -111,7 +111,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Section' ) ) :
 		/**
 		 * Validate temporary folder path.
 		 *
-		 * @version 2.4.2
+		 * @version 2.4.5
 		 * @since   2.4.2
 		 *
 		 * @param string $file_path File path to validate.
@@ -121,7 +121,8 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Section' ) ) :
 		public function validate_temp_folder_path( $file_path ) {
 			if (
 				! is_string( $file_path ) ||
-				'' === $file_path
+				'' === $file_path ||
+				false !== strpos( $file_path, "\0" )
 			) {
 				return false;
 			}
@@ -136,8 +137,38 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Section' ) ) :
 			$temp_folder_path = wp_normalize_path( $temp_folder_path );
 			$file_path        = wp_normalize_path( $file_path );
 
-			if ( 0 !== strpos( $file_path, $temp_folder_path ) ) {
+			// `wp_normalize_path()` does not resolve "." or ".." segments, so a string prefix check alone can be bypassed with traversal sequences.
+			if ( preg_match( '#(?:^|/)\.\.(?:/|$)#', $file_path ) ) {
 				return false;
+			}
+
+			$real_temp_folder = realpath( $temp_folder_path );
+			$real_file_dir    = realpath( dirname( $file_path ) );
+
+			if ( false === $real_temp_folder || false === $real_file_dir ) {
+				return false;
+			}
+
+			$real_temp_folder = trailingslashit( wp_normalize_path( $real_temp_folder ) );
+			$real_file_dir    = trailingslashit( wp_normalize_path( $real_file_dir ) );
+
+			if ( 0 !== strpos( $real_file_dir, $real_temp_folder ) ) {
+				return false;
+			}
+
+			// Do not allow writing to an existing directory.
+			if ( is_dir( $file_path ) ) {
+				return false;
+			}
+
+			if ( file_exists( $file_path ) ) {
+				$real_file = realpath( $file_path );
+				if (
+					false === $real_file ||
+					0 !== strpos( trailingslashit( wp_normalize_path( $real_file ) ), $real_temp_folder )
+				) {
+					return false;
+				}
 			}
 
 			return true;
