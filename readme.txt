@@ -57,7 +57,7 @@ With this plugin, you can do the following:
 == Changelog ==
 
 = 2.4.5 - 16/12/2026 =
-* Fix - Security - Path traversal / arbitrary file write in the AJAX export temporary file path validation.
+* Fix - Security - Path traversal / arbitrary file write in the AJAX export temporary file path validation. Thanks to Miloslav Palik for reporting this issue.
 * Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
 * Tested up to: 7.2.
 
