@@ -7,6 +7,7 @@ namespace Composer\Autoload;
 class ComposerStaticInitWPFactoryExportWooCommerce
 {
     public static $files = array (
+        'c9e94061304adc4c944e07a363eaeb28' => __DIR__ . '/..' . '/wpfactory/wpfactory-ai/wpfactory-ai.php',
         'c8d460c769879e4903cad859e3e806fc' => __DIR__ . '/..' . '/wpfactory/wpfactory-cross-selling/src/php/my-plugins/loader.php',
     );
 

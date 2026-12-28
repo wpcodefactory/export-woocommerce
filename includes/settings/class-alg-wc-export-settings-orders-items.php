@@ -2,7 +2,7 @@
 /**
  * Export WooCommerce - Orders Items Section Settings
  *
- * @version 2.4.1
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Orders_Items' ) ) :
 	/**
 	 * Alg_WC_Export_Settings_Orders_Items class.
 	 *
-	 * @version 2.4.1
+	 * @version 3.0.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Export_Settings_Orders_Items extends Alg_WC_Export_Settings_Section {
@@ -25,7 +25,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Orders_Items' ) ) :
 		/**
 		 * Constructor.
 		 *
-		 * @version 1.0.0
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 */
 		public function __construct() {
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Orders_Items' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 2.4.1
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 */
 		public function get_settings() {
@@ -46,20 +46,22 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Orders_Items' ) ) :
 					'title' => __( 'Export Orders Items Options', 'export-woocommerce' ),
 					'type'  => 'title',
 					'id'    => 'alg_export_orders_items_options',
-					'desc'  => (
-						'<p><em>' . alg_wc_export_get_tool_description( $this->id ) . '</em></p>' .
-						'<p>' . alg_wc_export_get_tool_button_html( $this->id ) . '</p>'
-					),
+					'desc'  => alg_wc_export_get_tool_description( $this->id ),
 				),
 				array(
-					'title'    => __( 'Export Orders Items Fields', 'export-woocommerce' ),
-					'desc_tip' => __( 'Hold "Control" key to select multiple fields. Hold "Control + A" to select all fields.', 'export-woocommerce' ),
-					'id'       => 'alg_export_orders_items_fields',
-					'default'  => alg_wc_export()->fields_helper->get_order_items_export_default_fields_ids(),
-					'type'     => 'multiselect',
-					'options'  => alg_wc_export()->fields_helper->get_order_items_export_fields(),
-					'css'      => 'height:300px;min-width:300px;',
+					'title'   => __( 'Export Orders Items Fields', 'export-woocommerce' ),
+					'id'      => 'alg_export_orders_items_fields',
+					'default' => alg_wc_export()->fields_helper->get_order_items_export_default_fields_ids(),
+					'type'    => 'alg_wc_export_fields',
+					'options' => alg_wc_export()->fields_helper->get_order_items_export_fields(),
+					'tool'    => 'orders_items',
 				),
+				array(
+					'id'      => 'alg_export_orders_items_fields_titles',
+					'default' => array(),
+					'type'    => 'alg_wc_export_titles',
+				),
+				$this->get_statuses_setting(),
 				array(
 					'title'             => __( 'Additional Export Orders Items Meta Fields', 'export-woocommerce' ),
 					'desc_tip'          => __( 'Save changes after you change this number.', 'export-woocommerce' ),

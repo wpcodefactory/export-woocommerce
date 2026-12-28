@@ -2,7 +2,7 @@
 /**
  * Export WooCommerce - Customers Section Settings
  *
- * @version 2.4.1
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers' ) ) :
 	/**
 	 * Alg_WC_Export_Settings_Customers class.
 	 *
-	 * @version 2.4.1
+	 * @version 3.0.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Export_Settings_Customers extends Alg_WC_Export_Settings_Section {
@@ -25,7 +25,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers' ) ) :
 		/**
 		 * Constructor.
 		 *
-		 * @version 1.0.0
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 */
 		public function __construct() {
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 2.4.1
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 *
 		 * @todo (dev) add "Additional Export Fields"?
@@ -64,23 +64,20 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers' ) ) :
 					'title' => __( 'Export Customers Options', 'export-woocommerce' ),
 					'type'  => 'title',
 					'id'    => 'alg_wc_export_customers_options',
-					'desc'  => (
-						'<p>' .
-							'<em>' . alg_wc_export_get_tool_description( $this->id ) . '</em>' .
-						'</p>' .
-						'<p>' .
-							alg_wc_export_get_tool_button_html( $this->id ) .
-						'</p>'
-					),
+					'desc'  => alg_wc_export_get_tool_description( $this->id ),
 				),
 				array(
-					'title'    => __( 'Export Customers Fields', 'export-woocommerce' ),
-					'desc_tip' => __( 'Hold "Control" key to select multiple fields. Hold "Control + A" to select all fields.', 'export-woocommerce' ),
-					'id'       => 'alg_export_customers_fields',
-					'default'  => alg_wc_export()->fields_helper->get_customer_export_default_fields_ids(),
-					'type'     => 'multiselect',
-					'options'  => alg_wc_export()->fields_helper->get_customer_export_fields(),
-					'css'      => 'height:300px;min-width:300px;',
+					'title'   => __( 'Export Customers Fields', 'export-woocommerce' ),
+					'id'      => 'alg_export_customers_fields',
+					'default' => alg_wc_export()->fields_helper->get_customer_export_default_fields_ids(),
+					'type'    => 'alg_wc_export_fields',
+					'options' => alg_wc_export()->fields_helper->get_customer_export_fields(),
+					'tool'    => 'customers',
+				),
+				array(
+					'id'      => 'alg_export_customers_fields_titles',
+					'default' => array(),
+					'type'    => 'alg_wc_export_titles',
 				),
 				array(
 					'title'    => __( 'User Roles', 'export-woocommerce' ),

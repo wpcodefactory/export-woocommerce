@@ -2,21 +2,22 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Export Products, Orders & Customers for WooCommerce 2.4.5\n"
+"Project-Id-Version: Export Products, Orders & Customers for WooCommerce 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/export-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T14:36:42+00:00\n"
+"POT-Creation-Date: 2026-12-28T09:02:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: export-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: export-woocommerce.php
-#: includes/class-alg-wc-export.php:264
+#: includes/class-alg-wc-export-admin-pages.php:203
+#: includes/class-alg-wc-export.php:282
 msgid "Export Products, Orders & Customers for WooCommerce"
 msgstr ""
 
@@ -40,953 +41,2248 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/class-alg-wc-export-ajax.php:95
-msgid "File not found."
+#. translators: %s: Number.
+#: includes/class-alg-wc-export-admin-pages.php:170
+#, php-format
+msgid "Making the file: %s%. Please keep this page open."
 msgstr ""
 
-#: includes/class-alg-wc-export-core.php:276
-#: includes/class-alg-wc-export-core.php:277
-#: includes/class-alg-wc-export.php:263
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:109
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:113
-#: includes/settings/class-alg-wc-export-settings-products.php:109
-#: includes/settings/class-alg-wc-export-settings-products.php:113
+#: includes/class-alg-wc-export-admin-pages.php:171
+msgid "The file is ready."
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:172
+msgid "Something went wrong. Please try again, or lower \"Block Size\" in the general settings."
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:173
+msgid "Loading..."
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:174
+msgid "You changed something. Update the preview, or download: your choices are saved first."
+msgstr ""
+
+#. translators: %s: Version number.
+#: includes/class-alg-wc-export-admin-pages.php:207
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:212
+msgid "Documentation"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:213
+msgid "Support"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:216
+msgid "Sections"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:234
+#: includes/class-alg-wc-export-admin-pages.php:235
+#: includes/class-alg-wc-export.php:172
+#: includes/class-alg-wc-export.php:281
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:264
 #: includes/settings/class-alg-wc-settings-export.php:33
 msgid "Export"
 msgstr ""
 
-#: includes/class-alg-wc-export-core.php:299
-#: includes/class-alg-wc-export-core.php:319
+#: includes/class-alg-wc-export-admin-pages.php:334
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-alg-wc-export-core.php:428
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:174
-#: includes/settings/class-alg-wc-export-settings-products.php:234
-msgid "All time"
-msgstr ""
-
-#: includes/class-alg-wc-export-core.php:452
-msgid "Custom:"
-msgstr ""
-
-#: includes/class-alg-wc-export-core.php:457
-msgid "Go"
-msgstr ""
-
-#: includes/class-alg-wc-export-core.php:507
-msgid "Download CSV"
-msgstr ""
-
-#: includes/class-alg-wc-export-core.php:511
-msgid "Download XML"
-msgstr ""
-
-#: includes/class-alg-wc-export-core.php:515
-msgid "Filter by All Fields"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:35
-#: includes/class-alg-wc-export-fields-helper.php:96
-msgid "Customer Nr."
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:36
-#: includes/class-alg-wc-export-fields-helper.php:97
-#: includes/class-alg-wc-export-fields-helper.php:264
-msgid "Customer ID"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:37
-msgid "Customer First Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:38
-msgid "Customer Last Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:39
-#: includes/class-alg-wc-export-fields-helper.php:122
-#: includes/class-alg-wc-export-fields-helper.php:186
-#: includes/class-alg-wc-export-fields-helper.php:276
-msgid "Billing Email"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:40
-#: includes/class-alg-wc-export-fields-helper.php:112
-#: includes/class-alg-wc-export-fields-helper.php:176
-#: includes/class-alg-wc-export-fields-helper.php:266
-msgid "Billing First Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:41
-#: includes/class-alg-wc-export-fields-helper.php:113
-#: includes/class-alg-wc-export-fields-helper.php:177
-#: includes/class-alg-wc-export-fields-helper.php:267
-msgid "Billing Last Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:42
-#: includes/class-alg-wc-export-fields-helper.php:114
-#: includes/class-alg-wc-export-fields-helper.php:178
-#: includes/class-alg-wc-export-fields-helper.php:268
-msgid "Billing Company"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:43
-#: includes/class-alg-wc-export-fields-helper.php:115
-#: includes/class-alg-wc-export-fields-helper.php:179
-#: includes/class-alg-wc-export-fields-helper.php:269
-msgid "Billing Address 1"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:44
-#: includes/class-alg-wc-export-fields-helper.php:116
-#: includes/class-alg-wc-export-fields-helper.php:180
-#: includes/class-alg-wc-export-fields-helper.php:270
-msgid "Billing Address 2"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:45
-#: includes/class-alg-wc-export-fields-helper.php:117
-#: includes/class-alg-wc-export-fields-helper.php:181
-#: includes/class-alg-wc-export-fields-helper.php:271
-msgid "Billing City"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:46
-#: includes/class-alg-wc-export-fields-helper.php:120
-#: includes/class-alg-wc-export-fields-helper.php:182
-#: includes/class-alg-wc-export-fields-helper.php:272
-msgid "Billing State"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:47
-#: includes/class-alg-wc-export-fields-helper.php:118
-#: includes/class-alg-wc-export-fields-helper.php:183
-#: includes/class-alg-wc-export-fields-helper.php:273
-msgid "Billing Postcode"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:48
-#: includes/class-alg-wc-export-fields-helper.php:119
-#: includes/class-alg-wc-export-fields-helper.php:184
-#: includes/class-alg-wc-export-fields-helper.php:274
-msgid "Billing Country"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:49
-#: includes/class-alg-wc-export-fields-helper.php:121
-#: includes/class-alg-wc-export-fields-helper.php:185
-#: includes/class-alg-wc-export-fields-helper.php:275
-msgid "Billing Phone"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:50
-#: includes/class-alg-wc-export-fields-helper.php:123
-#: includes/class-alg-wc-export-fields-helper.php:187
-#: includes/class-alg-wc-export-fields-helper.php:277
-msgid "Shipping First Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:51
-#: includes/class-alg-wc-export-fields-helper.php:124
-#: includes/class-alg-wc-export-fields-helper.php:188
-#: includes/class-alg-wc-export-fields-helper.php:278
-msgid "Shipping Last Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:52
-#: includes/class-alg-wc-export-fields-helper.php:125
-#: includes/class-alg-wc-export-fields-helper.php:189
-#: includes/class-alg-wc-export-fields-helper.php:279
-msgid "Shipping Company"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:53
-#: includes/class-alg-wc-export-fields-helper.php:126
-#: includes/class-alg-wc-export-fields-helper.php:190
-#: includes/class-alg-wc-export-fields-helper.php:280
-msgid "Shipping Address 1"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:54
-#: includes/class-alg-wc-export-fields-helper.php:127
-#: includes/class-alg-wc-export-fields-helper.php:191
-#: includes/class-alg-wc-export-fields-helper.php:281
-msgid "Shipping Address 2"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:55
-#: includes/class-alg-wc-export-fields-helper.php:128
-#: includes/class-alg-wc-export-fields-helper.php:192
-#: includes/class-alg-wc-export-fields-helper.php:282
-msgid "Shipping City"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:56
-#: includes/class-alg-wc-export-fields-helper.php:131
-#: includes/class-alg-wc-export-fields-helper.php:193
-#: includes/class-alg-wc-export-fields-helper.php:283
-msgid "Shipping State"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:57
-#: includes/class-alg-wc-export-fields-helper.php:129
-#: includes/class-alg-wc-export-fields-helper.php:194
-#: includes/class-alg-wc-export-fields-helper.php:284
-msgid "Shipping Postcode"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:58
-#: includes/class-alg-wc-export-fields-helper.php:130
-#: includes/class-alg-wc-export-fields-helper.php:195
-#: includes/class-alg-wc-export-fields-helper.php:285
-msgid "Shipping Country"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:59
-#: includes/class-alg-wc-export-fields-helper.php:106
-#: includes/settings/class-alg-wc-export-settings-customers.php:86
-#: includes/settings/class-alg-wc-export-settings-general.php:183
-msgid "User Roles"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:60
-#: includes/class-alg-wc-export-fields-helper.php:135
-msgid "Last Order Date"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:61
-msgid "First Order Date"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:62
-#: includes/class-alg-wc-export-fields-helper.php:133
-msgid "Total Spent (Lifetime)"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:63
-#: includes/class-alg-wc-export-fields-helper.php:134
-msgid "Order Count (Lifetime)"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:64
-msgid "Total Spent (Period)"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:65
-msgid "Order Count (Period)"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:66
-msgid "Item Count (Period)"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:98
-msgid "Email"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:99
-#: includes/class-alg-wc-export-fields-helper.php:109
-msgid "First Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:100
-#: includes/class-alg-wc-export-fields-helper.php:110
-msgid "Last Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:101
-msgid "Login"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:102
-msgid "Nicename"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:103
-#: includes/class-alg-wc-export-fields-helper.php:360
-msgid "URL"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:104
-msgid "Registered"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:105
-msgid "Display Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:108
-msgid "Nickname"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:111
-#: includes/class-alg-wc-export-fields-helper.php:358
-msgid "Description"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:132
-msgid "Last Update"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:164
-#: includes/class-alg-wc-export-fields-helper.php:250
-msgid "Order ID"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:165
-#: includes/class-alg-wc-export-fields-helper.php:251
-msgid "Order Number"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:166
-#: includes/class-alg-wc-export-fields-helper.php:252
-msgid "Order Status"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:167
-#: includes/class-alg-wc-export-fields-helper.php:253
-msgid "Order Date"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:168
-#: includes/class-alg-wc-export-fields-helper.php:254
-msgid "Order Time"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:169
-#: includes/class-alg-wc-export-fields-helper.php:255
-msgid "Order Item Count"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:170
-#: includes/class-alg-wc-export-fields-helper.php:258
-msgid "Order Currency"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:171
-#: includes/class-alg-wc-export-fields-helper.php:259
-msgid "Order Total"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:172
-#: includes/class-alg-wc-export-fields-helper.php:260
-msgid "Order Total Tax"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:173
-#: includes/class-alg-wc-export-fields-helper.php:261
-msgid "Order Shipping Total"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:174
-#: includes/class-alg-wc-export-fields-helper.php:262
-msgid "Order Payment Method"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:175
-#: includes/class-alg-wc-export-fields-helper.php:263
-msgid "Order Notes"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:197
-msgid "Item Id"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:198
-msgid "Item Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:199
-msgid "Item SKU"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:200
-#: includes/settings/class-alg-wc-export-settings-general.php:155
-msgid "Item Product Input Fields"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:201
-#: includes/settings/class-alg-wc-export-settings-general.php:157
-msgid "Item Meta"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:202
-#: includes/settings/class-alg-wc-export-settings-general.php:158
-msgid "Item Variation Meta"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:203
-msgid "Item Quantity"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:204
-msgid "Item Tax Class"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:205
-msgid "Item Product ID"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:206
-msgid "Item Variation ID"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:207
-msgid "Item Line Subtotal"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:208
-msgid "Item Line Total"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:209
-msgid "Item Line Subtotal Tax"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:210
-msgid "Item Line Tax"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:211
-msgid "Item Line Subtotal Plus Tax"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:212
-msgid "Item Line Total Plus Tax"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:213
-#: includes/class-alg-wc-export-fields-helper.php:286
-#: includes/settings/class-alg-wc-export-settings-general.php:130
-msgid "Backend Order Notes"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:256
-#: includes/settings/class-alg-wc-export-settings-general.php:131
-#: includes/settings/class-alg-wc-export-settings-general.php:159
-msgid "Order Items"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:257
-#: includes/settings/class-alg-wc-export-settings-general.php:129
-#: includes/settings/class-alg-wc-export-settings-general.php:156
-msgid "Order Product Input Fields"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:265
-msgid "Shipping Method"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:344
-msgid "Product ID"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:345
-msgid "Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:346
-msgid "SKU"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:347
-#: includes/settings/class-alg-wc-export-settings-general.php:208
-msgid "Total Stock"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:348
-#: includes/settings/class-alg-wc-export-settings-general.php:207
-msgid "Stock Quantity"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:349
-#: includes/settings/class-alg-wc-export-settings-general.php:209
-msgid "Regular Price"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:350
-#: includes/settings/class-alg-wc-export-settings-general.php:210
-msgid "Sale Price"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:351
-#: includes/settings/class-alg-wc-export-settings-general.php:211
-msgid "Price"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:352
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:96
-msgid "Type"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:353
-#: includes/settings/class-alg-wc-export-settings-general.php:212
-msgid "Variation Attributes"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:354
-msgid "Product Attributes"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:355
-msgid "Image URL"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:356
-msgid "Gallery Image URLs"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:357
-msgid "Short Description"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:359
-msgid "Status"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:361
-msgid "Grouped Product SKUs"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:362
-msgid "Shipping Class"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:363
-msgid "Shipping Class ID"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:364
-msgid "Width"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:365
-msgid "Length"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:366
-msgid "Height"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:367
-msgid "Weight"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:368
-msgid "Downloadable"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:369
-msgid "Virtual"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:370
-msgid "Sold Individually"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:371
-msgid "Tax Status"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:372
-msgid "Tax Class"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:373
-msgid "Manage Stock"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:374
-msgid "Stock Status"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:375
-msgid "Backorders"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:376
-msgid "Featured"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:377
-msgid "Visibility"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:378
-msgid "Price Including Tax"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:379
-msgid "Price Excluding Tax"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:380
-msgid "Display Price"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:381
-msgid "Average Rating"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:382
-msgid "Rating Count"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:383
-msgid "Review Count"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:384
-msgid "Categories"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:385
-msgid "Tags"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:386
-msgid "Dimensions"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:387
-msgid "Formatted Name"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:388
-msgid "Availability"
-msgstr ""
-
-#: includes/class-alg-wc-export-fields-helper.php:389
-msgid "Availability Class"
-msgstr ""
-
-#: includes/class-alg-wc-export.php:161
+#: includes/class-alg-wc-export-admin-pages.php:346
+#: includes/class-alg-wc-export.php:168
 msgid "Settings"
 msgstr ""
 
-#: includes/class-alg-wc-export.php:165
-msgid "Tools"
+#: includes/class-alg-wc-export-admin-pages.php:401
+#: includes/functions/alg-wc-export-functions.php:156
+msgid "Open"
 msgstr ""
 
-#: includes/class-alg-wc-export.php:170
+#: includes/class-alg-wc-export-admin-pages.php:403
+msgid "Wizard"
+msgstr ""
+
+#. translators: %s: Number of fields.
+#: includes/class-alg-wc-export-admin-pages.php:477
+#, php-format
+msgid "Chosen fields: %s. Drag to change the order, type to rename a column."
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:480
+msgid "All"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:481
+msgid "None"
+msgstr ""
+
+#. translators: %s: Field name.
+#: includes/class-alg-wc-export-admin-pages.php:493
+#, php-format
+msgid "Column title for %s"
+msgstr ""
+
+#. translators: %s: Field name.
+#: includes/class-alg-wc-export-admin-pages.php:496
+#, php-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: Field name.
+#: includes/class-alg-wc-export-admin-pages.php:498
+#, php-format
+msgid "Move %s down"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:529
+msgid "Automatic exports, every hour, day, week or month"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:530
+msgid "Send files by email, SFTP, FTP or webhook"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:531
+msgid "Invoice files for Xero and QuickBooks, and a tax summary"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:532
+msgid "One file for each supplier, category, brand or country"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:533
+msgid "A live link for Google Sheets and Excel"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:534
+msgid "Excel files (XLSX)"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:537
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:539
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:553
+msgid "Saved and Automatic Exports"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:553
+msgid "Every hour, day, week or month, or when an order gets a status. Sent by email, SFTP, FTP or webhook, with one file for each supplier if you like."
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:554
+msgid "Xero, QuickBooks and Tax Summary"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:554
+msgid "Invoice files for your accounting program, and the tax of each month by rate and country."
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:555
+msgid "Live Link for Google Sheets and Excel"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:555
+msgid "A sheet that reads fresh data from your store by itself."
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:560
+msgid "Pro"
+msgstr ""
+
+#: includes/class-alg-wc-export-admin-pages.php:582
+msgid "Nothing to export with these filters."
+msgstr ""
+
+#. translators: %s: Number of rows.
+#: includes/class-alg-wc-export-admin-pages.php:587
+#, php-format
+msgid "%s row."
+msgid_plural "%s rows."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %1$s: Number of rows on the screen, %2$s: Number of all rows.
+#: includes/class-alg-wc-export-admin-pages.php:590
+#, php-format
+msgid "Showing %1$s of %2$s rows. The file has all of them."
+msgstr ""
+
+#. translators: %s: Number of rows on the screen.
+#: includes/class-alg-wc-export-admin-pages.php:593
+#, php-format
+msgid "Showing the first %s rows. The file has all of them."
+msgstr ""
+
+#. translators: %s: Order statuses.
+#: includes/class-alg-wc-export-admin-pages.php:613
+#, php-format
+msgid "Only orders with status: %s."
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:79
+msgid "Export Products, Orders & Customers"
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:124
+msgid "Describe the export you need"
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:134
+msgid "For example: completed orders of last month with the customer name, email, total and tax"
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:137
+msgid "Fill the form with AI"
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:139
+msgid "Turn on AI"
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:141
+msgid "The AI gets your text and the names of the fields, never your orders or customers. About 1 credit. You check the form before anything is saved."
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:164
+#: includes/class-alg-wc-export-tool-page.php:270
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:483
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:90
+#: includes/settings/class-alg-wc-export-settings-products.php:150
+msgid "All time"
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:322
+msgid "AI is not turned on. Connect this site on WPFactory > AI Credits."
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:345
+msgid "The AI did not understand this. Please say which data you need, for example orders or products, and which columns."
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:411
+msgid "Please describe the export first."
+msgstr ""
+
+#. translators: %s: Text of the AI.
+#: includes/class-alg-wc-export-ai.php:464
+#, php-format
+msgid "Not filled: %s"
+msgstr ""
+
+#: includes/class-alg-wc-export-ai.php:507
+msgid "The AI filled the fields and filters below. Check them, then download. Your choices are saved for this export."
+msgstr ""
+
+#: includes/class-alg-wc-export-ajax.php:55
+msgid "This page is too old. Please reload it and try again."
+msgstr ""
+
+#: includes/class-alg-wc-export-ajax.php:71
+#: includes/class-alg-wc-export-job.php:85
+msgid "Unknown export."
+msgstr ""
+
+#: includes/class-alg-wc-export-ajax.php:145
+msgid "The export was not found. Please start again."
+msgstr ""
+
+#: includes/class-alg-wc-export-ajax.php:192
+msgid "File not found. Please export again."
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:85
+#: includes/class-alg-wc-export-fields-helper.php:149
+msgid "Customer Nr."
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:86
+#: includes/class-alg-wc-export-fields-helper.php:150
+#: includes/class-alg-wc-export-fields-helper.php:344
+msgid "Customer ID"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:87
+msgid "Customer First Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:88
+msgid "Customer Last Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:89
+#: includes/class-alg-wc-export-fields-helper.php:175
+#: includes/class-alg-wc-export-fields-helper.php:252
+#: includes/class-alg-wc-export-fields-helper.php:356
+msgid "Billing Email"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:90
+#: includes/class-alg-wc-export-fields-helper.php:165
+#: includes/class-alg-wc-export-fields-helper.php:242
+#: includes/class-alg-wc-export-fields-helper.php:346
+msgid "Billing First Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:91
+#: includes/class-alg-wc-export-fields-helper.php:166
+#: includes/class-alg-wc-export-fields-helper.php:243
+#: includes/class-alg-wc-export-fields-helper.php:347
+msgid "Billing Last Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:92
+#: includes/class-alg-wc-export-fields-helper.php:167
+#: includes/class-alg-wc-export-fields-helper.php:244
+#: includes/class-alg-wc-export-fields-helper.php:348
+msgid "Billing Company"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:93
+#: includes/class-alg-wc-export-fields-helper.php:168
+#: includes/class-alg-wc-export-fields-helper.php:245
+#: includes/class-alg-wc-export-fields-helper.php:349
+msgid "Billing Address 1"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:94
+#: includes/class-alg-wc-export-fields-helper.php:169
+#: includes/class-alg-wc-export-fields-helper.php:246
+#: includes/class-alg-wc-export-fields-helper.php:350
+msgid "Billing Address 2"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:95
+#: includes/class-alg-wc-export-fields-helper.php:170
+#: includes/class-alg-wc-export-fields-helper.php:247
+#: includes/class-alg-wc-export-fields-helper.php:351
+msgid "Billing City"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:96
+#: includes/class-alg-wc-export-fields-helper.php:173
+#: includes/class-alg-wc-export-fields-helper.php:248
+#: includes/class-alg-wc-export-fields-helper.php:352
+msgid "Billing State"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:97
+#: includes/class-alg-wc-export-fields-helper.php:171
+#: includes/class-alg-wc-export-fields-helper.php:249
+#: includes/class-alg-wc-export-fields-helper.php:353
+msgid "Billing Postcode"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:98
+#: includes/class-alg-wc-export-fields-helper.php:172
+#: includes/class-alg-wc-export-fields-helper.php:250
+#: includes/class-alg-wc-export-fields-helper.php:354
+msgid "Billing Country"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:99
+#: includes/class-alg-wc-export-fields-helper.php:174
+#: includes/class-alg-wc-export-fields-helper.php:251
+#: includes/class-alg-wc-export-fields-helper.php:355
+msgid "Billing Phone"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:100
+#: includes/class-alg-wc-export-fields-helper.php:176
+#: includes/class-alg-wc-export-fields-helper.php:253
+#: includes/class-alg-wc-export-fields-helper.php:357
+msgid "Shipping First Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:101
+#: includes/class-alg-wc-export-fields-helper.php:177
+#: includes/class-alg-wc-export-fields-helper.php:254
+#: includes/class-alg-wc-export-fields-helper.php:358
+msgid "Shipping Last Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:102
+#: includes/class-alg-wc-export-fields-helper.php:178
+#: includes/class-alg-wc-export-fields-helper.php:255
+#: includes/class-alg-wc-export-fields-helper.php:359
+msgid "Shipping Company"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:103
+#: includes/class-alg-wc-export-fields-helper.php:179
+#: includes/class-alg-wc-export-fields-helper.php:256
+#: includes/class-alg-wc-export-fields-helper.php:360
+msgid "Shipping Address 1"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:104
+#: includes/class-alg-wc-export-fields-helper.php:180
+#: includes/class-alg-wc-export-fields-helper.php:257
+#: includes/class-alg-wc-export-fields-helper.php:361
+msgid "Shipping Address 2"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:105
+#: includes/class-alg-wc-export-fields-helper.php:181
+#: includes/class-alg-wc-export-fields-helper.php:258
+#: includes/class-alg-wc-export-fields-helper.php:362
+msgid "Shipping City"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:106
+#: includes/class-alg-wc-export-fields-helper.php:184
+#: includes/class-alg-wc-export-fields-helper.php:259
+#: includes/class-alg-wc-export-fields-helper.php:363
+msgid "Shipping State"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:107
+#: includes/class-alg-wc-export-fields-helper.php:182
+#: includes/class-alg-wc-export-fields-helper.php:260
+#: includes/class-alg-wc-export-fields-helper.php:364
+msgid "Shipping Postcode"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:108
+#: includes/class-alg-wc-export-fields-helper.php:183
+#: includes/class-alg-wc-export-fields-helper.php:261
+#: includes/class-alg-wc-export-fields-helper.php:365
+msgid "Shipping Country"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:109
+#: includes/class-alg-wc-export-fields-helper.php:159
+#: includes/settings/class-alg-wc-export-settings-customers.php:83
+#: includes/settings/class-alg-wc-export-settings-general.php:206
+msgid "User Roles"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:110
+#: includes/class-alg-wc-export-fields-helper.php:188
+msgid "Last Order Date"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:111
+msgid "First Order Date"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:112
+#: includes/class-alg-wc-export-fields-helper.php:186
+msgid "Total Spent (Lifetime)"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:113
+#: includes/class-alg-wc-export-fields-helper.php:187
+msgid "Order Count (Lifetime)"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:114
+msgid "Total Spent (Period)"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:115
+msgid "Order Count (Period)"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:116
+msgid "Item Count (Period)"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:151
+msgid "Email"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:152
+#: includes/class-alg-wc-export-fields-helper.php:162
+msgid "First Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:153
+#: includes/class-alg-wc-export-fields-helper.php:163
+msgid "Last Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:154
+msgid "Login"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:155
+msgid "Nicename"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:156
+#: includes/class-alg-wc-export-fields-helper.php:443
+msgid "URL"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:157
+msgid "Registered"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:158
+msgid "Display Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:161
+msgid "Nickname"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:164
+#: includes/class-alg-wc-export-fields-helper.php:441
+msgid "Description"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:185
+msgid "Last Update"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:220
+#: includes/class-alg-wc-export-fields-helper.php:319
+msgid "Order ID"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:221
+#: includes/class-alg-wc-export-fields-helper.php:320
+msgid "Order Number"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:222
+#: includes/class-alg-wc-export-fields-helper.php:321
+msgid "Order Status"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:223
+#: includes/class-alg-wc-export-fields-helper.php:322
+msgid "Order Date"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:224
+#: includes/class-alg-wc-export-fields-helper.php:323
+msgid "Order Time"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:225
+#: includes/class-alg-wc-export-fields-helper.php:324
+msgid "Order Item Count"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:226
+#: includes/class-alg-wc-export-fields-helper.php:328
+msgid "Order Currency"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:227
+#: includes/class-alg-wc-export-fields-helper.php:329
+msgid "Order Total"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:228
+#: includes/class-alg-wc-export-fields-helper.php:330
+msgid "Order Total Tax"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:229
+#: includes/class-alg-wc-export-fields-helper.php:331
+msgid "Order Shipping Total"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:230
+#: includes/class-alg-wc-export-fields-helper.php:332
+msgid "Order Payment Method"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:231
+#: includes/class-alg-wc-export-fields-helper.php:333
+msgid "Order Notes"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:232
+#: includes/class-alg-wc-export-fields-helper.php:334
+msgid "Order Date Paid"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:233
+#: includes/class-alg-wc-export-fields-helper.php:335
+msgid "Order Date Completed"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:234
+#: includes/class-alg-wc-export-fields-helper.php:336
+msgid "Order Tax by Rate"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:235
+#: includes/class-alg-wc-export-fields-helper.php:337
+msgid "Order Shipping Tax"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:236
+#: includes/class-alg-wc-export-fields-helper.php:338
+msgid "Order Discount"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:237
+#: includes/class-alg-wc-export-fields-helper.php:339
+msgid "Order Coupons"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:238
+#: includes/class-alg-wc-export-fields-helper.php:340
+msgid "Order Fees"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:239
+#: includes/class-alg-wc-export-fields-helper.php:341
+msgid "Order Refunded"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:240
+#: includes/class-alg-wc-export-fields-helper.php:342
+msgid "Order Total after Refunds"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:241
+#: includes/class-alg-wc-export-fields-helper.php:343
+msgid "Transaction ID"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:263
+msgid "Item Id"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:264
+msgid "Item Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:265
+msgid "Item SKU"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:266
+#: includes/settings/class-alg-wc-export-settings-general.php:178
+msgid "Item Product Input Fields"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:267
+#: includes/settings/class-alg-wc-export-settings-general.php:180
+msgid "Item Meta"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:268
+#: includes/settings/class-alg-wc-export-settings-general.php:181
+msgid "Item Variation Meta"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:269
+msgid "Item Quantity"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:270
+msgid "Item Tax Class"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:271
+msgid "Item Product ID"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:272
+msgid "Item Variation ID"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:273
+msgid "Item Line Subtotal"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:274
+msgid "Item Line Total"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:275
+msgid "Item Line Subtotal Tax"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:276
+msgid "Item Line Tax"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:277
+msgid "Item Line Subtotal Plus Tax"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:278
+msgid "Item Line Total Plus Tax"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:279
+#: includes/class-alg-wc-export-fields-helper.php:366
+#: includes/settings/class-alg-wc-export-settings-general.php:153
+msgid "Backend Order Notes"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:325
+#: includes/settings/class-alg-wc-export-settings-general.php:154
+#: includes/settings/class-alg-wc-export-settings-general.php:182
+msgid "Order Items"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:326
+msgid "Order Items with Quantity"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:327
+#: includes/settings/class-alg-wc-export-settings-general.php:152
+#: includes/settings/class-alg-wc-export-settings-general.php:179
+msgid "Order Product Input Fields"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:345
+msgid "Shipping Method"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:427
+msgid "Product ID"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:428
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:504
+msgid "Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:429
+msgid "SKU"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:430
+#: includes/settings/class-alg-wc-export-settings-general.php:231
+msgid "Total Stock"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:431
+#: includes/settings/class-alg-wc-export-settings-general.php:230
+msgid "Stock Quantity"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:432
+#: includes/settings/class-alg-wc-export-settings-general.php:232
+msgid "Regular Price"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:433
+#: includes/settings/class-alg-wc-export-settings-general.php:233
+msgid "Sale Price"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:434
+#: includes/settings/class-alg-wc-export-settings-general.php:234
+msgid "Price"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:435
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:98
+msgid "Type"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:436
+#: includes/settings/class-alg-wc-export-settings-general.php:235
+msgid "Variation Attributes"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:437
+msgid "Product Attributes"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:438
+msgid "Image URL"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:439
+msgid "Gallery Image URLs"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:440
+msgid "Short Description"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:442
+msgid "Status"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:444
+msgid "Grouped Product SKUs"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:445
+msgid "Shipping Class"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:446
+msgid "Shipping Class ID"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:447
+msgid "Width"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:448
+msgid "Length"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:449
+msgid "Height"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:450
+msgid "Weight"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:451
+msgid "Downloadable"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:452
+msgid "Virtual"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:453
+msgid "Sold Individually"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:454
+msgid "Tax Status"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:455
+msgid "Tax Class"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:456
+msgid "Manage Stock"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:457
+msgid "Stock Status"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:458
+msgid "Backorders"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:459
+msgid "Featured"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:460
+msgid "Visibility"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:461
+msgid "Price Including Tax"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:462
+msgid "Price Excluding Tax"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:463
+msgid "Display Price"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:464
+msgid "Average Rating"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:465
+msgid "Rating Count"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:466
+msgid "Review Count"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:467
+msgid "Categories"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:468
+msgid "Tags"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:469
+msgid "Dimensions"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:470
+msgid "Formatted Name"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:471
+msgid "Availability"
+msgstr ""
+
+#: includes/class-alg-wc-export-fields-helper.php:472
+msgid "Availability Class"
+msgstr ""
+
+#: includes/class-alg-wc-export-job.php:56
+msgid "Download CSV"
+msgstr ""
+
+#: includes/class-alg-wc-export-job.php:61
+msgid "Download XML"
+msgstr ""
+
+#: includes/class-alg-wc-export-job.php:105
+msgid "The export file cannot be saved: the uploads folder is not writable."
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:224
+msgid "Columns from Meta Fields"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:227
+msgid "When You Open This Page"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:228
+msgid "The dates and the file type that are chosen at the start. The dates are also used by links and programs that load this file without dates."
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:272
+msgid "Your default dates"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:274
+msgid "Custom dates"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:278
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:564
+msgid "Dates"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:285
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:111
+#: includes/settings/class-alg-wc-export-settings-products.php:171
+msgid "From"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:286
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:636
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:120
+#: includes/settings/class-alg-wc-export-settings-products.php:180
+msgid "To"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:287
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:571
+msgid "Only rows with this text"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:346
+msgid "Choose the columns"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:347
+msgid "Choose the rows"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:348
+msgid "Check and download"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:360
+msgid "Close Wizard"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:360
+msgid "Open Wizard"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:386
+msgid "More settings of this export"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:401
+msgid "Preview"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:417
+msgid "More options"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:422
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:780
+msgid "Back"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:423
+msgid "Next"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:424
+msgid "Save and Update Preview"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:424
+msgid "Update Preview"
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:476
+msgid "The settings of this export have been reset."
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:477
+msgid "Saved. The preview and the file use your choices, also next time."
+msgstr ""
+
+#: includes/class-alg-wc-export.php:177
 msgid "Go Pro"
 msgstr ""
 
-#: includes/class-alg-wc-export.php:175
+#: includes/class-alg-wc-export.php:182
 msgid "Review Us"
 msgstr ""
 
-#: includes/exporters/class-alg-wc-export-products-exporter.php:194
+#: includes/exporters/class-alg-wc-export-products-exporter.php:175
 msgid "Parent SKU"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:26
+#: includes/functions/alg-wc-export-functions-data.php:493
+msgid "Your user role cannot download export files. An administrator can allow it in the export settings: General > User Capability."
+msgstr ""
+
+#: includes/functions/alg-wc-export-functions-ranges.php:42
 msgid "Year"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:31
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:176
-#: includes/settings/class-alg-wc-export-settings-products.php:236
+#: includes/functions/alg-wc-export-functions-ranges.php:47
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:92
+#: includes/settings/class-alg-wc-export-settings-products.php:152
 msgid "Last month"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:36
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:177
-#: includes/settings/class-alg-wc-export-settings-products.php:237
+#: includes/functions/alg-wc-export-functions-ranges.php:52
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:93
+#: includes/settings/class-alg-wc-export-settings-products.php:153
 msgid "This month"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:41
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:178
-#: includes/settings/class-alg-wc-export-settings-products.php:238
+#: includes/functions/alg-wc-export-functions-ranges.php:57
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:94
+#: includes/settings/class-alg-wc-export-settings-products.php:154
 msgid "Last 7 days"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:61
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:179
-#: includes/settings/class-alg-wc-export-settings-products.php:239
+#: includes/functions/alg-wc-export-functions-ranges.php:75
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:95
+#: includes/settings/class-alg-wc-export-settings-products.php:155
 msgid "Last 14 days"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:66
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:180
-#: includes/settings/class-alg-wc-export-settings-products.php:240
+#: includes/functions/alg-wc-export-functions-ranges.php:80
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:96
+#: includes/settings/class-alg-wc-export-settings-products.php:156
 msgid "Last 30 days"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:71
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:181
-#: includes/settings/class-alg-wc-export-settings-products.php:241
+#: includes/functions/alg-wc-export-functions-ranges.php:85
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:97
+#: includes/settings/class-alg-wc-export-settings-products.php:157
 msgid "Last 3 months"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:76
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:182
-#: includes/settings/class-alg-wc-export-settings-products.php:242
+#: includes/functions/alg-wc-export-functions-ranges.php:90
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:98
+#: includes/settings/class-alg-wc-export-settings-products.php:158
 msgid "Last 6 months"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:81
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:183
-#: includes/settings/class-alg-wc-export-settings-products.php:243
+#: includes/functions/alg-wc-export-functions-ranges.php:95
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:99
+#: includes/settings/class-alg-wc-export-settings-products.php:159
 msgid "Last 12 months"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:86
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:184
-#: includes/settings/class-alg-wc-export-settings-products.php:244
+#: includes/functions/alg-wc-export-functions-ranges.php:100
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:100
+#: includes/settings/class-alg-wc-export-settings-products.php:160
 msgid "Last 24 months"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:91
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:185
-#: includes/settings/class-alg-wc-export-settings-products.php:245
+#: includes/functions/alg-wc-export-functions-ranges.php:105
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:101
+#: includes/settings/class-alg-wc-export-settings-products.php:161
 msgid "Last 36 months"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:96
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:186
-#: includes/settings/class-alg-wc-export-settings-products.php:246
+#: includes/functions/alg-wc-export-functions-ranges.php:110
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:102
+#: includes/settings/class-alg-wc-export-settings-products.php:162
 msgid "Same days last month"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:101
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:187
-#: includes/settings/class-alg-wc-export-settings-products.php:247
+#: includes/functions/alg-wc-export-functions-ranges.php:115
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:103
+#: includes/settings/class-alg-wc-export-settings-products.php:163
 msgid "Same days last year"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:106
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:188
-#: includes/settings/class-alg-wc-export-settings-products.php:248
+#: includes/functions/alg-wc-export-functions-ranges.php:120
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:104
+#: includes/settings/class-alg-wc-export-settings-products.php:164
 msgid "Last year"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:111
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:189
-#: includes/settings/class-alg-wc-export-settings-products.php:249
+#: includes/functions/alg-wc-export-functions-ranges.php:125
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:105
+#: includes/settings/class-alg-wc-export-settings-products.php:165
 msgid "Yesterday"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions-ranges.php:116
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:190
-#: includes/settings/class-alg-wc-export-settings-products.php:250
+#: includes/functions/alg-wc-export-functions-ranges.php:130
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:106
+#: includes/settings/class-alg-wc-export-settings-products.php:166
 msgid "Today"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions.php:114
+#: includes/functions/alg-wc-export-functions.php:71
 msgid "Export Customers"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions.php:115
-msgid "Export customers tool."
+#: includes/functions/alg-wc-export-functions.php:72
+#: includes/settings/class-alg-wc-export-settings-customers.php:33
+#: includes/settings/class-alg-wc-export-settings-general.php:198
+msgid "Customers"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions.php:116
-msgid "Customers are exported from WordPress users table, filtering users with WooCommerce customer role."
+#: includes/functions/alg-wc-export-functions.php:73
+msgid "One row for each user with the customer role. Guests are not in this list."
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions.php:119
+#: includes/functions/alg-wc-export-functions.php:76
 msgid "Export Customers from Orders"
 msgstr ""
 
-#: includes/functions/alg-wc-export-functions.php:120
-msgid "Export customers from orders tool."
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:121
-msgid "Customers are extracted from orders."
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:122
-msgid "Customers are identified by billing email."
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:125
-msgid "Export Orders"
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:126
-msgid "Export orders tool."
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:129
-msgid "Export Orders Items"
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:130
-msgid "Export orders items tool."
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:133
-msgid "Export Products"
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:134
-msgid "Export products tool."
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:170
-msgid "Tool Settings"
-msgstr ""
-
-#: includes/functions/alg-wc-export-functions.php:188
-msgid "Open Tool"
-msgstr ""
-
-#: includes/import/class-alg-wc-export-import-products.php:113
-msgid "Run Import"
-msgstr ""
-
-#: includes/import/class-alg-wc-export-import-products.php:124
-msgid "Select File"
-msgstr ""
-
-#: includes/import/class-alg-wc-export-import-products.php:133
-msgid "Upload File"
-msgstr ""
-
-#: includes/import/class-alg-wc-export-import-products.php:178
-#: includes/import/class-alg-wc-export-import-products.php:203
-#: includes/settings/class-alg-wc-export-settings-import.php:33
-msgid "Import"
-msgstr ""
-
-#: includes/import/class-alg-wc-export-import-products.php:181
-msgid "Import products by csv/xml"
-msgstr ""
-
-#: includes/import/class-alg-wc-export-import-products.php:206
-msgid "Choose match fields and run import"
-msgstr ""
-
-#: includes/import/class-alg-wc-export-import-products.php:723
-msgid "Import done successfully !"
-msgstr ""
-
+#: includes/functions/alg-wc-export-functions.php:77
 #: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:33
 msgid "Customers from Orders"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:80
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:81
-#: includes/settings/class-alg-wc-export-settings-products.php:80
-#: includes/settings/class-alg-wc-export-settings-products.php:81
-#: includes/settings/class-alg-wc-export-settings-section.php:84
-#: includes/settings/class-alg-wc-export-settings-section.php:85
-msgid "Save changes"
+#: includes/functions/alg-wc-export-functions.php:78
+msgid "One row for each billing email found in the orders, guests included."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:85
-#: includes/settings/class-alg-wc-export-settings-products.php:85
-msgid "Preview"
+#: includes/functions/alg-wc-export-functions.php:81
+msgid "Export Orders"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:132
+#: includes/functions/alg-wc-export-functions.php:82
+#: includes/pro/class-alg-wc-export-pro-accounting.php:198
+#: includes/settings/class-alg-wc-export-settings-general.php:144
+#: includes/settings/class-alg-wc-export-settings-general.php:170
+#: includes/settings/class-alg-wc-export-settings-orders.php:33
+msgid "Orders"
+msgstr ""
+
+#: includes/functions/alg-wc-export-functions.php:83
+msgid "One row for each order."
+msgstr ""
+
+#: includes/functions/alg-wc-export-functions.php:86
+msgid "Export Orders Items"
+msgstr ""
+
+#: includes/functions/alg-wc-export-functions.php:87
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:33
+msgid "Orders Items"
+msgstr ""
+
+#: includes/functions/alg-wc-export-functions.php:88
+msgid "One row for each product in an order."
+msgstr ""
+
+#: includes/functions/alg-wc-export-functions.php:91
+msgid "Export Products"
+msgstr ""
+
+#: includes/functions/alg-wc-export-functions.php:92
+#: includes/settings/class-alg-wc-export-settings-general.php:222
+#: includes/settings/class-alg-wc-export-settings-products.php:33
+msgid "Products"
+msgstr ""
+
+#: includes/functions/alg-wc-export-functions.php:93
+msgid "One row for each product. Variations can have their own rows."
+msgstr ""
+
+#: includes/functions/alg-wc-export-functions.php:138
+msgid "Tool Settings"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:87
+msgid "Select File"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:98
+msgid "Run Import"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:98
+msgid "Upload File"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:103
+msgid "Use another file"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:154
+#: includes/import/class-alg-wc-export-import-products.php:190
+msgid "Import Products"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:157
+msgid "Add or update products with a CSV or XML file. The easiest way: export your products, change the file, and upload it here."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:158
+msgid "Orders and customers cannot be imported."
+msgstr ""
+
+#. translators: %s: Number of rows.
+#: includes/import/class-alg-wc-export-import-products.php:195
+#, php-format
+msgid "The file has %s row."
+msgid_plural "The file has %s rows."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/import/class-alg-wc-export-import-products.php:198
+msgid "Choose the column of the file for each product field. Fields without a column, and empty cells, are left as they are."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:199
+msgid "An import cannot be undone, so make a backup first."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:202
+msgid "Products that are already in the store"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:203
+msgid "Found by SKU, or by product ID when the row has no SKU or its SKU is not used yet."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:208
+msgid "Update them"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:209
+msgid "Skip them"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:210
+msgid "Add every row as a new product"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:215
+msgid "Choose field from imported file"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:284
+msgid "Please select a file."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:289
+msgid "Please select a CSV or XML file."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:295
+msgid "The file could not be saved."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:310
+msgid "No rows were found in the file."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:470
+msgid "The uploaded file was not found. Please upload it again."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:484
+msgid "Nothing was imported: no column of the file was chosen for a product field."
+msgstr ""
+
+#. translators: %1$s: Row number, %2$s: Reason.
+#: includes/import/class-alg-wc-export-import-products.php:510
+#, php-format
+msgid "Row %1$s: %2$s"
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:564
+msgid "the row is empty."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:570
+msgid "the product is already in the store."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:576
+msgid "a new variation cannot be added, only updated."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:579
+msgid "a new product needs a name."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:596
+msgid "the product could not be saved."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:847
+msgid "Import done."
+msgstr ""
+
+#: includes/import/class-alg-wc-export-import-products.php:847
+msgid "Nothing was imported."
+msgstr ""
+
+#. translators: %1$s: Number of added products, %2$s: Number of updated products, %3$s: Number of products without changes, %4$s: Number of skipped rows.
+#: includes/import/class-alg-wc-export-import-products.php:852
+#, php-format
+msgid "Added: %1$s. Updated: %2$s. No changes: %3$s. Skipped: %4$s."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:52
+msgid "Export Invoices for Xero"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:54
+msgid "Sales invoices in the import layout of Xero, one row for each line. Refunds have their own invoice with minus amounts."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:55
+msgid "Test it with a few invoices first: they arrive in Xero as drafts."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:59
+msgid "Export Invoices for QuickBooks Online"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:61
+msgid "Invoices in the import layout of QuickBooks Online, one row for each line. Refunds have their own number with minus amounts."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:62
+msgid "QuickBooks reads up to 100 invoices and 1,000 rows from one file, so pick shorter dates if you have more. Test it with a few invoices first."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:66
+#: includes/pro/class-alg-wc-export-pro-accounting.php:67
+msgid "Tax Summary"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:68
+msgid "Totals for each month, country, payment method and tax rate. A refund counts in the month it was made."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:102
+msgid "Payment Fee"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:193
+msgid "Month"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:194
+#: includes/pro/class-alg-wc-export-pro-exports.php:240
+msgid "Country"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:195
+msgid "Payment Method"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:196
+msgid "Tax Rate"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:197
+msgid "Currency"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:199
+msgid "Net Sales"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:200
+msgid "Tax"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:201
+msgid "Net Refunds"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:202
+msgid "Tax on Refunds"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:203
+msgid "Total"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:204
+msgid "Payment Fees"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:411
+msgid "Refund"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:411
+msgid "Rounding"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:484
+msgid "Guest"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-accounting.php:622
+msgid "No tax"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-ai.php:194
+msgid "The AI filled the form below. Check it, then save."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:72
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:649
+msgid "Text"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:73
+msgid "Math"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:74
+msgid "If, then"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:75
+msgid "Date format"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:76
+msgid "Number format"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:398
+msgid "Calculated Columns"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:401
+msgid "Added after the other columns. Choose a field to put it in the text."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:404
+msgid "Columns"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:434
+msgid "Column title"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:435
+msgid "Kind of column"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:440
+msgid "Add a field"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:441
+msgid "Add a field..."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:446
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:109
+#: includes/settings/class-alg-wc-export-settings-orders.php:98
+#: includes/settings/class-alg-wc-export-settings-products.php:121
+msgid "Value"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:447
+msgid "Remove"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:490
+msgid "Add a column"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-calculated.php:492
+msgid "If, then: you can compare with =, !=, <, >, <=, >= and ~ (contains). A custom field goes in as {meta:its_name}."
+msgstr ""
+
+#. translators: %s: Error.
+#: includes/pro/class-alg-wc-export-pro-delivery.php:89
+#, php-format
+msgid "The email was not sent. %s"
+msgstr ""
+
+#. translators: %s: Error.
+#: includes/pro/class-alg-wc-export-pro-delivery.php:127
+#, php-format
+msgid "The web address did not take the file. %s"
+msgstr ""
+
+#. translators: %s: Number, for example 404.
+#: includes/pro/class-alg-wc-export-pro-delivery.php:134
+#, php-format
+msgid "The web address did not take the file. It answered with code %s."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-delivery.php:151
+msgid "The server address or the user name is missing."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-delivery.php:154
+msgid "The server password is missing. Please type it again in the export and save."
+msgstr ""
+
+#. translators: %s: Error.
+#: includes/pro/class-alg-wc-export-pro-delivery.php:160
+#, php-format
+msgid "The connection to the server failed. %s"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-delivery.php:197
+#: includes/pro/class-alg-wc-export-pro-delivery.php:240
+msgid "The server did not answer. Please check the address and the port."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-delivery.php:203
+msgid "The key of the server has changed, so nothing was sent. If this is right, save the export again with the password."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-delivery.php:206
+#: includes/pro/class-alg-wc-export-pro-delivery.php:244
+msgid "The server refused the user name or the password."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-delivery.php:209
+#: includes/pro/class-alg-wc-export-pro-delivery.php:250
+msgid "The folder was not found on the server."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-delivery.php:213
+#: includes/pro/class-alg-wc-export-pro-delivery.php:255
+msgid "The server did not save the file. Please check the rights of the folder."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-delivery.php:234
+msgid "This website cannot use FTP: the PHP extension \"ftp\" is missing. Ask your host to turn it on, or use SFTP."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:62
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:228
+msgid "Saved Exports"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:148
+msgid "Only when I start it"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:149
+msgid "Every hour"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:150
+msgid "Every day"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:151
+msgid "Every week"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:152
+msgid "Every month"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:153
+msgid "When an order gets a status"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:229
+msgid "Save an export once, then start it with one click, or let it run by itself and send the file."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:231
+msgid "New export"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:248
+msgid "Run now"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:249
+msgid "Edit"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:250
+msgid "Copy"
+msgstr ""
+
+#. translators: %s: Name.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:251
+#, php-format
+msgid "Delete the export \"%s\"?"
+msgstr ""
+
+#. translators: %s: Name.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:251
+msgid "Delete"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:259
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:260
+msgid "Last runs"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:263
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:614
+msgid "Time"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:265
+msgid "Result"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:266
+msgid "Files"
+msgstr ""
+
+#. translators: %s: Number of days.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:285
+#, php-format
+msgid "Files are kept for %s day."
+msgid_plural "Files are kept for %s days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:341
+msgid "Running"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:342
+msgid "Nothing new, nothing sent"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:343
+msgid "Not sent yet, it will be tried again."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:344
+msgid "Failed."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:345
+msgid "Skipped."
+msgstr ""
+
+#. translators: %s: Number of rows.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:348
+#, php-format
+msgid "Done, %s row"
+msgid_plural "Done, %s rows"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Date and time.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:372
+#, php-format
+msgid "Next: %s."
+msgstr ""
+
+#. translators: %1$s: Date and time, %2$s: Result.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:376
+#, php-format
+msgid "Last: %1$s, %2$s"
+msgstr ""
+
+#. translators: %s: Name of the tool.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:491
+#, php-format
+msgid "New export: %s"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:503
+msgid "What to export"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:508
+msgid "File type"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:512
+msgid "Accounting programs read CSV."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:516
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:534
+msgid "Fields"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:535
+msgid "Custom fields and calculated columns come from the tool settings."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:541
+msgid "Order statuses"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:545
+#: includes/settings/class-alg-wc-export-settings-section.php:107
+msgid "All statuses"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:553
+msgid "Only new orders"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:556
+msgid "Skip orders that this export has already sent"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:557
+msgid "Orders of a failed run are sent with the next one."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:568
+msgid "Counted from the day of the run."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:572
+msgid "File name"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:572
+msgid "You can use {name}, {date}, {time}, {group} and {order}."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:576
+msgid "When"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:584
+msgid "Run"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:593
+msgid "Day"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:603
+msgid "Day of the month"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:608
+msgid "In shorter months it runs on the last day."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:618
+msgid "In the time zone of the store. Every hour: only the minutes count. It may start some minutes later when the store has no visitors."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:624
+msgid "Statuses"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:629
+msgid "Each order gets its own file."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:635
+msgid "Send by email"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:636
+msgid "One or more addresses, split by commas. Leave empty for no email."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:640
+msgid "Subject"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:643
+msgid "You can use {store}, {name}, {date}, {rows}, {group} and {order} here and in the text."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:652
+#: includes/pro/class-alg-wc-export-pro-exports.php:896
+msgid "Here is your export \"{name}\"."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:658
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:798
+msgid "Link"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:661
+msgid "Send a private download link instead of the file"
+msgstr ""
+
+#. translators: %s: Number of days.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:664
+#, php-format
+msgid "Everybody with the link can download the file for %s day."
+msgid_plural "Everybody with the link can download the file for %s days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:674
+msgid "Split into more files"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:674
+msgid "For example one file for each supplier, sent to that supplier only."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:678
+msgid "One file for each"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:681
+msgid "Do not split"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:687
+msgid "Name of the custom field"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:696
+msgid "Own email addresses"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:701
+msgid "One on each line: the name, then the address. Files without an address here go to the addresses in \"Send by email\"."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:708
+msgid "Send to a server or a web address"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:712
+msgid "Server"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:716
+msgid "Do not use"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:718
+msgid "FTP with encryption (FTPS)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:719
+msgid "FTP without encryption"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:724
+msgid "Address"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:725
+msgid "Port"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:726
+msgid "User name"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:730
+msgid "Password"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:733
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:754
+msgid "Saved. Type here to change it."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:734
+msgid "It is saved encrypted."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:737
+msgid "Folder"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:741
+msgid "Web address (webhook)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:745
+msgid "The file is sent to this address with a POST request. Leave empty for none."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:751
+msgid "Webhook secret"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:755
+msgid "If you type one, the header X-Export-Signature has the HMAC SHA-256 of the file."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:761
+msgid "If something is wrong"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:762
+msgid "Tell me by email"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:762
+msgid "Sent after three tries."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:766
+msgid "Empty files"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:769
+msgid "Send the file also when it has no rows"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:777
+msgid "Save"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:778
+msgid "Save and run now"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:779
+msgid "Save and test the server"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:795
+msgid "Live link for Google Sheets and Excel"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:795
+msgid "The sheet reads fresh data from your store by itself. Everybody with the link can read it."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:802
+msgid "For Google Sheets"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:803
+msgid "Google Sheets: put this in the first cell."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:804
+msgid "For Excel"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:805
+msgid "Excel: Data > From Web, then paste this link."
+msgstr ""
+
+#. translators: %s: Date and time.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:811
+#, php-format
+msgid "Last used: %s."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:812
+msgid "Not used yet."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:816
+msgid "Make a new link, the old one stops working"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:817
+msgid "Turn the link off"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:819
+msgid "Make a link when I save"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:827
+msgid "Customer details"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:830
+msgid "Show names, addresses, emails and custom fields in the live link"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:833
+msgid "This export is about customers, so the link works only when this is on."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:834
+msgid "Off: these columns are left out."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:1006
+msgid "Saved. The connection to the server works."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:1008
+msgid "Saved."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:1025
+msgid "The export was not found."
+msgstr ""
+
+#. translators: %s: Name.
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:1038
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:1039
+msgid "Copied. The copy does not run by itself until you choose a time."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:1044
+msgid "Deleted."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports-page.php:1046
+msgid "Unknown action."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports.php:228
+msgid "Product category"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports.php:230
+msgid "Brand"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports.php:237
+msgid "Supplier or another custom field of the product"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports.php:429
+msgid "The run before this one is not finished."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports.php:470
+msgid "The export stopped before it was finished."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports.php:689
+msgid "other"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-exports.php:784
+#: includes/pro/class-alg-wc-export-pro-live-sheet.php:174
+msgid "This link is not valid any more."
+msgstr ""
+
+#. translators: %1$s: Store name, %2$s: Export name.
+#: includes/pro/class-alg-wc-export-pro-exports.php:1168
+#, php-format
+msgid "%1$s: the export \"%2$s\" failed"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-picked-orders.php:51
+msgid "Export orders (Excel)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-picked-orders.php:52
+msgid "Export orders (CSV)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-picked-orders.php:53
+msgid "Export orders items (Excel)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-picked-orders.php:54
+msgid "Export orders items (CSV)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:33
+msgid "Accounting"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:49
+msgid "Accounting Options"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:52
+msgid "For the Xero, QuickBooks and Tax Summary exports. The names must be the same as in your accounting program, so ask your accountant if you are not sure."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:55
+#: includes/settings/class-alg-wc-export-settings-section.php:100
+msgid "Order Statuses"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:56
+msgid "Only orders with these statuses, and their refunds."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:64
+msgid "Date Format"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:65
+msgid "The format of your country in the accounting program."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:78
+msgid "Invoice Number Prefix"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:79
+msgid "Goes before the order number, for example WC-."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:85
+msgid "Days to Pay"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:86
+msgid "Added to the invoice date to get the due date."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:93
+msgid "Company Name"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:94
+msgid "Use the company as the customer name when there is one"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:100
+msgid "Tax Names"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:101
+msgid "One on each line: the rate as in the Tax Summary, then the name in your accounting program. For example: VAT 20% = 20% (VAT on Income)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:108
+msgid "Name for No Tax"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:114
+msgid "Xero: Sales Account"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:115
+msgid "The account code. In a new Xero organisation it is 200."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:121
+msgid "Xero: Shipping Account"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:122
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:129
+msgid "Leave empty to use the sales account."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:128
+msgid "Xero: Fees Account"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:135
+msgid "Xero: Item Code"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:136
+msgid "Send the SKU as the item code"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:142
+msgid "QuickBooks: Product Name"
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-settings-accounting.php:143
+msgid "One product or service for all lines, for example Sales. Leave empty to use the name of each product."
+msgstr ""
+
+#: includes/pro/class-alg-wc-export-pro-xlsx.php:54
+msgid "Download Excel"
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:49
 msgid "Export Customers from Orders Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:141
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:55
 msgid "Export Customers from Orders Fields"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:142
-#: includes/settings/class-alg-wc-export-settings-customers.php:78
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:56
-#: includes/settings/class-alg-wc-export-settings-orders.php:56
-#: includes/settings/class-alg-wc-export-settings-products.php:138
-#: includes/settings/class-alg-wc-export-settings-products.php:147
-msgid "Hold \"Control\" key to select multiple fields. Hold \"Control + A\" to select all fields."
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:160
-#: includes/settings/class-alg-wc-export-settings-products.php:220
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:79
+#: includes/settings/class-alg-wc-export-settings-products.php:139
 msgid "Filter Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:166
-#: includes/settings/class-alg-wc-export-settings-products.php:226
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:84
+#: includes/settings/class-alg-wc-export-settings-products.php:144
 msgid "Date Filter"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:167
-#: includes/settings/class-alg-wc-export-settings-products.php:227
-msgid "Select any date filter."
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:175
-#: includes/settings/class-alg-wc-export-settings-products.php:235
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:91
+#: includes/settings/class-alg-wc-export-settings-products.php:151
 msgid "This Year"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:191
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:195
-#: includes/settings/class-alg-wc-export-settings-products.php:251
-#: includes/settings/class-alg-wc-export-settings-products.php:255
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:107
+#: includes/settings/class-alg-wc-export-settings-products.php:167
 msgid "Custom Date Range"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:197
-#: includes/settings/class-alg-wc-export-settings-products.php:257
-msgid "Enter from date and end date."
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:206
-#: includes/settings/class-alg-wc-export-settings-products.php:266
-msgid "Custom date range"
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:207
-#: includes/settings/class-alg-wc-export-settings-products.php:267
-msgid "End Date"
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:208
-#: includes/settings/class-alg-wc-export-settings-products.php:268
-msgid "Enter end date."
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:215
-#: includes/settings/class-alg-wc-export-settings-products.php:275
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:129
+#: includes/settings/class-alg-wc-export-settings-products.php:189
 msgid "Download File Type"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:216
-#: includes/settings/class-alg-wc-export-settings-products.php:276
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:130
+#: includes/settings/class-alg-wc-export-settings-products.php:190
 msgid "Select file type."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:223
-#: includes/settings/class-alg-wc-export-settings-products.php:283
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:137
+#: includes/settings/class-alg-wc-export-settings-products.php:197
 msgid "CSV"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:224
-#: includes/settings/class-alg-wc-export-settings-products.php:284
+#: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:138
+#: includes/settings/class-alg-wc-export-settings-products.php:198
 msgid "XML"
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-customers.php:33
-#: includes/settings/class-alg-wc-export-settings-general.php:175
-msgid "Customers"
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-customers.php:64
 msgid "Export Customers Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers.php:77
+#: includes/settings/class-alg-wc-export-settings-customers.php:70
 msgid "Export Customers Fields"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers.php:87
+#: includes/settings/class-alg-wc-export-settings-customers.php:84
 msgid "Here you can select multiple user roles to export."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-customers.php:88
+#: includes/settings/class-alg-wc-export-settings-customers.php:85
 msgid "If empty - all user roles will be exported."
 msgstr ""
 
@@ -1007,206 +2303,217 @@ msgid "CSV Wrap"
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-general.php:69
-msgid "UTF-8 BOM"
+msgid "Keep Commas"
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-general.php:70
-#: includes/settings/class-alg-wc-export-settings-general.php:106
-msgid "Add"
+msgid "Keep commas and separators in texts"
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-general.php:71
-msgid "Add UTF-8 BOM sequence."
+msgid "Puts such texts in quotes, so every program reads them correctly. When off, commas become spaces, as in versions before 3.0.0."
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-general.php:77
-msgid "Content Length Header"
+msgid "Formula Protection"
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-general.php:78
-msgid "Send"
+msgid "Do not let texts run as formulas in a spreadsheet"
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-general.php:79
-msgid "Disable this if you are experiencing \"endless\" file download when using \"Download CSV\" or \"Download XML\" buttons."
+msgid "A customer can type a formula as a name. This puts an apostrophe before texts that start with =, +, - or @, also before phone numbers like +1 555 0100."
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-general.php:85
-msgid "User Capability"
+msgid "Plain Text"
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-general.php:86
-msgid "Set required user capability for CSV and XML export. Leave blank if you want all users (including not logged) to be able to export the data (not recommended)."
+msgid "Remove HTML from names and descriptions"
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-general.php:92
+msgid "UTF-8 BOM"
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-general.php:93
+#: includes/settings/class-alg-wc-export-settings-general.php:129
+msgid "Add"
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-general.php:94
+msgid "Add UTF-8 BOM sequence."
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-general.php:100
+msgid "Content Length Header"
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-general.php:101
+msgid "Send"
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-general.php:102
+msgid "Disable this if you are experiencing \"endless\" file download when using \"Download CSV\" or \"Download XML\" buttons."
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-general.php:108
+msgid "User Capability"
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-general.php:109
+msgid "Who can download the files. Leave blank for administrators only."
 msgstr ""
 
 #. translators: %s: default capability.
-#: includes/settings/class-alg-wc-export-settings-general.php:90
+#: includes/settings/class-alg-wc-export-settings-general.php:113
+#, php-format
 msgid "Default: %s (administrators)."
 msgstr ""
 
 #. translators: %s: alternative capability.
-#: includes/settings/class-alg-wc-export-settings-general.php:95
+#: includes/settings/class-alg-wc-export-settings-general.php:118
+#, php-format
 msgid "Try: %s (administrators & shop managers)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:104
+#: includes/settings/class-alg-wc-export-settings-general.php:127
 msgid "Timepicker"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:105
+#: includes/settings/class-alg-wc-export-settings-general.php:128
 msgid "Adds timepicker to all export tools (to \"Custom\" range)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:116
+#: includes/settings/class-alg-wc-export-settings-general.php:139
 msgid "Secondary Separators Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:121
-#: includes/settings/class-alg-wc-export-settings-general.php:147
-#: includes/settings/class-alg-wc-export-settings-orders.php:33
-msgid "Orders"
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-general.php:121
-#: includes/settings/class-alg-wc-export-settings-general.php:175
-#: includes/settings/class-alg-wc-export-settings-general.php:199
+#: includes/settings/class-alg-wc-export-settings-general.php:144
+#: includes/settings/class-alg-wc-export-settings-general.php:198
+#: includes/settings/class-alg-wc-export-settings-general.php:222
 msgid "Secondary Separator"
 msgstr ""
 
 #. translators: %s: column list.
-#: includes/settings/class-alg-wc-export-settings-general.php:125
-#: includes/settings/class-alg-wc-export-settings-general.php:151
-#: includes/settings/class-alg-wc-export-settings-general.php:203
+#: includes/settings/class-alg-wc-export-settings-general.php:148
+#: includes/settings/class-alg-wc-export-settings-general.php:174
+#: includes/settings/class-alg-wc-export-settings-general.php:226
+#, php-format
 msgid "Used in: %s columns."
 msgstr ""
 
 #. translators: %s: default separator.
-#: includes/settings/class-alg-wc-export-settings-general.php:137
-#: includes/settings/class-alg-wc-export-settings-general.php:165
-#: includes/settings/class-alg-wc-export-settings-general.php:189
-#: includes/settings/class-alg-wc-export-settings-general.php:218
+#: includes/settings/class-alg-wc-export-settings-general.php:160
+#: includes/settings/class-alg-wc-export-settings-general.php:188
+#: includes/settings/class-alg-wc-export-settings-general.php:212
+#: includes/settings/class-alg-wc-export-settings-general.php:241
+#, php-format
 msgid "Default: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:147
+#: includes/settings/class-alg-wc-export-settings-general.php:170
 msgid "Third Separator"
 msgstr ""
 
 #. translators: %s: column list.
-#: includes/settings/class-alg-wc-export-settings-general.php:179
+#: includes/settings/class-alg-wc-export-settings-general.php:202
+#, php-format
 msgid "Used in: %s column."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:199
-#: includes/settings/class-alg-wc-export-settings-products.php:33
-msgid "Products"
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-general.php:232
+#: includes/settings/class-alg-wc-export-settings-general.php:255
 msgid "Advanced Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:237
+#: includes/settings/class-alg-wc-export-settings-general.php:260
 msgid "Block Size"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:238
+#: includes/settings/class-alg-wc-export-settings-general.php:261
 msgid "Number of items to process in one iteration."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:245
+#: includes/settings/class-alg-wc-export-settings-general.php:268
 msgid "Time Limit"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:246
+#: includes/settings/class-alg-wc-export-settings-general.php:269
 msgid "Export tools maximum time limit in seconds."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:247
+#: includes/settings/class-alg-wc-export-settings-general.php:270
 msgid "If set to minus one, option is ignored and default time limit is used."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:248
+#: includes/settings/class-alg-wc-export-settings-general.php:271
 msgid "If set to zero, no time limit is imposed."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:255
+#: includes/settings/class-alg-wc-export-settings-general.php:278
 msgid "AJAX Download"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:256
-msgid "Please use for heavy volume data. Currently, only Product CSV and Customers from Orders CSV support this."
+#: includes/settings/class-alg-wc-export-settings-general.php:279
+msgid "Makes the file in steps and shows the progress. Large exports do not stop halfway."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:257
-#: includes/settings/class-alg-wc-export-settings-general.php:265
+#: includes/settings/class-alg-wc-export-settings-general.php:280
 msgid "Enable"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-general.php:263
-msgid "Confirm HPOS enabled"
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-general.php:264
-msgid "Order query differ based on HPOS enabled or not. If you find no order appear on export but store has order, please check with enabling this."
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:33
-msgid "Orders Items"
+#: includes/settings/class-alg-wc-export-settings-import.php:33
+msgid "Import"
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-orders-items.php:46
 msgid "Export Orders Items Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:55
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:52
 msgid "Export Orders Items Fields"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:64
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:66
 msgid "Additional Export Orders Items Meta Fields"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:65
-#: includes/settings/class-alg-wc-export-settings-orders.php:65
-#: includes/settings/class-alg-wc-export-settings-products.php:171
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:67
+#: includes/settings/class-alg-wc-export-settings-orders.php:67
+#: includes/settings/class-alg-wc-export-settings-products.php:90
 msgid "Save changes after you change this number."
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:83
-#: includes/settings/class-alg-wc-export-settings-orders.php:83
-#: includes/settings/class-alg-wc-export-settings-products.php:189
-msgid "Meta Field"
 msgstr ""
 
 #: includes/settings/class-alg-wc-export-settings-orders-items.php:85
 #: includes/settings/class-alg-wc-export-settings-orders.php:85
-#: includes/settings/class-alg-wc-export-settings-products.php:164
-#: includes/settings/class-alg-wc-export-settings-products.php:191
+#: includes/settings/class-alg-wc-export-settings-products.php:108
+msgid "Meta Field"
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:87
+#: includes/settings/class-alg-wc-export-settings-orders.php:87
+#: includes/settings/class-alg-wc-export-settings-products.php:83
+#: includes/settings/class-alg-wc-export-settings-products.php:110
 msgid "Enabled"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:90
-#: includes/settings/class-alg-wc-export-settings-orders.php:90
-#: includes/settings/class-alg-wc-export-settings-products.php:196
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:92
+#: includes/settings/class-alg-wc-export-settings-orders.php:92
+#: includes/settings/class-alg-wc-export-settings-products.php:115
 msgid "Title"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:102
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:104
 msgid "Order Meta"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:103
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:105
 msgid "Product Meta"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:107
-#: includes/settings/class-alg-wc-export-settings-orders.php:96
-#: includes/settings/class-alg-wc-export-settings-products.php:202
-msgid "Value"
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-orders-items.php:108
+#: includes/settings/class-alg-wc-export-settings-orders-items.php:110
 msgid "Enter order/product meta key to retrieve (can be custom field name)."
 msgstr ""
 
@@ -1214,70 +2521,71 @@ msgstr ""
 msgid "Export Orders Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders.php:55
+#: includes/settings/class-alg-wc-export-settings-orders.php:52
 msgid "Export Orders Fields"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders.php:64
+#: includes/settings/class-alg-wc-export-settings-orders.php:66
 msgid "Additional Export Orders Meta Fields"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-orders.php:97
+#: includes/settings/class-alg-wc-export-settings-orders.php:99
 msgid "Enter order meta key to retrieve (can be custom field name)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-products.php:131
+#: includes/settings/class-alg-wc-export-settings-products.php:48
 msgid "Export Products Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-products.php:133
-msgid "From the left table, select the fields you want to export, to change the order, simply add fields to the right table and order using drag & drop, once finished, click on Save Button below to save your changes first, then preview or export directly"
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-products.php:137
+#: includes/settings/class-alg-wc-export-settings-products.php:54
 msgid "Export Products Fields"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-products.php:146
-msgid "Export Products Sorted Fields"
-msgstr ""
-
-#: includes/settings/class-alg-wc-export-settings-products.php:153
+#: includes/settings/class-alg-wc-export-settings-products.php:72
 msgid "Export Product Attribute"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-products.php:154
-msgid "Hold \"Control\" key to select multiple fields. Hold \"Control + A\" to select all attributes."
+#: includes/settings/class-alg-wc-export-settings-products.php:73
+msgid "Each attribute gets its own column."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-products.php:162
+#: includes/settings/class-alg-wc-export-settings-products.php:81
 msgid "Variation Product on a New Row"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-products.php:163
+#: includes/settings/class-alg-wc-export-settings-products.php:82
 msgid "Export variation product data on a separate row."
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-products.php:170
+#: includes/settings/class-alg-wc-export-settings-products.php:89
 msgid "Additional Export Products Meta Fields"
 msgstr ""
 
-#: includes/settings/class-alg-wc-export-settings-products.php:203
+#: includes/settings/class-alg-wc-export-settings-products.php:122
 msgid "Enter product meta key to retrieve (can be custom field name)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-export.php:83
+#: includes/settings/class-alg-wc-export-settings-section.php:84
+#: includes/settings/class-alg-wc-export-settings-section.php:85
+msgid "Save changes"
+msgstr ""
+
+#: includes/settings/class-alg-wc-export-settings-section.php:101
+msgid "Only orders with these statuses. Leave empty for all orders."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-export.php:273
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-export.php:88
+#: includes/settings/class-alg-wc-settings-export.php:278
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-export.php:89
+#: includes/settings/class-alg-wc-settings-export.php:279
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-export.php:129
+#: includes/settings/class-alg-wc-settings-export.php:319
 msgid "Your settings have been reset."
 msgstr ""

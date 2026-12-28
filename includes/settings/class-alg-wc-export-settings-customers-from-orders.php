@@ -2,7 +2,7 @@
 /**
  * Export WooCommerce - Customers from Orders Section Settings
  *
- * @version 2.4.2
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers_From_Orders' ) ) :
 	/**
 	 * Alg_WC_Export_Settings_Customers_From_Orders class.
 	 *
-	 * @version 2.4.2
+	 * @version 3.0.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Export_Settings_Customers_From_Orders extends Alg_WC_Export_Settings_Section {
@@ -25,102 +25,19 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers_From_Orders' ) ) :
 		/**
 		 * Constructor.
 		 *
-		 * @version 2.4.0
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 */
 		public function __construct() {
 			$this->id   = 'customers_from_orders';
 			$this->desc = __( 'Customers from Orders', 'export-woocommerce' );
-
-			// phpcs:disable WordPress.Security.NonceVerification.Recommended
-			if (
-				isset(
-					$_GET['page'],
-					$_GET['tab'],
-					$_GET['section']
-				) &&
-				'wc-settings' === $_GET['page'] &&
-				'alg_wc_export' === $_GET['tab'] &&
-				'customers_from_orders' === $_GET['section']
-			) {
-				add_action( 'admin_footer', array( $this, 'add_progress_overlay' ) );
-				add_action( 'woocommerce_settings_tabs_alg_wc_export', array( $this, 'after_settings' ), PHP_INT_MAX );
-			}
-			// phpcs:enable WordPress.Security.NonceVerification.Recommended
-
-			add_action(
-				'wp_ajax_alg_wc_export_admin_customers_from_orders_ajax_download',
-				array( $this, 'alg_wc_export_admin_customers_from_orders_ajax_download' )
-			);
-			add_action(
-				'wp_ajax_nopriv_alg_wc_export_admin_customers_from_orders_ajax_download',
-				array( $this, 'alg_wc_export_admin_customers_from_orders_ajax_download' )
-			);
-
-			add_action(
-				'wp_ajax_alg_wc_export_admin_customers_from_orders_ajax_download_start',
-				array( $this, 'alg_wc_export_admin_customers_from_orders_ajax_download_start' )
-			);
-			add_action(
-				'wp_ajax_nopriv_alg_wc_export_admin_customers_from_orders_ajax_download_start',
-				array( $this, 'alg_wc_export_admin_customers_from_orders_ajax_download_start' )
-			);
-
 			parent::__construct();
-		}
-
-		/**
-		 * After settings.
-		 *
-		 * @version 2.4.1
-		 * @since   1.0.0
-		 */
-		public function after_settings() {
-			echo (
-				'<button name="save" class="button-primary wc-customers_from_orders-external-save-button" type="button" value="' . esc_attr__( 'Save changes', 'export-woocommerce' ) . '" style="margin-right:10px;">' .
-					esc_html__( 'Save changes', 'export-woocommerce' ) .
-				'</button>'
-			);
-			echo '<button type="button" id="alg-wc-export-preview-btn" class="button-secondary preview-btn" data-limit="5" value="Preview" title="Might be different from actual export!" style="margin-right:10px;">' .
-				esc_html__( 'Preview', 'export-woocommerce' ) .
-			'</button>';
-
-			$download_file_type = get_option( 'alg_export_customers_from_orders_fields_file_type', 'csv' );
-			$download_url       = '';
-
-			$start_date = get_option( 'alg_export_customers_from_orders_fields_from_date', '' );
-			$end_date   = get_option( 'alg_export_customers_from_orders_fields_end_date', '' );
-			$date_args  = '';
-			$date_args .= ( ! empty( $start_date ) ? '&start_date=' . $start_date : '' );
-			$date_args .= ( ! empty( $end_date ) ? '&end_date=' . $end_date : '' );
-
-			if ( 'csv' === $download_file_type ) {
-				$download_url = home_url( '/?alg_export=' . $this->id . $date_args );
-			}
-			if ( 'xml' === $download_file_type ) {
-				$download_url = home_url( '/?alg_export_xml=' . $this->id . $date_args );
-			}
-
-			if (
-				'yes' === get_option( 'alg_wc_export_ajax_download', 'no' ) &&
-				'csv' === $download_file_type
-			) {
-				echo '<a type="button" id="alg-wc-export-export-ajax-btn" class="button-secondary" value="Export" style="margin-right:10px;" href="javascript:;">' .
-					esc_html__( 'Export', 'export-woocommerce' ) .
-				'</a>';
-			} else {
-				echo '<a type="button" id="alg-wc-export-export-btn" class="button-secondary" value="Export" style="margin-right:10px;" href="' . esc_url( $download_url ) . '">' .
-					esc_html__( 'Export', 'export-woocommerce' ) .
-				'</a>';
-			}
-
-			echo '<div id="alg-wc-export-preview-content-area" style="margin-top:10px;overflow-y:scroll;"></div>';
 		}
 
 		/**
 		 * Get settings.
 		 *
-		 * @version 2.4.1
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 *
 		 * @todo (v2.4.0) `alg_export_customers_from_orders_fields_end_date`: Datepicker not working properly?
@@ -132,20 +49,22 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers_From_Orders' ) ) :
 					'title' => __( 'Export Customers from Orders Options', 'export-woocommerce' ),
 					'type'  => 'title',
 					'id'    => 'alg_export_customers_from_orders_options',
-					'desc'  => (
-						'<p><em>' . alg_wc_export_get_tool_description( $this->id ) . '</em></p>' .
-						'<p>' . alg_wc_export_get_tool_button_html( $this->id ) . '</p>'
-					),
+					'desc'  => alg_wc_export_get_tool_description( $this->id ),
 				),
 				array(
-					'title'    => __( 'Export Customers from Orders Fields', 'export-woocommerce' ),
-					'desc_tip' => __( 'Hold "Control" key to select multiple fields. Hold "Control + A" to select all fields.', 'export-woocommerce' ),
-					'id'       => 'alg_export_customers_from_orders_fields',
-					'default'  => alg_wc_export()->fields_helper->get_customer_from_order_export_default_fields_ids(),
-					'type'     => 'multiselect',
-					'options'  => alg_wc_export()->fields_helper->get_customer_from_order_export_fields(),
-					'css'      => 'height:300px;min-width:300px;',
+					'title'   => __( 'Export Customers from Orders Fields', 'export-woocommerce' ),
+					'id'      => 'alg_export_customers_from_orders_fields',
+					'default' => alg_wc_export()->fields_helper->get_customer_from_order_export_default_fields_ids(),
+					'type'    => 'alg_wc_export_fields',
+					'options' => alg_wc_export()->fields_helper->get_customer_from_order_export_fields(),
+					'tool'    => 'customers_from_orders',
 				),
+				array(
+					'id'      => 'alg_export_customers_from_orders_fields_titles',
+					'default' => array(),
+					'type'    => 'alg_wc_export_titles',
+				),
+				$this->get_statuses_setting(),
 				array(
 					'type' => 'sectionend',
 					'id'   => 'alg_export_customers_from_orders_options',
@@ -160,12 +79,9 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers_From_Orders' ) ) :
 						'title' => __( 'Filter Options', 'export-woocommerce' ),
 						'type'  => 'title',
 						'id'    => 'alg_wc_export_customers_from_orders_filter_options',
-						'desc'  => '<p></p>',
 					),
 					array(
 						'title'    => __( 'Date Filter', 'export-woocommerce' ),
-						'desc_tip' => __( 'Select any date filter.', 'export-woocommerce' ),
-						'desc'     => '',
 						'id'       => 'alg_export_customers_from_orders_fields_date_filter',
 						'default'  => '',
 						'type'     => 'select',
@@ -192,24 +108,22 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers_From_Orders' ) ) :
 						),
 					),
 					array(
-						'title'             => __( 'Custom Date Range', 'export-woocommerce' ),
-						'desc'              => '<span id="todatewrapper"></span>',
-						'desc_tip'          => __( 'Enter from date and end date.', 'export-woocommerce' ),
+						'title'             => __( 'From', 'export-woocommerce' ),
 						'id'                => 'alg_export_customers_from_orders_fields_from_date',
 						'type'              => 'text',
 						'default'           => '',
-						'placeholder'       => 'From date',
-						'class'             => 'yesdatepicker alg_export_date_from',
-						'custom_attributes' => array( 'display' => 'date' ),
+						'placeholder'       => 'YYYY-MM-DD',
+						'class'             => 'alg-wc-export-date',
+						'custom_attributes' => array( 'autocomplete' => 'off' ),
 					),
 					array(
-						'title'    => __( 'Custom date range', 'export-woocommerce' ),
-						'desc'     => __( 'End Date', 'export-woocommerce' ),
-						'desc_tip' => __( 'Enter end date.', 'export-woocommerce' ),
-						'id'       => 'alg_export_customers_from_orders_fields_end_date',
-						'type'     => 'text',
-						'class'    => 'alg_export_date_to',
-						'default'  => '',
+						'title'             => __( 'To', 'export-woocommerce' ),
+						'id'                => 'alg_export_customers_from_orders_fields_end_date',
+						'type'              => 'text',
+						'default'           => '',
+						'placeholder'       => 'YYYY-MM-DD',
+						'class'             => 'alg-wc-export-date',
+						'custom_attributes' => array( 'autocomplete' => 'off' ),
 					),
 					array(
 						'title'    => __( 'Download File Type', 'export-woocommerce' ),
@@ -232,187 +146,6 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_Customers_From_Orders' ) ) :
 			);
 
 			return $settings;
-		}
-
-		/**
-		 * Add progress overlay.
-		 *
-		 * @version 2.4.0
-		 * @since   1.0.0
-		 */
-		public function add_progress_overlay() {
-			?>
-			<div class="alg-wc-overlay mouse-events-off" id="alg-wc-overlay-id">
-				<div class="alg-wc-progress alg-wc-progress-striped alg-wc-active">
-					<div class="alg-wc-bar" id="alg-wc-bar-percentage" style="width: 0%;"></div>
-				</div>
-				<div class="alg-wc-file-download-per-text">0%</div>
-				<div class="alg-wc-file-download-text"> Export is in progress. Please don't close window till file download. </div>
-			</div>
-			<?php
-		}
-
-		/**
-		 * Admin customers from orders AJAX download start.
-		 *
-		 * @version 2.4.1
-		 * @since   2.0.10
-		 */
-		public function alg_wc_export_admin_customers_from_orders_ajax_download_start() {
-			if (
-				! current_user_can( 'manage_options' ) ||
-				! isset( $_POST['nonce'] ) ||
-				! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'alg-wc-export-ajax-nonce' )
-			) {
-				exit;
-			}
-
-			$total_page = 1;
-			$nonce      = sanitize_text_field( wp_unslash( $_POST['nonce'] ) );
-			$dest       = $this->create_temp_folder();
-			$_file_name = 'customers_from_orders_csv-' . time() . '-' . $nonce . '.csv';
-			$file_name  = $dest['path'] . $_file_name;
-			$file_url   = add_query_arg(
-				array(
-					'alg_wc_export_file_download' => $_file_name,
-					'nonce'                       => $nonce,
-				),
-				admin_url( 'admin.php?page=wc-settings&tab=alg_wc_export&section=' . $this->id )
-			);
-
-			$args_orders = array(
-				'type'     => 'shop_order',
-				'status'   => array_keys( wc_get_order_statuses() ),
-				'limit'    => '-1',
-				'orderby'  => 'date',
-				'order'    => 'DESC',
-				'return'   => 'ids',
-				'paginate' => true,
-			);
-			$count_pages = wc_get_orders( $args_orders );
-
-			if ( ! empty( $count_pages ) ) {
-				$block_size = (int) get_option( 'alg_wc_export_wp_query_block_size', 1024 );
-				$total      = $count_pages->total;
-				if ( $total > 0 ) {
-					if ( $block_size >= $total ) {
-						$total_page = 1;
-					} else {
-						$total_page = ceil( $total / $block_size );
-					}
-				}
-			}
-
-			$progress_completed = ( 1 / ( $total_page + 1 ) ) * 100;
-
-			$file_name = preg_replace( '/\\\\/', '/', $file_name );
-
-			wp_send_json(
-				array(
-					'success'    => true,
-					'total_page' => $total_page,
-					'file_path'  => $file_name,
-					'file_url'   => $file_url,
-					'progress'   => $progress_completed,
-				),
-				JSON_UNESCAPED_SLASHES
-			);
-		}
-
-		/**
-		 * Admin customers from orders AJAX download.
-		 *
-		 * @version 2.4.2
-		 * @since   2.0.10
-		 */
-		public function alg_wc_export_admin_customers_from_orders_ajax_download() {
-			if (
-				! current_user_can( 'manage_options' ) ||
-				! isset( $_POST['nonce'] ) ||
-				! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'alg-wc-export-ajax-nonce' ) ||
-				! isset( $_POST['current_page'], $_POST['total_page'], $_POST['file_path'], $_POST['file_url'] )
-			) {
-				exit;
-			}
-
-			$progress_completed = 0;
-			$block_size         = (int) get_option( 'alg_wc_export_wp_query_block_size', 1024 );
-			$current_page       = sanitize_text_field( wp_unslash( $_POST['current_page'] ) );
-			$total_page         = sanitize_text_field( wp_unslash( $_POST['total_page'] ) );
-			$is_end             = false;
-
-			if ( $current_page >= $total_page ) {
-				$is_end = true;
-			}
-			if ( 1 === (int) $current_page ) {
-				$start = 0;
-			}
-
-			if ( $current_page > 1 ) {
-				$start = ( $current_page - 1 ) * $block_size;
-			}
-
-			$progress_completed = ( ( $current_page + 1 ) / ( $total_page + 1 ) ) * 100;
-
-			$tool_id   = 'customers_from_orders';
-			$data      = alg_wc_export()->core->export( $tool_id, false, $current_page, $start, true );
-			$file_name = sanitize_text_field( wp_unslash( $_POST['file_path'] ) );
-			$file_url  = esc_url_raw( wp_unslash( $_POST['file_url'] ) );
-
-			if ( ! $this->validate_temp_folder_path( $file_name ) ) {
-				exit;
-			}
-
-			$data = apply_filters( 'alg_export_data_csv', $data, $tool_id );
-
-			$csv = '';
-			if ( is_array( $data ) ) {
-				$wrap = get_option( 'alg_export_csv_wrap', '' );
-				$sep  = $wrap . get_option( 'alg_export_csv_separator', ',' ) . $wrap;
-				foreach ( $data as $row ) {
-					$row  = array_map( array( $this, 'remove_comma' ), $row );
-					$csv .= $wrap . implode( $sep, $row ) . $wrap . PHP_EOL;
-				}
-				if ( 'yes' === get_option( 'alg_export_csv_add_utf_8_bom', 'yes' ) ) {
-					$csv = "\xEF\xBB\xBF" . $csv; // UTF-8 BOM.
-				}
-			}
-
-			// Write information to the file.
-			file_put_contents( // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-				$file_name,
-				$csv,
-				FILE_APPEND | LOCK_EX
-			);
-
-			$file_name = preg_replace( '/\\\\/', '', $file_name );
-
-			wp_send_json(
-				array(
-					'success'      => true,
-					'total_page'   => $total_page,
-					'current_page' => $current_page,
-					'file_path'    => $file_name,
-					'file_url'     => $file_url,
-					'is_end'       => $is_end,
-					'progress'     => $progress_completed,
-				),
-				JSON_UNESCAPED_SLASHES
-			);
-		}
-
-		/**
-		 * Remove comma.
-		 *
-		 * @version 2.4.0
-		 * @since   2.0.10
-		 *
-		 * @param string $v Value to remove commas from.
-		 *
-		 * @return string Value with commas replaced by spaces.
-		 */
-		public function remove_comma( $v ) {
-			return str_replace( ',', ' ', $v );
 		}
 	}
 

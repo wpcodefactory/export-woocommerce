@@ -1,9 +1,9 @@
 <?php
 /**
- * Export WooCommerce - Import Class
+ * Export WooCommerce - Import Products Class
  *
- * @version 2.4.0
- * @since   1.7.5
+ * @version 3.0.0
+ * @since   2.0.0
  *
  * @author WPFactory
  *
@@ -17,84 +17,53 @@ if ( ! class_exists( 'Alg_WC_Export_Import_Products' ) ) :
 	/**
 	 * Alg_WC_Export_Import_Products class.
 	 *
-	 * @version 2.4.0
-	 * @since   1.7.5
+	 * @version 3.0.0
+	 * @since   2.0.0
 	 */
 	class Alg_WC_Export_Import_Products {
 
 		/**
-		 * Dir.
+		 * Matched columns: field ID => column number, starting from 1.
 		 *
-		 * @var string
-		 */
-		public $dir = 'alg_wc_export_import';
-
-		/**
-		 * Filetype.
-		 *
-		 * @var string
-		 */
-		public $filetype = 'csv';
-
-		/**
-		 * Matched column.
+		 * @since 2.0.0
 		 *
 		 * @var array
 		 */
 		public $matched_column = array();
 
 		/**
-		 * Decoded XML.
-		 *
-		 * @var array
-		 */
-		public $decoded_xml = array();
-
-		/**
 		 * Constructor.
 		 *
-		 * @version 2.2.5
+		 * @version 3.0.0
+		 * @since   2.0.0
 		 *
-		 * @todo (v2.2.5) `session_start( [ 'read_and_close' => true ] )`?
-		 * @todo (v2.2.5) Add more import tools, e.g., customers?
+		 * @todo (dev) Add more import tools, e.g., customers?
 		 */
 		public function __construct() {
-			// Start session.
-			if (
-				! session_id() &&
-				! headers_sent()
-			) {
-				session_start();
-			}
-
-			// Hooks.
 			add_action( 'woocommerce_settings_tabs_alg_wc_export', array( $this, 'settings_tab' ) );
 			add_action( 'woocommerce_update_options_alg_wc_export', array( $this, 'update_settings' ) );
 			add_action( 'admin_notices', array( $this, 'general_admin_notice' ) );
-			add_action( 'upload_mimes', array( $this, 'add_upload_xml' ) );
 		}
 
 		/**
-		 * Add upload XML.
+		 * Get the transient name of the current user.
 		 *
-		 * @param array $mimes Existing MIME types.
+		 * @version 3.0.0
+		 * @since   3.0.0
 		 *
-		 * @return array Modified MIME types.
+		 * @param string $name Name: `file` or `result`.
+		 *
+		 * @return string
 		 */
-		public function add_upload_xml( $mimes ) {
-			$mimes = array_merge( $mimes, array( 'xml' => 'application/xml' ) );
-			return $mimes;
+		public function get_transient_name( $name ) {
+			return 'alg_wc_export_import_' . $name . '_' . get_current_user_id();
 		}
 
 		/**
-		 * Uses the WooCommerce admin fields API to output settings via the woocommerce_admin_fields() function.
+		 * Settings tab.
 		 *
-		 * @version 2.4.0
-		 *
-		 * @see woocommerce_admin_fields()
-		 *
-		 * @uses woocommerce_admin_fields()
-		 * @uses self::get_settings()
+		 * @version 3.0.0
+		 * @since   2.0.0
 		 */
 		public function settings_tab() {
 			global $current_section;
@@ -103,47 +72,47 @@ if ( ! class_exists( 'Alg_WC_Export_Import_Products' ) ) :
 			}
 
 			$GLOBALS['hide_save_button'] = 1;
-			$file_in_session             = $this->get_file_from_session();
-			$is_uploaded                 = ( isset( $_GET['uploaded_tmp'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-			if ( $file_in_session && $is_uploaded ) {
-				woocommerce_admin_fields( $this->get_match_fields() );
-				?>
-				<p class="submit">
-				<button name="save" class="button-primary export-woocommerce-save-button" type="submit" value="<?php esc_attr_e( 'Run Import', 'export-woocommerce' ); ?>"><?php esc_html_e( 'Run Import', 'export-woocommerce' ); ?></button>
-				<input type="hidden" name="alg_export_upload_actioned" id="alg_export_upload_actioned" value="run_import">
-				</p>
-				<?php
-			} else {
-				woocommerce_admin_fields( $this->get_settings() );
+			$data    = ( isset( $_GET['uploaded_tmp'] ) ? $this->read_file() : false ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$is_file = ( $data && ! empty( $data['heads'] ) );
+
+			echo '<div class="alg-wc-export"><div class="alg-wc-export-main"><div class="alg-wc-export-card">';
+			woocommerce_admin_fields( $is_file ? $this->get_match_fields( $data ) : $this->get_settings() );
+			if ( ! $is_file ) {
 				?>
 				<table class="form-table">
 				<tbody>
 				<tr valign="top">
 					<th scope="row" class="titledesc">
-						<label for="alg_export_upload_import_file"><?php esc_attr_e( 'Select File', 'export-woocommerce' ); ?></label>
+						<label for="alg_export_upload_import_file"><?php esc_html_e( 'Select File', 'export-woocommerce' ); ?></label>
 					</th>
 					<td class="forminp forminp-text">
-						<input type="file" class="button-secondary" id="alg_export_upload_import_file" name="alg_export_upload_import_file" accept=".csv, .xml">
+						<input type="file" id="alg_export_upload_import_file" name="alg_export_upload_import_file" accept=".csv, .xml">
 					</td>
 				</tr>
 				</tbody>
 				</table>
-				<p class="submit">
-				<button name="save" class="button-primary export-woocommerce-save-button" type="submit" value="<?php esc_attr_e( 'Upload File', 'export-woocommerce' ); ?>"><?php esc_html_e( 'Upload File', 'export-woocommerce' ); ?></button>
-				<input type="hidden" name="alg_export_upload_actioned" id="alg_export_upload_actioned" value="upload">
-				</p>
 				<?php
 			}
+			echo '</div>';
+			$button = ( $is_file ? __( 'Run Import', 'export-woocommerce' ) : __( 'Upload File', 'export-woocommerce' ) );
+			?>
+			<p class="submit">
+				<button name="save" class="button-primary" type="submit" value="<?php echo esc_attr( $button ); ?>"><?php echo esc_html( $button ); ?></button>
+				<?php if ( $is_file ) : ?>
+					<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=alg_wc_export&section=import' ) ); ?>"><?php esc_html_e( 'Use another file', 'export-woocommerce' ); ?></a>
+				<?php endif; ?>
+				<input type="hidden" name="alg_export_upload_actioned" id="alg_export_upload_actioned" value="<?php echo ( $is_file ? 'run_import' : 'upload' ); ?>">
+			</p>
+			<?php
+			echo '</div></div>';
 		}
 
 		/**
-		 * Uses the WooCommerce options API to save settings via the @see woocommerce_update_options() function.
+		 * Update settings. WooCommerce has checked the nonce and the capability.
 		 *
-		 * @version 2.4.0
-		 *
-		 * @uses woocommerce_update_options()
-		 * @uses self::get_settings()
+		 * @version 3.0.0
+		 * @since   2.0.0
 		 */
 		public function update_settings() {
 			global $current_section;
@@ -151,92 +120,111 @@ if ( ! class_exists( 'Alg_WC_Export_Import_Products' ) ) :
 				return;
 			}
 
-			if (
-				! empty( $_REQUEST['alg_export_upload_actioned'] ) && // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WooCommerce verifies the settings nonce before firing this hook.
-				'run_import' === $_REQUEST['alg_export_upload_actioned'] // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			) {
-				$this->run_import();
-				$this->clear_session_file();
-				wp_safe_redirect( admin_url( 'admin.php?page=wc-settings&tab=alg_wc_export&section=import&import_done=1' ) );
-				exit;
-			} else {
-				$this->save_file_to_tmp();
-				wp_safe_redirect( admin_url( 'admin.php?page=wc-settings&tab=alg_wc_export&section=import&uploaded_tmp=1' ) );
+			$url    = admin_url( 'admin.php?page=wc-settings&tab=alg_wc_export&section=import' );
+			$action = ( isset( $_POST['alg_export_upload_actioned'] ) ? sanitize_text_field( wp_unslash( $_POST['alg_export_upload_actioned'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+			if ( 'run_import' === $action ) {
+				set_transient( $this->get_transient_name( 'result' ), $this->run_import(), HOUR_IN_SECONDS );
+				$this->delete_file();
+				wp_safe_redirect( $url . '&import_done=1' );
 				exit;
 			}
+
+			$error = $this->save_file();
+			if ( '' !== $error ) {
+				set_transient( $this->get_transient_name( 'result' ), array( 'error' => $error ), HOUR_IN_SECONDS );
+				wp_safe_redirect( $url . '&import_done=1' );
+				exit;
+			}
+			wp_safe_redirect( $url . '&uploaded_tmp=1' );
+			exit;
 		}
 
 		/**
-		 * Get all the settings for this plugin for woocommerce_admin_fields() function.
+		 * Get settings.
 		 *
-		 * @see woocommerce_admin_fields()
+		 * @version 3.0.0
+		 * @since   2.0.0
 		 *
-		 * @return array Array of settings for woocommerce_admin_fields() function.
+		 * @return array
 		 */
 		public function get_settings() {
-			$settings[] = array(
-				'title' => __( 'Import', 'export-woocommerce' ),
-				'type'  => 'title',
-				'id'    => 'alg_wc_export_import_options',
-				'desc'  => __( 'Import products by csv/xml', 'export-woocommerce' ),
+			$settings = array(
+				array(
+					'title' => __( 'Import Products', 'export-woocommerce' ),
+					'type'  => 'title',
+					'id'    => 'alg_wc_export_import_options',
+					'desc'  => __( 'Add or update products with a CSV or XML file. The easiest way: export your products, change the file, and upload it here.', 'export-woocommerce' ) . ' ' .
+						__( 'Orders and customers cannot be imported.', 'export-woocommerce' ),
+				),
+				array(
+					'type' => 'sectionend',
+					'id'   => 'alg_wc_export_import_section_end',
+				),
 			);
 
-			$settings[] = array(
-				'type' => 'sectionend',
-				'id'   => 'alg_wc_export_import_section_end',
-			);
-
+			/**
+			 * Filters the settings of the import section.
+			 *
+			 * @since 2.0.0
+			 *
+			 * @param array $settings Settings.
+			 */
 			return apply_filters( 'alg_wc_export_import_settings', $settings );
 		}
 
 		/**
-		 * Get all the settings for this plugin for woocommerce_admin_fields() function.
+		 * Get match fields.
 		 *
-		 * @version 2.4.0
+		 * @version 3.0.0
+		 * @since   2.0.0
 		 *
-		 * @see woocommerce_admin_fields()
+		 * @param array $data File data, see `read_file()`.
 		 *
-		 * @return array Array of settings for woocommerce_admin_fields() function.
+		 * @return array
 		 */
-		public function get_match_fields() {
-			$settings[] = array(
-				'title' => __( 'Import', 'export-woocommerce' ),
-				'type'  => 'title',
-				'id'    => 'alg_wc_export_import_options',
-				'desc'  => __( 'Choose match fields and run import', 'export-woocommerce' ),
+		public function get_match_fields( $data ) {
+			$rows     = count( $data['rows'] );
+			$settings = array(
+				array(
+					'title' => __( 'Import Products', 'export-woocommerce' ),
+					'type'  => 'title',
+					'id'    => 'alg_wc_export_import_options',
+					'desc'  => sprintf(
+						/* translators: %s: Number of rows. */
+						_n( 'The file has %s row.', 'The file has %s rows.', $rows, 'export-woocommerce' ),
+						number_format_i18n( $rows )
+					) . ' ' .
+						__( 'Choose the column of the file for each product field. Fields without a column, and empty cells, are left as they are.', 'export-woocommerce' ) . ' ' .
+						__( 'An import cannot be undone, so make a backup first.', 'export-woocommerce' ),
+				),
+				array(
+					'title'   => __( 'Products that are already in the store', 'export-woocommerce' ),
+					'desc'    => __( 'Found by SKU, or by product ID when the row has no SKU or its SKU is not used yet.', 'export-woocommerce' ),
+					'id'      => 'alg_wc_export_import_existing',
+					'type'    => 'select',
+					'default' => 'update',
+					'options' => array(
+						'update' => __( 'Update them', 'export-woocommerce' ),
+						'skip'   => __( 'Skip them', 'export-woocommerce' ),
+						'copy'   => __( 'Add every row as a new product', 'export-woocommerce' ),
+					),
+				),
 			);
 
-			$this->filetype = $this->get_current_filetype();
-			if ( 'xml' === strtolower( $this->filetype ) ) {
-				$heads = $this->get_options_from_xml_head();
-			} else {
-				$heads = $this->get_options_from_csv_head();
-			}
-
-			$fields         = alg_wc_export()->fields_helper->get_product_export_fields();
-			$allowed_fields = alg_wc_export()->fields_helper->get_product_export_import_fields_ids();
-			if ( ! empty( $fields ) ) {
-				foreach ( $fields as $field_name => $field_title ) {
-
-					if ( in_array( $field_name, $allowed_fields, true ) ) {
-						$field_title_sanitize = trim( $field_title, "\\xef\\xbb\\xbf" );
-						$field_title_sanitize = str_replace( "\xEF\xBB\xBF", '', $field_title_sanitize );
-
-						if ( 'xml' === strtolower( $this->filetype ) ) {
-							$fld_name_with_product = ( strpos( $field_name, 'product-' ) === 0 ? $field_name : 'product-' . $field_name );
-							$default               = $this->get_default_selected( $heads, $fld_name_with_product, true );
-						} else {
-							$default = $this->get_default_selected( $heads, $field_title_sanitize );
-						}
-						$settings[] = array(
-							'title'   => $field_title,
-							'type'    => 'select',
-							'id'      => 'alg_wc_export_import_options_' . $field_name,
-							'default' => $default,
-							'options' => $heads,
-							'desc'    => '',
-						);
-					}
+			$heads   = array_merge( array( __( 'Choose field from imported file', 'export-woocommerce' ) ), $data['heads'] );
+			$fields  = alg_wc_export()->fields_helper->get_product_export_fields();
+			$titles  = (array) get_option( 'alg_export_products_fields_titles', array() );
+			$allowed = alg_wc_export()->fields_helper->get_product_export_import_fields_ids();
+			foreach ( $fields as $field_id => $title ) {
+				if ( in_array( $field_id, $allowed, true ) ) {
+					$settings[] = array(
+						'title'   => $title,
+						'type'    => 'select',
+						'id'      => 'alg_wc_export_import_options_' . $field_id,
+						'default' => $this->get_default_column( $data['heads'], array( $title, $titles[ $field_id ] ?? '', $field_id, str_replace( 'product-', '', $field_id ) ) ),
+						'options' => $heads,
+					);
 				}
 			}
 
@@ -245,497 +233,634 @@ if ( ! class_exists( 'Alg_WC_Export_Import_Products' ) ) :
 				'id'   => 'alg_wc_export_import_section_end',
 			);
 
+			/**
+			 * Filters the fields of the second import step.
+			 *
+			 * @since 2.0.0
+			 *
+			 * @param array $settings Settings.
+			 */
 			return apply_filters( 'alg_wc_export_import_match_fields', $settings );
 		}
 
 		/**
-		 * Get default selected.
+		 * Find the column of a field.
 		 *
-		 * @version 2.4.0
+		 * @version 3.0.0
+		 * @since   3.0.0
 		 *
-		 * @param array  $haystack The array to search in.
-		 * @param string $needle   The value to search for.
-		 * @param bool   $xml      Whether the haystack is from an XML file.
+		 * @param array $heads Column titles.
+		 * @param array $names Names of the field.
 		 *
-		 * @return int The index of the found value or 0 if not found.
+		 * @return int Column number, zero for none.
 		 */
-		public function get_default_selected( $haystack, $needle, $xml = false ) {
-			$return = 0;
-
-			if ( ! empty( $haystack ) && is_array( $haystack ) ) {
-
-				if ( $xml ) {
-					$haystack = array_map(
-						function ( $item ) {
-							$item = ( strpos( $item, 'product-' ) === 0 ? $item : 'product-' . $item );
-							return $item;
-						},
-						$haystack
-					);
-				} else {
-					$haystack = array_map(
-						function ( $item ) {
-							$item = str_replace( "\xEF\xBB\xBF", '', $item );
-							$item = trim( $item, "\\xef\\xbb\\xbf" );
-							return $item;
-						},
-						$haystack
-					);
+		public function get_default_column( $heads, $names ) {
+			$heads = array_map( 'sanitize_title', $heads );
+			foreach ( $names as $name ) {
+				$name  = sanitize_title( $name );
+				$index = ( '' !== $name ? array_search( $name, $heads, true ) : false );
+				if ( false !== $index ) {
+					return $index + 1;
 				}
-
-				$return = array_search( $needle, $haystack, true );
 			}
-
-			return $return;
+			return 0;
 		}
 
 		/**
-		 * Save file to tmp.
+		 * Keep the uploaded file until the import runs.
 		 *
-		 * @version 2.4.0
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return string Error, empty if all is well.
 		 */
-		public function save_file_to_tmp() {
-			// phpcs:disable WordPress.Security.NonceVerification.Missing -- See `Alg_WC_Export_Import_Products::update_settings()`.
+		public function save_file() {
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- See `update_settings()`.
 			if (
-				! empty( $_POST['alg_export_upload_actioned'] ) &&
-				'upload' === sanitize_text_field( wp_unslash( $_POST['alg_export_upload_actioned'] ) ) &&
-				isset( $_FILES['alg_export_upload_import_file'] ) &&
-				! empty( $_FILES['alg_export_upload_import_file']['name'] ) &&
-				isset( $_FILES['alg_export_upload_import_file']['tmp_name'] )
+				empty( $_FILES['alg_export_upload_import_file']['name'] ) ||
+				empty( $_FILES['alg_export_upload_import_file']['tmp_name'] ) ||
+				! is_uploaded_file( $_FILES['alg_export_upload_import_file']['tmp_name'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			) {
-				$this->create_tmp_dir();
+				return __( 'Please select a file.', 'export-woocommerce' );
+			}
 
-				$file_name = sanitize_file_name( $_FILES['alg_export_upload_import_file']['name'] );
+			$type = strtolower( pathinfo( sanitize_file_name( wp_unslash( $_FILES['alg_export_upload_import_file']['name'] ) ), PATHINFO_EXTENSION ) );
+			if ( ! in_array( $type, array( 'csv', 'xml' ), true ) ) {
+				return __( 'Please select a CSV or XML file.', 'export-woocommerce' );
+			}
 
-				$file_temp = $_FILES['alg_export_upload_import_file']['tmp_name']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-				if ( ! is_uploaded_file( $file_temp ) ) {
-					return;
-				}
-
-				$image_data = file_get_contents( $file_temp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-				$filename   = basename( $file_name );
-
-				$file_type = wp_check_filetype( $file_name );
-				$filename  = uniqid() . '-' . time() . '.' . $file_type['ext'];
-
-				$upload     = wp_upload_dir();
-				$upload_dir = trailingslashit( $upload['basedir'] );
-				$file       = $upload_dir . '/' . $this->dir . '/' . $filename;
-
-				@file_put_contents( $file, $image_data ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPress.PHP.NoSilencedErrors.Discouraged
-				$this->save_file_to_session( $file );
+			$this->delete_file();
+			$file = Alg_WC_Export_Job::get_path( strtolower( wp_generate_password( 40, false ) ), 'upload' );
+			if ( ! move_uploaded_file( $_FILES['alg_export_upload_import_file']['tmp_name'], $file ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, Generic.PHP.ForbiddenFunctions.Found
+				return __( 'The file could not be saved.', 'export-woocommerce' );
 			}
 			// phpcs:enable WordPress.Security.NonceVerification.Missing
-		}
 
-		/**
-		 * Get current filetype.
-		 */
-		public function get_current_filetype() {
-			$file = $this->get_file_from_session();
-			if ( $file ) {
-				$file_name = basename( $file );
-				$filetype  = wp_check_filetype( $file_name );
-				return $filetype['ext'];
+			set_transient(
+				$this->get_transient_name( 'file' ),
+				array(
+					'file' => $file,
+					'type' => $type,
+				),
+				DAY_IN_SECONDS
+			);
+			$data = $this->read_file();
+			if ( ! $data || empty( $data['rows'] ) ) {
+				$this->delete_file();
+				return __( 'No rows were found in the file.', 'export-woocommerce' );
 			}
 			return '';
 		}
 
 		/**
-		 * Save file to session.
+		 * Delete the uploaded file.
 		 *
-		 * @param string $file File path to save in session.
+		 * @version 3.0.0
+		 * @since   3.0.0
 		 */
-		public function save_file_to_session( $file ) {
-			$_SESSION['alg_export_upload_import_file'] = $file;
-			// For REST API.
-			session_write_close();
+		public function delete_file() {
+			$upload = get_transient( $this->get_transient_name( 'file' ) );
+			if ( ! empty( $upload['file'] ) ) {
+				wp_delete_file( $upload['file'] );
+			}
+			delete_transient( $this->get_transient_name( 'file' ) );
 		}
 
 		/**
-		 * Get file from session.
+		 * Read the uploaded file.
 		 *
-		 * @version 2.4.0
+		 * @version 3.0.0
+		 * @since   3.0.0
 		 *
-		 * @return string|false
+		 * @return array|false `heads` and `rows`.
 		 */
-		public function get_file_from_session() {
-			if (
-				! empty( $_SESSION['alg_export_upload_import_file'] ) &&
-				file_exists( $_SESSION['alg_export_upload_import_file'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			) {
-				return $_SESSION['alg_export_upload_import_file']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		public function read_file() {
+			$upload = get_transient( $this->get_transient_name( 'file' ) );
+			if ( empty( $upload['file'] ) || ! is_file( $upload['file'] ) ) {
+				return false;
 			}
-			return false;
+			$content = file_get_contents( $upload['file'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			return ( 'xml' === $upload['type'] ? $this->read_xml( $content ) : $this->read_csv( $content ) );
 		}
 
 		/**
-		 * Create tmp dir.
-		 */
-		public function create_tmp_dir() {
-			$upload     = wp_upload_dir();
-			$upload_dir = trailingslashit( $upload['basedir'] );
-			$upload_dir = $upload_dir . '/' . $this->dir;
-			if ( ! is_dir( $upload_dir ) ) {
-				wp_mkdir_p( $upload_dir );
-			}
-		}
-
-		/**
-		 * Get options from CSV head.
+		 * Read CSV. The separator is found by the first line.
 		 *
-		 * @version 2.4.0
-		 */
-		public function get_options_from_csv_head() {
-			$file_in_session = $this->get_file_from_session();
-
-			$buffer = array( 'Choose field from imported file' );
-
-			if ( ! $file_in_session ) {
-				return $buffer;
-			}
-
-			$fd = fopen( $file_in_session, 'r' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-
-			$counter = 0;
-			while ( ! feof( $fd ) ) {
-				if ( 1 === $counter ) {
-					break;
-				}
-
-				$prebuffer = fgetcsv( $fd, 5000 );
-				$buffer    = array_merge( $buffer, $prebuffer );
-
-				++$counter;
-			}
-
-			fclose( $fd ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-
-			return $buffer;
-		}
-
-		/**
-		 * Get options from XML head.
+		 * @version 3.0.0
+		 * @since   3.0.0
 		 *
-		 * @version 2.4.0
-		 */
-		public function get_options_from_xml_head() {
-			$buffer[] = 'Choose field from imported file';
-
-			$this->decoded_xml = $this->xml_file_decode();
-
-			if ( ! empty( $this->decoded_xml['item'] ) ) {
-				$counter = 0;
-
-				if ( isset( $this->decoded_xml['item'][0] ) ) {
-					foreach ( $this->decoded_xml['item'] as $item ) {
-						if ( 1 === $counter ) {
-							break;
-						}
-
-						$prebuffer = array_keys( $item );
-
-						++$counter;
-					}
-				} else {
-					$prebuffer = array_keys( $this->decoded_xml['item'] );
-				}
-
-				$buffer = array_merge( $buffer, $prebuffer );
-			}
-
-			return $buffer;
-		}
-
-		/**
-		 * XML file decode.
-		 *
-		 * @version 2.4.0
-		 */
-		public function xml_file_decode() {
-			$file_in_session = $this->get_file_from_session();
-
-			$xml_file = file_get_contents( $file_in_session ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-
-			// Convert xml string into an object.
-			$xml_string = @simplexml_load_string( $xml_file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-
-			// Convert into json.
-			$encoded = wp_json_encode( $xml_string );
-
-			// Convert into associative array.
-			$elements = json_decode( $encoded, true );
-
-			return $elements;
-		}
-
-		/**
-		 * Get options from CSV all.
-		 *
-		 * @version 2.4.0
-		 */
-		public function get_options_from_csv_all() {
-			$file_in_session = $this->get_file_from_session();
-
-			$buffer = array();
-
-			if ( ! $file_in_session ) {
-				return $buffer;
-			}
-
-			$fd = fopen( $file_in_session, 'r' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-
-			while ( ! feof( $fd ) ) {
-				$buffer[] = fgetcsv( $fd, 5000 );
-			}
-
-			fclose( $fd ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-
-			return $buffer;
-		}
-
-		/**
-		 * Get options from XML all.
-		 */
-		public function get_options_from_xml_all() {
-
-			$this->decoded_xml = $this->xml_file_decode();
-			$buffer            = array();
-
-			$counter = 0;
-			if ( isset( $this->decoded_xml['item'] ) && ! empty( $this->decoded_xml['item'] ) ) {
-				if ( isset( $this->decoded_xml['item'][0] ) ) {
-					foreach ( $this->decoded_xml['item'] as $item ) {
-
-						$buffer[] = array_values( $item );
-						++$counter;
-					}
-				} else {
-					$buffer[] = array_values( $this->decoded_xml['item'] );
-				}
-			}
-
-			return $buffer;
-		}
-
-		/**
-		 * Run import.
-		 *
-		 * @version 2.4.0
-		 */
-		public function run_import() {
-			$this->filetype = $this->get_current_filetype();
-			if ( 'xml' === $this->filetype ) {
-				$lines = $this->xml_parser();
-			} elseif ( 'csv' === $this->filetype ) {
-				$lines = $this->csv_parser();
-			}
-
-			$this->matched_column = $this->match_column_with_field();
-
-			if ( ! empty( $this->filetype ) ) {
-				if ( is_array( $lines ) && ! empty( $lines ) ) {
-					$cnt = 0;
-					foreach ( $lines as $line ) {
-						if (
-							(
-								( $cnt > 0 && 'csv' === $this->filetype ) ||
-								'xml' === $this->filetype
-							) &&
-							! empty( $line )
-						) {
-							$this->insert_product( $line );
-						}
-						++$cnt;
-					}
-				}
-			}
-		}
-
-		/**
-		 * Insert product.
-		 *
-		 * @param array $line Array containing product data.
-		 */
-		public function insert_product( $line ) {
-			$product_id                = ( ! empty( $this->matched_column['product-id'] ) ? $line[ $this->matched_column['product-id'] - 1 ] : 0 );
-			$product_name              = ( ! empty( $this->matched_column['product-name'] ) ? $line[ $this->matched_column['product-name'] - 1 ] : '' );
-			$product_sku               = ( ! empty( $this->matched_column['product-sku'] ) ? $line[ $this->matched_column['product-sku'] - 1 ] : '' );
-			$product_stock             = ( ! empty( $this->matched_column['product-stock'] ) ? $line[ $this->matched_column['product-stock'] - 1 ] : '' );
-			$product_stock_quantity    = ( ! empty( $this->matched_column['product-stock-quantity'] ) ? $line[ $this->matched_column['product-stock-quantity'] - 1 ] : '' );
-			$product_regular_price     = ( ! empty( $this->matched_column['product-regular-price'] ) ? $line[ $this->matched_column['product-regular-price'] - 1 ] : '' );
-			$product_sale_price        = ( ! empty( $this->matched_column['product-sale-price'] ) ? $line[ $this->matched_column['product-sale-price'] - 1 ] : '' );
-			$product_price             = ( ! empty( $this->matched_column['product-price'] ) ? $line[ $this->matched_column['product-price'] - 1 ] : '' );
-			$product_type              = ( ! empty( $this->matched_column['product-type'] ) ? $line[ $this->matched_column['product-type'] - 1 ] : 'simple' );
-			$product_image_url         = ( ! empty( $this->matched_column['product-image-url'] ) ? $line[ $this->matched_column['product-image-url'] - 1 ] : '' );
-			$product_short_description = ( ! empty( $this->matched_column['product-short-description'] ) ? $line[ $this->matched_column['product-short-description'] - 1 ] : '' );
-			$product_description       = ( ! empty( $this->matched_column['product-description'] ) ? $line[ $this->matched_column['product-description'] - 1 ] : '' );
-			$product_status            = ( ! empty( $this->matched_column['product-status'] ) ? $line[ $this->matched_column['product-status'] - 1 ] : 'publish' );
-			$product_width             = ( ! empty( $this->matched_column['product-width'] ) ? $line[ $this->matched_column['product-width'] - 1 ] : '' );
-			$product_length            = ( ! empty( $this->matched_column['product-length'] ) ? $line[ $this->matched_column['product-length'] - 1 ] : '' );
-			$product_height            = ( ! empty( $this->matched_column['product-height'] ) ? $line[ $this->matched_column['product-height'] - 1 ] : '' );
-			$product_weight            = ( ! empty( $this->matched_column['product-weight'] ) ? $line[ $this->matched_column['product-weight'] - 1 ] : '' );
-			$product_downloadable      = ( ! empty( $this->matched_column['product-downloadable'] ) ? $line[ $this->matched_column['product-downloadable'] - 1 ] : '' );
-			$product_virtual           = ( ! empty( $this->matched_column['product-virtual'] ) ? $line[ $this->matched_column['product-virtual'] - 1 ] : '' );
-			$product_sold_individually = ( ! empty( $this->matched_column['product-sold-individually'] ) ? $line[ $this->matched_column['product-sold-individually'] - 1 ] : '' );
-			$product_manage_stock      = ( ! empty( $this->matched_column['product-manage-stock'] ) ? $line[ $this->matched_column['product-manage-stock'] - 1 ] : '' );
-			$product_stock_status      = ( ! empty( $this->matched_column['product-stock-status'] ) ? $line[ $this->matched_column['product-stock-status'] - 1 ] : '' );
-			$product_backorders        = ( ! empty( $this->matched_column['product-backorders'] ) ? $line[ $this->matched_column['product-backorders'] - 1 ] : '' );
-			$product_featured          = ( ! empty( $this->matched_column['product-featured'] ) ? $line[ $this->matched_column['product-featured'] - 1 ] : '' );
-			$product_visibility        = ( ! empty( $this->matched_column['product-visibility'] ) ? $line[ $this->matched_column['product-visibility'] - 1 ] : '' );
-
-			$postdata = array();
-
-			if ( ! empty( $product_description ) ) {
-				$postdata['post_content'] = $product_description;
-			}
-			if ( ! empty( $product_short_description ) ) {
-				$postdata['post_excerpt'] = $product_short_description;
-			}
-			if ( ! empty( $product_name ) ) {
-				$postdata['post_title'] = $product_name;
-			}
-			if ( ! empty( $product_status ) ) {
-				$postdata['post_status'] = $product_status;
-			}
-			$postdata['post_type'] = 'product';
-
-			$product_id = wp_insert_post( $postdata, false );
-
-			if ( is_wp_error( $product_id ) ) {
-				$error_string = $post_id->get_error_message();
-			}
-
-			if ( $product_id > 0 ) {
-				if ( ! empty( $product_type ) ) {
-					wp_set_object_terms( $product_id, $product_type, 'product_type' );
-				}
-
-				if ( ! empty( $product_visibility ) ) {
-					update_post_meta( $product_id, '_visibility', $product_visibility );
-				}
-				if ( ! empty( $product_stock_status ) ) {
-					update_post_meta( $product_id, '_stock_status', $product_stock_status );
-				}
-
-				if ( ! empty( $product_downloadable ) ) {
-					update_post_meta( $product_id, '_downloadable', $product_downloadable );
-				}
-				if ( ! empty( $product_virtual ) ) {
-					update_post_meta( $product_id, '_virtual', $product_virtual );
-				}
-				if ( ! empty( $product_regular_price ) ) {
-					update_post_meta( $product_id, '_regular_price', $product_regular_price );
-				}
-				if ( ! empty( $product_sale_price ) ) {
-					update_post_meta( $product_id, '_sale_price', $product_sale_price );
-				}
-
-				if ( ! empty( $product_featured ) ) {
-					update_post_meta( $product_id, '_featured', $product_featured );
-				}
-				if ( ! empty( $product_weight ) ) {
-					update_post_meta( $product_id, '_weight', $product_weight );
-				}
-				if ( ! empty( $product_length ) ) {
-					update_post_meta( $product_id, '_length', $product_length );
-				}
-				if ( ! empty( $product_width ) ) {
-					update_post_meta( $product_id, '_width', $product_width );
-				}
-				if ( ! empty( $product_height ) ) {
-					update_post_meta( $product_id, '_height', $product_height );
-				}
-				if ( ! empty( $product_sku ) ) {
-					update_post_meta( $product_id, '_sku', $product_sku );
-				}
-				if ( ! empty( $product_price ) ) {
-					update_post_meta( $product_id, '_price', $product_price );
-				}
-				if ( ! empty( $product_sold_individually ) ) {
-					update_post_meta( $product_id, '_sold_individually', $product_sold_individually );
-				}
-				if ( ! empty( $product_manage_stock ) ) {
-					update_post_meta( $product_id, '_manage_stock', $product_manage_stock );
-				}
-				if ( ! empty( $product_backorders ) ) {
-					update_post_meta( $product_id, '_backorders', $product_backorders );
-				}
-				if ( ! empty( $product_stock_quantity ) ) {
-					update_post_meta( $product_id, '_stock', $product_stock_quantity );
-				}
-				if ( ! empty( $product_stock ) ) {
-					update_post_meta( $product_id, '_stock', $product_stock );
-				}
-			}
-		}
-
-		/**
-		 * CSV parser.
-		 */
-		public function csv_parser() {
-			return $this->get_options_from_csv_all();
-		}
-
-		/**
-		 * XML parser.
-		 */
-		public function xml_parser() {
-			return $this->get_options_from_xml_all();
-		}
-
-		/**
-		 * Match column with field.
-		 *
-		 * @version 2.4.0
+		 * @param string $content Content of the file.
 		 *
 		 * @return array
 		 */
-		public function match_column_with_field() {
-			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- See `Alg_WC_Export_Import_Products::update_settings()`.
-			$return = array();
-			if (
-				! empty( $_REQUEST['alg_export_upload_actioned'] ) &&
-				'run_import' === sanitize_text_field( wp_unslash( $_REQUEST['alg_export_upload_actioned'] ) )
-			) {
-				$allowed_fields = alg_wc_export()->fields_helper->get_product_export_import_fields_ids();
-				if ( is_array( $allowed_fields ) && ! empty( $allowed_fields ) ) {
-					foreach ( $allowed_fields as $field ) {
-						$request_field_name = 'alg_wc_export_import_options_' . $field;
-						$return[ $field ]   = sanitize_text_field( wp_unslash( $_REQUEST[ $request_field_name ] ?? '' ) );
+		public function read_csv( $content ) {
+			$content = str_replace( Alg_WC_Export_File::BOM, '', $content );
+			if ( function_exists( 'mb_check_encoding' ) && ! mb_check_encoding( $content, 'UTF-8' ) ) {
+				$content = mb_convert_encoding( $content, 'UTF-8', 'Windows-1252' ); // Saved by an older Excel.
+			}
+
+			$file = fopen( 'php://temp', 'r+' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+			fwrite( $file, $content ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+
+			$separator = ',';
+			$most      = 0;
+			foreach ( array( ',', ';', "\t", '|', (string) get_option( 'alg_export_csv_separator', ',' ) ) as $try ) {
+				if ( 1 === strlen( $try ) ) {
+					rewind( $file );
+					$columns = count( (array) fgetcsv( $file, 0, $try, '"', '' ) );
+					if ( $columns > $most ) {
+						$most      = $columns;
+						$separator = $try;
 					}
 				}
 			}
-			return $return;
-			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+			rewind( $file );
+			$heads = array();
+			$rows  = array();
+			while ( false !== ( $line = fgetcsv( $file, 0, $separator, '"', '' ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+				if ( array( null ) === $line ) {
+					continue;
+				}
+				if ( empty( $heads ) ) {
+					$heads = array_map( 'trim', $line );
+				} else {
+					$rows[] = array_map( array( $this, 'unescape_formula' ), $line );
+				}
+			}
+			fclose( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+
+			return array(
+				'heads' => $heads,
+				'rows'  => $rows,
+			);
 		}
 
 		/**
-		 * General admin notice.
+		 * Remove the mark that the export puts before a text that looks like a formula.
 		 *
-		 * @version 2.4.0
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string|null $value Value.
+		 *
+		 * @return string
+		 */
+		public function unescape_formula( $value ) {
+			$value = (string) $value;
+			return ( preg_match( "/^'[=+\-@\t\r]/", $value ) ? substr( $value, 1 ) : $value );
+		}
+
+		/**
+		 * Read XML.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $content Content of the file.
+		 *
+		 * @return array|false
+		 */
+		public function read_xml( $content ) {
+			$errors = libxml_use_internal_errors( true );
+			$xml    = simplexml_load_string( $content, 'SimpleXMLElement', LIBXML_NONET );
+			libxml_clear_errors();
+			libxml_use_internal_errors( $errors );
+			if ( ! $xml ) {
+				return false;
+			}
+
+			$heads = array();
+			$items = array();
+			foreach ( $xml->item as $element ) {
+				$item = array();
+				foreach ( $element->children() as $name => $value ) {
+					$item[ $name ]  = (string) $value;
+					$heads[ $name ] = $name;
+				}
+				$items[] = $item;
+			}
+
+			$heads = array_values( $heads );
+			$rows  = array();
+			foreach ( $items as $item ) {
+				$row = array();
+				foreach ( $heads as $name ) {
+					$row[] = ( $item[ $name ] ?? '' );
+				}
+				$rows[] = $row;
+			}
+			return array(
+				'heads' => $heads,
+				'rows'  => $rows,
+			);
+		}
+
+		/**
+		 * Run the import.
+		 *
+		 * @version 3.0.0
+		 * @since   2.0.0
+		 *
+		 * @return array Result: `added`, `updated`, `unchanged`, `skipped` and `reasons`, or `error`.
+		 */
+		public function run_import() {
+			$data = $this->read_file();
+			if ( ! $data ) {
+				return array( 'error' => __( 'The uploaded file was not found. Please upload it again.', 'export-woocommerce' ) );
+			}
+
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- See `update_settings()`.
+			foreach ( alg_wc_export()->fields_helper->get_product_export_import_fields_ids() as $field_id ) {
+				$column = absint( $_POST[ 'alg_wc_export_import_options_' . $field_id ] ?? 0 );
+				if ( $column > 0 ) {
+					$this->matched_column[ $field_id ] = $column;
+				}
+			}
+			$existing = ( isset( $_POST['alg_wc_export_import_existing'] ) ? sanitize_key( $_POST['alg_wc_export_import_existing'] ) : 'update' );
+			// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+			if ( empty( $this->matched_column ) ) {
+				return array( 'error' => __( 'Nothing was imported: no column of the file was chosen for a product field.', 'export-woocommerce' ) );
+			}
+
+			wc_set_time_limit( 0 );
+
+			$result = array(
+				'added'     => 0,
+				'updated'   => 0,
+				'unchanged' => 0,
+				'skipped'   => 0,
+				'reasons'   => array(),
+			);
+			foreach ( $data['rows'] as $i => $line ) {
+				$values = array();
+				foreach ( $this->matched_column as $field_id => $column ) {
+					$value = (string) ( $line[ $column - 1 ] ?? '' );
+					if ( '' !== trim( $value ) ) {
+						$values[ $field_id ] = ( false === strpos( $field_id, 'description' ) ? trim( $value ) : $value );
+					}
+				}
+
+				$status = $this->import_product( $values, $existing );
+				if ( is_wp_error( $status ) ) {
+					++$result['skipped'];
+					if ( count( $result['reasons'] ) < 10 ) {
+						/* translators: %1$s: Row number, %2$s: Reason. */
+						$result['reasons'][] = sprintf( __( 'Row %1$s: %2$s', 'export-woocommerce' ), $i + 2, $status->get_error_message() );
+					}
+				} else {
+					++$result[ $status ];
+				}
+			}
+			return $result;
+		}
+
+		/**
+		 * Find the product of a row.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array $values Values.
+		 *
+		 * @return WC_Product|false
+		 */
+		public function find_product( $values ) {
+			$sku = ( $values['product-sku'] ?? '' );
+			if ( '' !== $sku ) {
+				$product_id = wc_get_product_id_by_sku( $sku );
+				if ( $product_id ) {
+					return wc_get_product( $product_id );
+				}
+			}
+
+			$id      = absint( $values['product-id'] ?? 0 );
+			$product = ( $id ? wc_get_product( $id ) : false );
+
+			// The same number in another store is another product: do not overwrite a product that has its own SKU and its own name.
+			if (
+				$product && '' !== $sku && '' !== (string) $product->get_sku() &&
+				isset( $values['product-name'] ) && $values['product-name'] !== $product->get_name()
+			) {
+				return false;
+			}
+			return $product;
+		}
+
+		/**
+		 * Add or update a product.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array  $values   Field ID => value, without empty values.
+		 * @param string $existing What to do with products that are already in the store: `update`, `skip` or `copy`.
+		 *
+		 * @return string|WP_Error `added`, `updated` or `unchanged`.
+		 */
+		public function import_product( $values, $existing ) {
+			if ( empty( $values ) ) {
+				return new WP_Error( 'empty', __( 'the row is empty.', 'export-woocommerce' ) );
+			}
+
+			$product = ( 'copy' !== $existing ? $this->find_product( $values ) : false );
+			$is_new  = ! $product;
+			if ( $product && 'skip' === $existing ) {
+				return new WP_Error( 'exists', __( 'the product is already in the store.', 'export-woocommerce' ) );
+			}
+
+			if ( $is_new ) {
+				$type = strtolower( $values['product-type'] ?? 'simple' );
+				if ( 'variation' === $type ) {
+					return new WP_Error( 'variation', __( 'a new variation cannot be added, only updated.', 'export-woocommerce' ) );
+				}
+				if ( ! isset( $values['product-name'] ) ) {
+					return new WP_Error( 'name', __( 'a new product needs a name.', 'export-woocommerce' ) );
+				}
+				$class   = WC_Product_Factory::get_classname_from_product_type( $type );
+				$class   = ( $class && class_exists( $class ) ? $class : 'WC_Product_Simple' );
+				$product = new $class();
+				$product->set_status( 'publish' );
+				if ( 'copy' === $existing && isset( $values['product-sku'] ) ) {
+					$values['product-sku'] = wc_product_generate_unique_sku( 0, $values['product-sku'] );
+				}
+			}
+
+			try {
+				$this->set_values( $product, $values, $is_new );
+				if ( ! $is_new && empty( $product->get_changes() ) ) {
+					return 'unchanged';
+				}
+				if ( ! $product->save() ) {
+					return new WP_Error( 'save', __( 'the product could not be saved.', 'export-woocommerce' ) );
+				}
+			} catch ( Exception $e ) {
+				return new WP_Error( 'save', $e->getMessage() );
+			}
+			return ( $is_new ? 'added' : 'updated' );
+		}
+
+		/**
+		 * Set the values of a product.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param WC_Product $product Product.
+		 * @param array      $values  Values.
+		 * @param bool       $is_new  Whether the product is new.
+		 */
+		public function set_values( $product, $values, $is_new ) {
+			$is_variation = $product->is_type( 'variation' );
+			$is_parent    = ( $product->is_type( 'variable' ) || $product->is_type( 'grouped' ) );
+
+			// Texts.
+			if ( isset( $values['product-name'] ) && ! $is_variation ) {
+				$product->set_name( $this->get_text( trim( $values['product-name'] ), $product->get_name( 'edit' ) ) );
+			}
+			if ( isset( $values['product-description'] ) ) {
+				$product->set_description( $this->get_text( $values['product-description'], $product->get_description( 'edit' ) ) );
+			}
+			if ( isset( $values['product-short-description'] ) && ! $is_variation ) {
+				$product->set_short_description( $this->get_text( $values['product-short-description'], $product->get_short_description( 'edit' ) ) );
+			}
+			if ( isset( $values['product-sku'] ) && $values['product-sku'] !== $product->get_sku( 'edit' ) ) {
+				$product->set_sku( wc_clean( $values['product-sku'] ) );
+			}
+
+			// Fields with a fixed list of values.
+			if ( isset( $values['product-status'] ) && array_key_exists( $values['product-status'], get_post_statuses() ) ) {
+				$product->set_status( $values['product-status'] );
+			}
+			if ( isset( $values['product-visibility'] ) && ! $is_variation && array_key_exists( $values['product-visibility'], wc_get_product_visibility_options() ) ) {
+				$product->set_catalog_visibility( $values['product-visibility'] );
+			}
+			if ( isset( $values['product-backorders'] ) && in_array( $values['product-backorders'], array( 'yes', 'no', 'notify' ), true ) ) {
+				$product->set_backorders( $values['product-backorders'] );
+			}
+
+			// Prices: the cells of variable and grouped products have the prices of their children.
+			if ( ! $is_parent ) {
+				$regular = $this->get_number( $values['product-regular-price'] ?? ( isset( $values['product-sale-price'] ) ? '' : ( $values['product-price'] ?? '' ) ) );
+				$sale    = $this->get_number( $values['product-sale-price'] ?? '' );
+				if ( '' !== $regular && ( isset( $values['product-regular-price'] ) || ! $product->is_on_sale( 'edit' ) ) ) {
+					$product->set_regular_price( $regular );
+				}
+				if ( '' !== $sale ) {
+					$product->set_sale_price( $sale );
+				}
+			}
+
+			// Stock.
+			$manage_stock = ( isset( $values['product-manage-stock'] ) ? $this->get_bool( $values['product-manage-stock'] ) : null );
+			$quantity     = $this->get_number( $values['product-stock-quantity'] ?? ( $values['product-stock'] ?? '' ) );
+			if ( null !== $manage_stock ) {
+				$product->set_manage_stock( $manage_stock );
+			}
+			if ( '' !== $quantity && ! $is_parent && false !== $manage_stock ) {
+				$product->set_manage_stock( true );
+				$product->set_stock_quantity( $quantity );
+			}
+			if ( isset( $values['product-stock-status'] ) && array_key_exists( $values['product-stock-status'], wc_get_product_stock_status_options() ) ) {
+				$product->set_stock_status( $values['product-stock-status'] );
+			}
+
+			// Sizes.
+			foreach ( array( 'width', 'length', 'height', 'weight' ) as $size ) {
+				$number = $this->get_number( $values[ 'product-' . $size ] ?? '' );
+				if ( '' !== $number ) {
+					$product->{'set_' . $size}( $number );
+				}
+			}
+
+			// Yes or no.
+			foreach (
+				array(
+					'product-downloadable'      => 'set_downloadable',
+					'product-virtual'           => 'set_virtual',
+					'product-sold-individually' => 'set_sold_individually',
+					'product-featured'          => 'set_featured',
+				) as $field_id => $method
+			) {
+				$value = ( isset( $values[ $field_id ] ) ? $this->get_bool( $values[ $field_id ] ) : null );
+				if ( null !== $value && ( ! $is_variation || in_array( $field_id, array( 'product-downloadable', 'product-virtual' ), true ) ) ) {
+					$product->$method( $value );
+				}
+			}
+
+			// Grouped products: the first SKU of the cell is the product itself.
+			if ( isset( $values['product-group-sku'] ) && $product->is_type( 'grouped' ) ) {
+				$skus     = array_slice( explode( get_option( 'alg_export_csv_separator_2_products', '/' ), $values['product-group-sku'] ), 1 );
+				$children = array_filter( array_map( 'wc_get_product_id_by_sku', array_diff( $skus, array( '-', '' ) ) ) );
+				if ( ! empty( $children ) ) {
+					$product->set_children( $children );
+				}
+			}
+
+			// Images.
+			if ( isset( $values['product-image-url'] ) ) {
+				$image_id = $this->get_image_id( $values['product-image-url'], $product, $is_new );
+				if ( $image_id && (int) $product->get_image_id( 'edit' ) !== $image_id ) {
+					$product->set_image_id( $image_id );
+				}
+			}
+			if ( isset( $values['product-gallery-image-url'] ) && ! $is_variation ) {
+				$image_ids = array();
+				foreach ( array_filter( array_map( 'trim', explode( ';', $values['product-gallery-image-url'] ) ) ) as $url ) {
+					$image_ids[] = $this->get_image_id( $url, $product, $is_new );
+				}
+				$image_ids = array_filter( $image_ids );
+				if ( ! empty( $image_ids ) ) {
+					$product->set_gallery_image_ids( $image_ids );
+				}
+			}
+		}
+
+		/**
+		 * Get a text. Users who may save any HTML in WordPress may also import it.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $value   Value.
+		 * @param string $current Current text of the product.
+		 *
+		 * @return string
+		 */
+		public function get_text( $value, $current ) {
+			// Files without "Keep Commas" have no commas: such a file must not remove them from the product.
+			if (
+				false === strpos( $value, ',' ) &&
+				false !== strpos( $current, ',' ) &&
+				preg_replace( '/[\s,]+/', '', $current ) === preg_replace( '/\s+/', '', $value )
+			) {
+				return $current;
+			}
+			return ( current_user_can( 'unfiltered_html' ) ? $value : wp_kses_post( $value ) );
+		}
+
+		/**
+		 * Get a number. A cell with something else gives an empty text, and the field is left as it is.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $value Value.
+		 *
+		 * @return string
+		 */
+		public function get_number( $value ) {
+			$value = trim( (string) $value );
+			if ( preg_match( '/^-?\d+,\d+$/', $value ) ) {
+				$value = str_replace( ',', '.', $value );
+			}
+			return ( is_numeric( $value ) ? $value : '' );
+		}
+
+		/**
+		 * Get yes or no.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $value Value.
+		 *
+		 * @return bool|null Null when it is neither.
+		 */
+		public function get_bool( $value ) {
+			$value = strtolower( $value );
+			if ( in_array( $value, array( '1', 'yes', 'true' ), true ) ) {
+				return true;
+			}
+			return ( in_array( $value, array( '0', 'no', 'false', '-' ), true ) ? false : null );
+		}
+
+		/**
+		 * Get an image of the media library. An image of another site is downloaded.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string     $url     Image address.
+		 * @param WC_Product $product Product.
+		 * @param bool       $is_new  Whether the product is new.
+		 *
+		 * @return int Zero if there is no such image.
+		 */
+		public function get_image_id( $url, $product, $is_new ) {
+			$image_id = attachment_url_to_postid( $url );
+			if ( $image_id ) {
+				return $image_id;
+			}
+
+			// Imported before?
+			$found = get_posts(
+				array(
+					'post_type'   => 'attachment',
+					'post_status' => 'inherit',
+					'numberposts' => 1,
+					'fields'      => 'ids',
+					'meta_key'    => '_alg_wc_export_source_url', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+					'meta_value'  => $url, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				)
+			);
+			if ( ! empty( $found ) ) {
+				return (int) $found[0];
+			}
+
+			if ( ! wp_http_validate_url( $url ) || ! current_user_can( 'upload_files' ) ) {
+				return 0;
+			}
+			$upload = wc_rest_upload_image_from_url( $url );
+			if ( is_wp_error( $upload ) ) {
+				return 0;
+			}
+			$image_id = wc_rest_set_uploaded_image_as_attachment( $upload, ( $is_new ? 0 : $product->get_id() ) );
+			if ( ! $image_id ) {
+				return 0;
+			}
+			update_post_meta( $image_id, '_alg_wc_export_source_url', $url );
+			return (int) $image_id;
+		}
+
+		/**
+		 * The result of the import.
+		 *
+		 * @version 3.0.0
+		 * @since   2.0.0
 		 */
 		public function general_admin_notice() {
-			global $pagenow;
-			$import_done = ( isset( $_GET['import_done'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			if ( 'admin.php' === $pagenow && $import_done ) {
-				echo '<div class="notice notice-success is-dismissible">' .
-					'<p>' . esc_html__( 'Import done successfully !', 'export-woocommerce' ) . '</p>' .
-				'</div>';
+			$result = ( isset( $_GET['import_done'] ) ? get_transient( $this->get_transient_name( 'result' ) ) : false ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( empty( $result ) ) {
+				return;
 			}
-		}
+			delete_transient( $this->get_transient_name( 'result' ) );
 
-		/**
-		 * Clear session file.
-		 *
-		 * @version 2.4.0
-		 */
-		public function clear_session_file() {
-			if ( isset( $_SESSION['alg_export_upload_import_file'] ) ) {
-				$file_in_session = $this->get_file_from_session();
-				wp_delete_file( $file_in_session );
-				$_SESSION['alg_export_upload_import_file'] = '';
+			if ( isset( $result['error'] ) ) {
+				echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( $result['error'] ) . '</p></div>';
+				return;
 			}
+
+			$is_done = ( $result['added'] + $result['updated'] + $result['unchanged'] > 0 );
+			echo '<div class="notice notice-' . ( $is_done ? 'success' : 'warning' ) . ' is-dismissible"><p><strong>' .
+				esc_html( $is_done ? __( 'Import done.', 'export-woocommerce' ) : __( 'Nothing was imported.', 'export-woocommerce' ) ) .
+			'</strong> ' .
+				esc_html(
+					sprintf(
+						/* translators: %1$s: Number of added products, %2$s: Number of updated products, %3$s: Number of products without changes, %4$s: Number of skipped rows. */
+						__( 'Added: %1$s. Updated: %2$s. No changes: %3$s. Skipped: %4$s.', 'export-woocommerce' ),
+						number_format_i18n( $result['added'] ),
+						number_format_i18n( $result['updated'] ),
+						number_format_i18n( $result['unchanged'] ),
+						number_format_i18n( $result['skipped'] )
+					)
+				) .
+			'</p>';
+			if ( ! empty( $result['reasons'] ) ) {
+				echo '<p>' . wp_kses( implode( '<br>', array_map( 'esc_html', $result['reasons'] ) ), array( 'br' => array() ) ) . '</p>';
+			}
+			echo '</div>';
 		}
 	}
 

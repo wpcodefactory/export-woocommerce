@@ -1,17 +1,889 @@
 /**
  * Export WooCommerce - Admin CSS
  *
- * @version 2.4.0
- * @since   2.4.0
+ * @version 3.0.0
+ * @since   3.0.0
  *
  * @author WPFactory
  */
 
-.alg-button-export-tool-settings,
-.alg-button-export-tool-open {
-	background: #00c28e !important;
-	border-color: #009967 !important;
-	color: #fff !important;
-	box-shadow: 0 1px 0 #009967 !important;
-	text-shadow: 0 -1px 1px #009967, 1px 0 1px #009967, 0 1px 1px #009967, -1px 0 1px #009967 !important;
+.alg-wc-export {
+	--alg-wc-export-accent: var(--wp-admin-theme-color, #2271b1);
+	--alg-wc-export-line: #e0e0e0;
+	clear: both;
+	max-width: 1000px;
+	padding-top: 12px;
+}
+
+/* The bar at the top: as wide as the page, right under the admin bar. */
+.alg-wc-export-header {
+	padding: 14px 22px 0;
+	border-bottom: 1px solid #e0e0e0;
+	background: #fff;
+}
+
+.alg-wc-export-header__top {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.alg-wc-export-header__top img {
+	flex: none;
+	width: 40px;
+	height: 40px;
+}
+
+.alg-wc-export-header__name {
+	flex: 1;
+	min-width: 0;
+}
+
+.alg-wc-export-header__name strong {
+	display: block;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.alg-wc-export-header__name span {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.alg-wc-export-header__links {
+	display: flex;
+	flex: none;
+	gap: 20px;
+}
+
+.alg-wc-export-header__links a {
+	text-decoration: none;
+}
+
+.alg-wc-export-header__links a:hover {
+	text-decoration: underline;
+}
+
+.alg-wc-export-header__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 22px;
+	margin-top: 8px;
+}
+
+.alg-wc-export-header__tabs a {
+	margin-bottom: -1px;
+	padding: 9px 0;
+	border-bottom: 3px solid transparent;
+	color: #50575e;
+	font-size: 13px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.alg-wc-export-header__tabs a:hover {
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.alg-wc-export-header__tabs a.current {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	color: #1d2327;
+	font-weight: 600;
+}
+
+/* Cards. */
+.alg-wc-export-card {
+	box-sizing: border-box;
+	margin: 0 0 20px;
+	border: 1px solid var(--alg-wc-export-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.alg-wc-export-card > h2 {
+	margin: 0;
+	padding: 16px 24px;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.alg-wc-export-card > div[id$="-description"] {
+	margin-top: -10px;
+	padding: 0 24px 16px;
+	color: #50575e;
+}
+
+.alg-wc-export-card > div[id$="-description"] > p {
+	max-width: 760px;
+	margin: 0 0 6px;
+}
+
+.alg-wc-export-card > div[id$="-description"] pre {
+	overflow-x: auto;
+}
+
+.alg-wc-export-card .form-table {
+	margin: 0;
+	border-top: 1px solid var(--alg-wc-export-line);
+}
+
+.alg-wc-export-card .form-table:not(:has(tr)) {
+	display: none;
+}
+
+.alg-wc-export-card .form-table th {
+	width: 220px;
+	padding: 18px 16px 18px 24px;
+	font-weight: 500;
+}
+
+.alg-wc-export-card .form-table td.forminp {
+	padding: 14px 24px 14px 0;
+}
+
+.alg-wc-export-card .form-table tr + tr > * {
+	border-top: 1px solid #f0f0f0;
+}
+
+.alg-wc-export-card .form-table p.description {
+	margin: 6px 0 0;
+	font-size: 13px;
+}
+
+.alg-wc-export-card .form-table input[type="text"],
+.alg-wc-export-card .form-table textarea {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.alg-wc-export-card .form-table fieldset {
+	margin: 0;
+	padding: 0;
+}
+
+.alg-wc-export-card .form-table fieldset + fieldset {
+	margin-top: 4px;
+}
+
+.alg-wc-export-card .form-table fieldset label {
+	margin: 0 !important;
+}
+
+/* Yes or no. It is WooCommerce's own checkbox. */
+.alg-wc-export td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]) {
+	position: relative;
+	box-sizing: border-box;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 4px 6px 4px 0;
+	border: 1px solid #757575;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	vertical-align: middle;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.alg-wc-export td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"])::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	float: none;
+	width: 12px;
+	height: 12px;
+	margin: 0;
+	border-radius: 50%;
+	background: #757575;
+	transition: transform 0.15s;
+}
+
+.alg-wc-export td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]):checked {
+	border-color: var(--alg-wc-export-accent);
+	background: var(--alg-wc-export-accent);
+}
+
+.alg-wc-export td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]):checked::before {
+	background: #fff;
+	transform: translateX(16px);
+}
+
+.rtl .alg-wc-export td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]) {
+	margin: 4px 0 4px 6px;
+}
+
+.rtl .alg-wc-export td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"])::before {
+	right: 3px;
+	left: auto;
+}
+
+.rtl .alg-wc-export td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]):checked::before {
+	transform: translateX(-16px);
+}
+
+.alg-wc-export td.forminp-checkbox input[type="checkbox"]:focus-visible {
+	outline: 2px solid var(--alg-wc-export-accent);
+	outline-offset: 2px;
+}
+
+.alg-wc-export td.forminp-checkbox input[type="checkbox"]:disabled {
+	opacity: 0.45;
+}
+
+/* The button that saves stays in view. */
+#mainform > p.submit {
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	margin: 0;
+	padding: 12px 0;
+	background: #f0f0f1;
+	box-shadow: 0 -1px 0 #e0e0e0;
+}
+
+/* Options that are only in Pro. */
+.alg-wc-export .alg-wc-export-pro-badge {
+	display: inline-block;
+	margin-inline-start: 4px;
+	padding: 0 8px;
+	border-radius: 10px;
+	background: var(--alg-wc-export-accent);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-decoration: none;
+	vertical-align: 1px;
+}
+
+.alg-wc-export a.alg-wc-export-pro-badge:hover,
+.alg-wc-export a.alg-wc-export-pro-badge:focus {
+	color: #fff;
+}
+
+.alg-wc-export-card.is-pro {
+	border-color: var(--alg-wc-export-accent);
+}
+
+.alg-wc-export-pro-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 14px 24px;
+	border-radius: 7px;
+	background: #f0f6fc;
+	background: color-mix(in srgb, var(--alg-wc-export-accent) 7%, #fff);
+}
+
+.alg-wc-export-pro-head h2 {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.alg-wc-export-pro-head p {
+	margin: 6px 0 0;
+	color: #50575e;
+}
+
+.alg-wc-export-pro-head .button {
+	flex-shrink: 0;
+}
+
+/* A box next to the settings. */
+.alg-wc-export.has-pro-box {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	align-items: start;
+	max-width: 1300px;
+}
+
+.alg-wc-export.has-pro-box > .alg-wc-export-main {
+	grid-row: 1;
+	grid-column: 1;
+	min-width: 0;
+}
+
+.alg-wc-export-pro-box {
+	position: sticky;
+	top: 52px;
+	grid-row: 1;
+	grid-column: 2;
+	padding: 20px 24px 24px;
+	border-top: 4px solid var(--alg-wc-export-accent);
+}
+
+.alg-wc-export-pro-box > h2 {
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 16px;
+}
+
+.alg-wc-export-pro-box ul {
+	margin: 0 0 16px;
+}
+
+.alg-wc-export-pro-box li {
+	position: relative;
+	margin: 0 0 10px;
+	padding-inline-start: 24px;
+	line-height: 1.45;
+}
+
+.alg-wc-export-pro-box li::before {
+	content: "\f147";
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	color: var(--alg-wc-export-accent);
+	font: 20px/1 dashicons;
+}
+
+/* The list of fields. */
+.alg-wc-export-picker {
+	max-width: 620px;
+}
+
+.alg-wc-export-picker__top {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 8px;
+	color: #50575e;
+}
+
+.alg-wc-export-picker__top span:first-child {
+	flex: 1;
+}
+
+.alg-wc-export-picker ul {
+	overflow-y: auto;
+	box-sizing: border-box;
+	max-height: 420px;
+	margin: 0;
+	border: 1px solid var(--alg-wc-export-line);
+	border-radius: 6px;
+	background: #fff;
+}
+
+.alg-wc-export-picker li {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 4px 10px;
+	background: #fff;
+}
+
+.alg-wc-export-picker li + li {
+	border-top: 1px solid #f0f0f0;
+}
+
+.alg-wc-export-picker__handle {
+	color: #8c8f94;
+	cursor: move;
+}
+
+.alg-wc-export .alg-wc-export-picker li label {
+	margin: 0 !important;
+	overflow-wrap: anywhere;
+}
+
+.alg-wc-export .alg-wc-export-picker li input[type="text"] {
+	box-sizing: border-box;
+	width: 100% !important;
+	min-width: 0;
+	min-height: 28px;
+	margin: 0;
+	font-size: 13px;
+}
+
+.alg-wc-export-picker li:not(:has(input[type="checkbox"]:checked)) input[type="text"] {
+	visibility: hidden;
+}
+
+.alg-wc-export-picker__move {
+	display: flex;
+}
+
+.alg-wc-export-picker__move button {
+	width: 24px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: #646970;
+	cursor: pointer;
+}
+
+.alg-wc-export-picker__move button:hover,
+.alg-wc-export-picker__move button:focus-visible {
+	background: #f0f0f1;
+	color: #1d2327;
+}
+
+/* The dashboard and the export pages. */
+.alg-wc-export.is-tools {
+	box-sizing: border-box;
+	max-width: 1380px;
+	padding-right: 22px;
+	padding-bottom: 24px;
+	padding-left: 22px;
+}
+
+/* In line with the header. */
+html body.woocommerce_page_wc-settings #mainform {
+	padding-right: 22px;
+	padding-left: 22px;
+}
+
+/* These pages are after the form of WooCommerce, which has the background and the space of the settings. */
+body.woocommerce_page_wc-settings.alg-wc-export-page #wpbody-content {
+	background: #f0f0f1;
+}
+
+body.woocommerce_page_wc-settings.alg-wc-export-page #mainform {
+	padding-bottom: 0;
+}
+
+.alg-wc-export.is-tools h1 {
+	padding: 0;
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.alg-wc-export-desc {
+	max-width: 760px;
+	margin: 6px 0 16px;
+	color: #50575e;
+}
+
+.alg-wc-export-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.alg-wc-export-list__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 16px 24px;
+}
+
+.alg-wc-export-list__row + .alg-wc-export-list__row {
+	border-top: 1px solid #f0f0f0;
+}
+
+.alg-wc-export-list__row h2 {
+	margin: 0;
+	font-size: 15px;
+}
+
+.alg-wc-export-list__row h2 a {
+	color: #1d2327;
+	text-decoration: none;
+}
+
+.alg-wc-export-list__row h2 a:hover {
+	color: var(--alg-wc-export-accent);
+}
+
+.alg-wc-export-list__row p {
+	margin: 4px 0 0;
+	color: #50575e;
+}
+
+.alg-wc-export-list__row .alg-wc-export-buttons {
+	flex: none;
+}
+
+.alg-wc-export-fields-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 12px;
+	padding: 14px 24px 18px;
+	border-top: 1px solid #f0f0f0;
+}
+
+.alg-wc-export-fields-row label {
+	display: grid;
+	gap: 4px;
+	font-weight: 500;
+}
+
+.alg-wc-export-fields-row input[type="text"] {
+	margin: 0;
+}
+
+.alg-wc-export-fields-row .alg-wc-export-date {
+	width: 150px;
+}
+
+.alg-wc-export .alg-wc-export-fields-row label[hidden] {
+	display: none;
+}
+
+/* The page of an export. */
+.alg-wc-export-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 24px;
+	margin-bottom: 16px;
+}
+
+.alg-wc-export-title .alg-wc-export-desc {
+	margin-bottom: 0;
+}
+
+.alg-wc-export-main > .notice {
+	margin: 0 0 16px;
+}
+
+.alg-wc-export-step {
+	scroll-margin-top: 48px;
+}
+
+.alg-wc-export-step > h2:focus {
+	outline: 0;
+	box-shadow: none;
+}
+
+.alg-wc-export-progress {
+	display: none;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.alg-wc-export-tool.is-guide .alg-wc-export-progress {
+	display: flex;
+}
+
+.alg-wc-export-progress li {
+	margin: 0;
+}
+
+.alg-wc-export-progress button {
+	padding: 6px 12px;
+	border: 1px solid var(--alg-wc-export-line);
+	border-radius: 4px;
+	background: #fff;
+	color: #50575e;
+	cursor: pointer;
+}
+
+.alg-wc-export-progress button.current {
+	border-color: var(--alg-wc-export-accent);
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.alg-wc-export-tool.is-guide .alg-wc-export-more {
+	display: none;
+}
+
+.alg-wc-export-note {
+	margin: 0;
+	padding: 0 24px 16px;
+}
+
+.alg-wc-export-more {
+	margin: 0 0 20px;
+}
+
+.alg-wc-export-more > summary {
+	margin-bottom: 14px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.alg-wc-export-more > summary span {
+	margin-inline-start: 6px;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.alg-wc-export-foot {
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	display: flex;
+	gap: 8px;
+	padding: 12px 0;
+	background: #f0f0f1;
+	box-shadow: 0 -1px 0 #e0e0e0;
+}
+
+.alg-wc-export .alg-wc-export-foot[hidden],
+.alg-wc-export .alg-wc-export-foot .button[hidden],
+.alg-wc-export .alg-wc-export-step[hidden] {
+	display: none;
+}
+
+.alg-wc-export-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	padding: 14px 24px;
+}
+
+.alg-wc-export-bar p {
+	margin: 0;
+}
+
+.alg-wc-export-status {
+	margin: 0;
+	padding: 10px 24px;
+	border-top: 1px solid #f0f0f0;
+	background: #f6f7f7;
+}
+
+/* The data scrolls inside its card. */
+.alg-wc-export-table {
+	overflow: auto;
+	max-height: 70vh;
+	border-top: 1px solid var(--alg-wc-export-line);
+	border-radius: 0 0 8px 8px;
+}
+
+.alg-wc-export-table table.widefat {
+	border: 0;
+}
+
+.alg-wc-export-table table.widefat th {
+	position: sticky;
+	top: 0;
+	background: #fff;
+	box-shadow: 0 1px 0 var(--alg-wc-export-line);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.alg-wc-export-table table.widefat td {
+	max-width: 320px;
+	overflow-wrap: break-word;
+}
+
+.alg-wc-export-table:empty,
+.alg-wc-export-table .paginate-ajax-alg-preview:empty {
+	display: none;
+}
+
+.alg-wc-export-table .paginate-ajax-alg-preview {
+	padding: 10px 24px;
+}
+
+@media screen and (max-width: 1200px) {
+
+	.alg-wc-export.has-pro-box {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		max-width: 1000px;
+	}
+
+	.alg-wc-export-pro-box {
+		position: static;
+		order: 2;
+	}
+
+	.alg-wc-export-pro-box ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 24px;
+	}
+}
+
+.alg-wc-export-ai {
+	padding: 18px 24px;
+}
+
+.alg-wc-export-ai__head,
+.alg-wc-export-ai__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+}
+
+.alg-wc-export-ai__head {
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.alg-wc-export .alg-wc-export-ai h2 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.alg-wc-export-ai textarea {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0 0 10px;
+	padding: 8px 12px;
+}
+
+.alg-wc-export-ai__foot span {
+	flex: 1 1 300px;
+	color: #50575e;
+	font-size: 12px;
+}
+
+@media screen and (max-width: 782px) {
+
+	.alg-wc-export-header {
+		padding: 12px 10px 0;
+	}
+
+	.alg-wc-export-header__top {
+		flex-wrap: wrap;
+	}
+
+	.alg-wc-export-header__links {
+		box-sizing: border-box;
+		flex-basis: 100%;
+		padding-inline-start: 54px;
+	}
+
+	.alg-wc-export-header__tabs,
+	.alg-wc-export-header__tabs a {
+		margin-bottom: 0;
+	}
+
+	.alg-wc-export-card > h2 {
+		padding: 14px 16px;
+	}
+
+	.alg-wc-export-card > div[id$="-description"] {
+		padding: 0 16px 14px;
+	}
+
+	.alg-wc-export-card .form-table th {
+		width: auto;
+		padding: 14px 16px 4px;
+	}
+
+	.alg-wc-export-card .form-table td.forminp {
+		padding: 4px 16px 14px;
+	}
+
+	.alg-wc-export-card .form-table tr > td {
+		border-top: 0 !important;
+	}
+
+	.alg-wc-export-pro-head {
+		display: block;
+		padding: 14px 16px;
+	}
+
+	.alg-wc-export-pro-head .button {
+		margin-top: 10px;
+	}
+
+	.alg-wc-export-pro-box > h2 {
+		padding: 0;
+	}
+
+	.alg-wc-export-pro-box ul {
+		display: block;
+	}
+
+	.alg-wc-export-condition {
+		grid-template-columns: minmax(0, 1fr) 28px;
+	}
+
+	.alg-wc-export-and,
+	.alg-wc-export-condition-value {
+		grid-column: 1 / -1;
+	}
+
+	.alg-wc-export-condition:first-child > .alg-wc-export-and {
+		display: none;
+	}
+
+	.alg-wc-export-condition-value {
+		order: 1;
+	}
+
+	.alg-wc-export .select2-container {
+		width: 100% !important;
+	}
+
+	.alg-wc-export .select2-search__field {
+		max-width: 100%;
+	}
+
+	.alg-wc-export-card .form-table,
+	.alg-wc-export-card .form-table tbody,
+	.alg-wc-export-card .form-table tr {
+		display: block;
+	}
+
+	.alg-wc-export-header.wpfam-woocommerce-layout__header {
+		padding-bottom: 0;
+	}
+
+	.alg-wc-export-list__row {
+		display: block;
+		padding: 14px 16px;
+	}
+
+	.alg-wc-export-list__row .alg-wc-export-buttons {
+		margin-top: 10px;
+	}
+
+	.alg-wc-export-bar,
+	.alg-wc-export-status,
+	.alg-wc-export-fields-row {
+		padding-right: 16px;
+		padding-left: 16px;
+	}
+
+	.alg-wc-export-fields-row label,
+	.alg-wc-export-fields-row .alg-wc-export-date {
+		width: 100%;
+	}
+
+	.alg-wc-export-picker li {
+		grid-template-columns: 20px minmax(0, 1fr) auto;
+	}
+
+	.alg-wc-export-picker li input[type="text"] {
+		grid-row: 2;
+		grid-column: 2 / 4;
+	}
+
+	.alg-wc-export-picker li:not(:has(input[type="checkbox"]:checked)) input[type="text"] {
+		display: none;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	html body.woocommerce_page_wc-settings #mainform,
+	.alg-wc-export.is-tools {
+		padding-right: 10px;
+		padding-left: 10px;
+	}
 }

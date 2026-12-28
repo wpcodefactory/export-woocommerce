@@ -2,7 +2,7 @@
 /**
  * Export WooCommerce - Exporter Customers Class
  *
- * @version 2.4.1
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,452 +17,463 @@ if ( ! class_exists( 'Alg_WC_Export_Customers_Exporter' ) ) :
 	/**
 	 * Alg_WC_Export_Customers_Exporter class.
 	 *
-	 * @version 2.4.1
+	 * @version 3.0.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Export_Customers_Exporter {
 
 		/**
-		 * Confirm HPOS.
+		 * Fields that are known only after all orders have been read.
 		 *
-		 * @version 2.0.15
-		 * @since   2.0.15
+		 * @since 3.0.0
 		 *
-		 * @var string
+		 * @var array
 		 */
-		public $alg_wc_export_confirm_hpos = 'no';
+		public $period_fields = array(
+			'total-spent-period'        => 'total-spent',
+			'order-count-period'        => 'order-count',
+			'item-count-period'         => 'item-count',
+			'customer-first-order-date' => 'first-order',
+		);
 
 		/**
-		 * Constructor.
+		 * Get the columns of an export.
 		 *
-		 * @version 2.4.0
-		 * @since   1.0.0
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $tool_id Tool ID: `customers` or `customers_from_orders`.
+		 *
+		 * @return array List of columns, each with `id` and `title`.
 		 */
-		public function __construct() {
-			$this->alg_wc_export_confirm_hpos = get_option( 'alg_wc_export_confirm_hpos', 'no' );
-		}
-
-		/**
-		 * Export customers.
-		 *
-		 * @version 2.4.1
-		 * @since   1.0.0
-		 *
-		 * @param Alg_WC_Export_Fields_Helper $fields_helper Fields helper object.
-		 *
-		 * @todo (dev) Check https://docs.woocommerce.com/wc-apidocs/class-WC_Customer.html for more fields (e.g. `get_is_paying_customer()` etc.).
-		 * @todo (dev) `$is_wc_version_below_3` -> `WC_Customer`?
-		 */
-		public function export_customers( $fields_helper ) {
-			$is_wc_version_below_3 = version_compare( get_option( 'woocommerce_version', null ), '3.0.0', '<' );
-
-			// Standard fields.
-			$all_fields = $fields_helper->get_customer_export_fields();
-			$fields_ids = get_option( 'alg_export_customers_fields', $fields_helper->get_customer_export_default_fields_ids() );
-			$titles     = array();
-			foreach ( $fields_ids as $field_id ) {
-				$titles[] = $all_fields[ $field_id ];
-			}
-
-			// Get the data.
-			$sep2                = get_option( 'alg_export_csv_separator_2_customers', ' / ' );
-			$total_customers     = 0;
-			$data                = array();
-			$data[]              = $titles;
-			$user_roles          = get_option( 'alg_export_customers_user_roles', array( 'customer' ) );
-			$args                = ( ! empty( $user_roles ) ? array( 'role__in' => $user_roles ) : array() );
-			$args                = alg_wc_export_maybe_add_date_query( $args );
-			$customers           = get_users( $args );
-			$do_init_wc_customer = array_intersect( array( 'total-spent', 'order-count', 'last-order-date' ), $fields_ids );
-			$do_init_wc_customer = ( ! empty( $do_init_wc_customer ) );
-			foreach ( $customers as $customer ) {
-				++$total_customers;
-				$row = array();
-				if ( $do_init_wc_customer ) {
-					$wc_customer = ( ! $is_wc_version_below_3 ? new WC_Customer( $customer->ID ) : false );
-				}
-				foreach ( $fields_ids as $field_id ) {
-					switch ( $field_id ) {
-						case 'customer-nr':
-							$row[] = $total_customers;
-							break;
-						case 'customer-id':
-							$row[] = $customer->ID;
-							break;
-						case 'customer-email':
-							$row[] = $customer->user_email;
-							break;
-						case 'customer-login':
-							$row[] = $customer->user_login;
-							break;
-						case 'customer-nicename':
-							$row[] = $customer->user_nicename;
-							break;
-						case 'customer-url':
-							$row[] = $customer->user_url;
-							break;
-						case 'customer-registered':
-							$row[] = $customer->user_registered;
-							break;
-						case 'customer-display-name':
-							$row[] = $customer->display_name;
-							break;
-						case 'customer-first-name':
-							$row[] = $customer->first_name;
-							break;
-						case 'customer-last-name':
-							$row[] = $customer->last_name;
-							break;
-						case 'user-roles':
-							$row[] = implode( $sep2, $customer->roles );
-							break;
-						case 'customer-debug':
-							$row[] = '<pre>' . print_r( $customer, true ) . '</pre>'; // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
-							break;
-						case 'last-update':
-							$last_update = (int) get_user_meta( $customer->ID, 'last_update', true );
-							if ( $last_update <= 0 ) {
-								$last_update = time();
-							}
-							$row[] = date( get_option( 'date_format' ), $last_update ); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
-							break;
-						case 'total-spent':
-							$row[] = ( $wc_customer ? $wc_customer->get_total_spent() : '' );
-							break;
-						case 'order-count':
-							$row[] = ( $wc_customer ? $wc_customer->get_order_count() : '' );
-							break;
-						case 'last-order-date':
-							$last_order = ( $wc_customer ? $wc_customer->get_last_order() : false );
-							$row[]      = ( $last_order ? get_the_date( get_option( 'date_format' ), $last_order->get_id() ) : '' );
-							break;
-						case 'nickname':
-						case 'first-name':
-						case 'last-name':
-						case 'description':
-						case 'billing-first-name':
-						case 'billing-last-name':
-						case 'billing-company':
-						case 'billing-address-1':
-						case 'billing-address-2':
-						case 'billing-city':
-						case 'billing-postcode':
-						case 'billing-country':
-						case 'billing-state':
-						case 'billing-phone':
-						case 'billing-email':
-						case 'shipping-first-name':
-						case 'shipping-last-name':
-						case 'shipping-company':
-						case 'shipping-address-1':
-						case 'shipping-address-2':
-						case 'shipping-city':
-						case 'shipping-postcode':
-						case 'shipping-country':
-						case 'shipping-state':
-							$row[] = get_user_meta( $customer->ID, str_replace( '-', '_', $field_id ), true );
-							break;
-					}
-				}
-				$data[] = $row;
-			}
-			return $data;
-		}
-
-		/**
-		 * Calculate tmp data.
-		 *
-		 * @version 2.4.0
-		 * @since   1.5.0
-		 *
-		 * @param array    $tmp_data              Temporary data array.
-		 * @param int      $customer_id           Customer ID.
-		 * @param int      $order_id              Order ID.
-		 * @param WC_Order $order                 Order object.
-		 * @param array    $order_statuses        Array of order statuses to consider.
-		 * @param bool     $is_wc_version_below_3 Whether WooCommerce version is below version 3.
-		 *
-		 * @return array Updated temporary data array.
-		 *
-		 * @todo (dev) Recheck `$order->paid_date` (i.e. for `$is_wc_version_below_3`).
-		 */
-		public function calculate_tmp_data( $tmp_data, $customer_id, $order_id, $order, $order_statuses, $is_wc_version_below_3 ) {
-			if ( ! isset( $tmp_data[ $customer_id ]['total-spent'] ) ) {
-				$tmp_data[ $customer_id ]['total-spent'] = 0;
-			}
-			if ( ! isset( $tmp_data[ $customer_id ]['order-count'] ) ) {
-				$tmp_data[ $customer_id ]['order-count'] = 0;
-			}
-			if ( ! isset( $tmp_data[ $customer_id ]['item-count'] ) ) {
-				$tmp_data[ $customer_id ]['item-count'] = 0;
-			}
-			if ( ! isset( $tmp_data[ $customer_id ]['customer-first-order-date'] ) ) {
-				$tmp_data[ $customer_id ]['customer-first-order-date'] = '';
-			}
-			if ( ( $is_wc_version_below_3 ? $order->paid_date : $order->is_paid() ) ) {
-				$tmp_data[ $customer_id ]['total-spent'] += $order->get_total();
-			}
-			if ( in_array( 'wc-' . $order->get_status(), $order_statuses, true ) ) {
-				$tmp_data[ $customer_id ]['order-count']              += 1;
-				$tmp_data[ $customer_id ]['item-count']               += $order->get_item_count();
-				$tmp_data[ $customer_id ]['customer-first-order-date'] = get_the_date( get_option( 'date_format' ), $order_id );
-			}
-			return $tmp_data;
-		}
-
-		/**
-		 * Export customers from orders.
-		 *
-		 * @version 2.4.1
-		 * @since   1.0.0
-		 *
-		 * @param object $fields_helper Fields helper object.
-		 * @param bool   $attach_html   Whether to attach HTML.
-		 * @param int    $page          Current page number.
-		 * @param int    $start         Start index.
-		 * @param bool   $is_ajax       Whether the request is an AJAX request.
-		 *
-		 * @todo (dev) Check https://docs.woocommerce.com/wc-apidocs/class-WC_Customer.html for more fields (e.g. `get_is_paying_customer()` etc.).
-		 * @todo (dev) `$order_statuses  = array( 'wc-processing', 'wc-completed' );`?
-		 * @todo (dev) Calculate `total-spent-period` etc. for guests?
-		 * @todo (dev) `customer-last-order-date` leave as it is now or use `$wc_customer->get_last_order();`?
-		 * @todo (dev) Add more order fields (shipping)?
-		 * @todo (dev) `$is_wc_version_below_3`: 'total-spent', 'order-count'?
-		 */
-		public function export_customers_from_orders( $fields_helper, $attach_html = false, $page = 1, $start = 0, $is_ajax = false ) {
-			// Time limit.
-			$time_limit = get_option( 'alg_wc_export_time_limit', -1 );
-			if ( -1 !== (int) $time_limit ) {
-				set_time_limit( $time_limit ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-			}
-
-			$is_wc_version_below_3 = version_compare( get_option( 'woocommerce_version', null ), '3.0.0', '<' );
-
-			// Standard fields.
-			$all_fields = $fields_helper->get_customer_from_order_export_fields();
-			$fields_ids = get_option( 'alg_export_customers_from_orders_fields', $fields_helper->get_customer_from_order_export_default_fields_ids() );
-			$titles     = array();
-			foreach ( $fields_ids as $field_id ) {
-				$titles[] = $all_fields[ $field_id ];
-			}
-
-			// Get the data.
-			$sep2                  = get_option( 'alg_export_csv_separator_2_customers', ' / ' );
-			$data                  = array();
-			$data[]                = $titles;
-			$total_customers       = 0;
-			$orders                = array();
-			$do_calculate_tmp_data = array_intersect(
-				array(
-					'total-spent-period',
-					'order-count-period',
-					'item-count-period',
-					'customer-first-order-date',
-				),
-				$fields_ids
+		public function get_export_columns( $tool_id ) {
+			$helper  = alg_wc_export()->fields_helper;
+			$fields  = (
+				'customers' === $tool_id ?
+				alg_wc_export_get_columns( $tool_id, $helper->get_customer_export_fields(), $helper->get_customer_export_default_fields_ids() ) :
+				alg_wc_export_get_columns( $tool_id, $helper->get_customer_from_order_export_fields(), $helper->get_customer_from_order_export_default_fields_ids() )
 			);
-			$do_calculate_tmp_data = ( ! empty( $do_calculate_tmp_data ) );
-			if ( $do_calculate_tmp_data ) {
-				$tmp_data       = array();
-				$order_statuses = array_keys( wc_get_order_statuses() );
-			}
-			$do_init_wc_customer = array_intersect(
-				array(
-					'total-spent',
-					'order-count',
-					'customer-first-name',
-					'customer-last-name',
-				),
-				$fields_ids
-			);
-			$do_init_wc_customer = ( ! empty( $do_init_wc_customer ) );
-			$offset              = 0;
-			$block_size          = get_option( 'alg_wc_export_wp_query_block_size', 1024 );
-
-			if ( $page > 1 && $is_ajax ) {
-				$data = array();
-			}
-
-			if ( $attach_html ) {
-				$block_size = get_option( 'alg_wc_export_wp_query_block_size', 1024 );
-				if ( $page <= 1 ) {
-					$offset = 0;
-				} else {
-					$offset = ( $page - 1 ) * $block_size;
-				}
-			} else {
-				$offset     = 0;
-				$block_size = get_option( 'alg_wc_export_wp_query_block_size', 1024 );
-			}
-
-			if ( $is_ajax ) {
-				$offset = $start;
-			}
-
-			while ( true ) {
-				$args_orders = array(
-					'post_type'      => 'shop_order',
-					'post_status'    => 'any',
-					'posts_per_page' => $block_size,
-					'orderby'        => 'date',
-					'order'          => 'DESC',
-					'offset'         => $offset,
-					'fields'         => 'ids',
+			$columns = array();
+			foreach ( $fields as $field_id => $title ) {
+				$columns[] = array(
+					'id'    => $field_id,
+					'title' => $title,
 				);
-
-				if ( 'yes' === $this->alg_wc_export_confirm_hpos ) {
-					$args_orders = array(
-						'type'     => 'shop_order',
-						'status'   => array_keys( wc_get_order_statuses() ),
-						'limit'    => $block_size,
-						'orderby'  => 'date',
-						'order'    => 'DESC',
-						'offset'   => $offset,
-						'return'   => 'ids',
-						'paginate' => true,
-					);
-				}
-
-				$args_orders = alg_wc_export_maybe_add_date_query( $args_orders );
-
-				$result_order_ids = array();
-
-				if ( 'yes' === $this->alg_wc_export_confirm_hpos ) {
-					$loop_orders = wc_get_orders( $args_orders );
-
-					$result_order_ids = $loop_orders->orders;
-
-					if ( empty( $result_order_ids ) ) {
-						break;
-					}
-				} else {
-					$loop_orders = new WP_Query( $args_orders );
-
-					if ( ! $loop_orders->have_posts() ) {
-						break;
-					}
-
-					$result_order_ids = $loop_orders->posts;
-				}
-
-				if ( $is_ajax ) {
-					if ( empty( $result_order_ids ) ) {
-						break;
-					}
-				}
-
-				if ( ! $attach_html ) {
-					if ( empty( $result_order_ids ) ) {
-						break;
-					}
-				}
-
-				foreach ( $result_order_ids as $order_id ) {
-					$order       = wc_get_order( $order_id );
-					$customer_id = ( $is_wc_version_below_3 ? $order->customer_user : $order->get_customer_id() );
-					if ( $do_calculate_tmp_data && 0 !== (int) $customer_id ) {
-						$tmp_data = $this->calculate_tmp_data( $tmp_data, $customer_id, $order_id, $order, $order_statuses, $is_wc_version_below_3 );
-					}
-					$_billing_email = $is_wc_version_below_3 ? $order->billing_email : $order->get_billing_email();
-					if ( isset( $_billing_email ) && '' !== (string) $_billing_email && ! in_array( (string) $_billing_email, $orders, true ) ) {
-						++$total_customers;
-						$row = array();
-						if ( $do_init_wc_customer ) {
-							if ( $is_wc_version_below_3 ) {
-								$wc_customer = ( 0 !== (int) $customer_id ? get_user_by( 'ID', $customer_id ) : false );
-							} else {
-								$wc_customer = ( 0 !== (int) $customer_id ? new WC_Customer( $customer_id ) : false );
-							}
-						}
-						foreach ( $fields_ids as $field_id ) {
-							switch ( $field_id ) {
-								case 'customer-nr':
-									$row[] = $total_customers;
-									break;
-								case 'customer-first-name':
-									$row[] = ( $wc_customer ? ( $is_wc_version_below_3 ? $wc_customer->first_name : $wc_customer->get_first_name() ) : '' );
-									break;
-								case 'customer-last-name':
-									$row[] = ( $wc_customer ? ( $is_wc_version_below_3 ? $wc_customer->last_name : $wc_customer->get_last_name() ) : '' );
-									break;
-								case 'customer-last-order-date':
-									$row[] = get_the_date( get_option( 'date_format' ), $order_id );
-									break;
-								case 'customer-id':
-									$row[] = ( $is_wc_version_below_3 ? $order->customer_user : $order->get_customer_id() );
-									break;
-								case 'user-roles':
-									if ( 0 !== (int) $customer_id ) {
-										$userdata = get_userdata( $customer_id );
-										$row[]    = implode( $sep2, $userdata->roles );
-									} else {
-										$row[] = 'guest';
-									}
-									break;
-								case 'total-spent':
-									$row[] = ( $is_wc_version_below_3 ? '' : ( $wc_customer ? $wc_customer->get_total_spent() : '' ) );
-									break;
-								case 'order-count':
-									$row[] = ( $is_wc_version_below_3 ? '' : ( $wc_customer ? $wc_customer->get_order_count() : '' ) );
-									break;
-								case 'total-spent-period':
-									$row[] = ( ! empty( $customer_id ) ? '%alg-wc-export-replace-total-spent=' . $customer_id . '%' : '' );
-									break;
-								case 'order-count-period':
-									$row[] = ( ! empty( $customer_id ) ? '%alg-wc-export-replace-order-count=' . $customer_id . '%' : '' );
-									break;
-								case 'item-count-period':
-									$row[] = ( ! empty( $customer_id ) ? '%alg-wc-export-replace-item-count=' . $customer_id . '%' : '' );
-									break;
-								case 'customer-first-order-date':
-									$row[] = ( ! empty( $customer_id ) ? '%alg-wc-export-replace-first-order=' . $customer_id . '%' : '' );
-									break;
-								default:
-									$_field_id = str_replace( array( 'customer-', '-' ), array( '', '_' ), $field_id );
-									$row[]     = alg_wc_export_get_order_field( $order, $_field_id, $is_wc_version_below_3 );
-									break;
-							}
-						}
-						$data[]   = $row;
-						$orders[] = $_billing_email;
-					}
-				}
-				$offset += $block_size;
-
-				if ( $attach_html || $is_ajax ) {
-					break;
-				}
 			}
-			if ( $do_calculate_tmp_data ) {
-				foreach ( $data as &$row ) {
-					foreach ( $tmp_data as $customer_id => $customer_tmp_data ) {
-						$replace = array(
-							'%alg-wc-export-replace-total-spent=' . $customer_id . '%' => $customer_tmp_data['total-spent'],
-							'%alg-wc-export-replace-order-count=' . $customer_id . '%' => $customer_tmp_data['order-count'],
-							'%alg-wc-export-replace-item-count=' . $customer_id . '%' => $customer_tmp_data['item-count'],
-							'%alg-wc-export-replace-first-order=' . $customer_id . '%' => $customer_tmp_data['customer-first-order-date'],
-						);
-						$row     = str_replace( array_keys( $replace ), $replace, $row );
-					}
-				}
+			/**
+			 * Filters the columns of an export.
+			 *
+			 * @since 3.0.0
+			 *
+			 * @param array  $columns Columns: `id` and `title`.
+			 * @param string $tool_id Tool ID.
+			 */
+			return apply_filters( 'alg_wc_export_columns', $columns, $tool_id );
+		}
+
+		/**
+		 * Check if the rows are complete only after all blocks have been read.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $tool_id Tool ID.
+		 * @param array  $columns Columns.
+		 *
+		 * @return bool
+		 */
+		public function needs_all_blocks( $tool_id, $columns ) {
+			return (
+				'customers_from_orders' === $tool_id &&
+				array() !== array_intersect( array_keys( $this->period_fields ), wp_list_pluck( $columns, 'id' ) )
+			);
+		}
+
+		/**
+		 * Get a block of rows.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $tool_id Tool ID: `customers` or `customers_from_orders`.
+		 * @param array  $columns Columns, see `get_export_columns()`.
+		 * @param int    $offset  Offset (in customers or orders).
+		 * @param int    $limit   Number of customers or orders.
+		 * @param array  $state   Data that is kept between the blocks.
+		 *
+		 * @return array `rows`, `count` (zero at the end) and `total`.
+		 */
+		public function get_export_rows( $tool_id, $columns, $offset, $limit, &$state ) {
+			return (
+				'customers' === $tool_id ?
+				$this->get_customers_rows( $columns, $offset, $limit ) :
+				$this->get_customers_from_orders_rows( $columns, $offset, $limit, $state )
+			);
+		}
+
+		/**
+		 * Get a block of registered customers.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array $columns Columns.
+		 * @param int   $offset  Offset.
+		 * @param int   $limit   Limit.
+		 *
+		 * @return array
+		 */
+		public function get_customers_rows( $columns, $offset, $limit ) {
+			$args = array(
+				'number'      => $limit,
+				'offset'      => $offset,
+				'count_total' => true,
+			);
+
+			$user_roles = alg_wc_export_get_option( 'alg_export_customers_user_roles', array( 'customer' ) );
+			if ( ! empty( $user_roles ) ) {
+				$args['role__in'] = $user_roles;
 			}
 
-			if ( $attach_html ) {
-				$output_html  = '';
-				$output_html .= '<div class="paginate-ajax-alg-preview">';
-				$output_html .= paginate_links(
+			$date_query = alg_wc_export_get_date_query( 'customers' );
+			if ( ! empty( $date_query ) ) {
+				$args['date_query'] = $this->get_users_date_query( $date_query );
+			}
+
+			$query = new WP_User_Query( $args );
+			$rows  = array();
+			$users = $query->get_results();
+			foreach ( $users as $i => $customer ) {
+				$get = function ( $field_id ) use ( $customer, $offset, $i ) {
+					return $this->get_customer_field_value( $field_id, $customer, $offset + $i + 1 );
+				};
+				$row = array_map( $get, wp_list_pluck( $columns, 'id' ) );
+
+				/** This filter is documented in includes/exporters/class-alg-wc-export-orders-exporter.php */
+				$rows[] = apply_filters(
+					'alg_wc_export_row',
+					$row,
+					'customers',
+					$columns,
 					array(
-						'total'   => $loop_orders->max_num_pages,
-						'current' => $page,
-						'base'    => '#%#%', // will make hrefs like "#3".
+						'object' => $customer,
+						'item'   => null,
+						'get'    => $get,
 					)
 				);
-				$output_html .= '</div>';
-				$output_html .= ( is_array( $data ) ) ? alg_wc_export_get_table_html( $data, array( 'table_class' => 'widefat striped' ) ) : $data;
-				return $output_html;
 			}
 
-			return $data;
+			return array(
+				'rows'  => $rows,
+				'count' => count( $users ),
+				'total' => (int) $query->get_total(),
+			);
+		}
+
+		/**
+		 * WordPress keeps the registration date in UTC: turn the days of the store into UTC.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array $date_query Date query.
+		 *
+		 * @return array
+		 */
+		public function get_users_date_query( $date_query ) {
+			foreach ( array( 'after' => '00:00:00', 'before' => '23:59:59' ) as $key => $time ) { // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+				if ( ! empty( $date_query[0][ $key ] ) ) {
+					$date                    = $date_query[0][ $key ];
+					$date                    = ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ? $date . ' ' . $time : $date );
+					$date_query[0][ $key ] = get_gmt_from_date( $date );
+				}
+			}
+			return $date_query;
+		}
+
+		/**
+		 * Get customer field value.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string  $field_id Field ID.
+		 * @param WP_User $customer User.
+		 * @param int     $number   Number of the customer in the export.
+		 *
+		 * @return mixed
+		 */
+		public function get_customer_field_value( $field_id, $customer, $number ) {
+			switch ( $field_id ) {
+				case 'customer-nr':
+					return $number;
+				case 'customer-id':
+					return $customer->ID;
+				case 'customer-email':
+					return $customer->user_email;
+				case 'customer-login':
+					return $customer->user_login;
+				case 'customer-nicename':
+					return $customer->user_nicename;
+				case 'customer-url':
+					return $customer->user_url;
+				case 'customer-registered':
+					return $customer->user_registered;
+				case 'customer-display-name':
+					return $customer->display_name;
+				case 'customer-first-name':
+					return $customer->first_name;
+				case 'customer-last-name':
+					return $customer->last_name;
+				case 'user-roles':
+					return implode( alg_wc_export_get_option( 'alg_export_csv_separator_2_customers', ' / ' ), $customer->roles );
+				case 'customer-debug':
+					return '<pre>' . print_r( $customer, true ) . '</pre>'; // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
+				case 'last-update':
+					$last_update = (int) get_user_meta( $customer->ID, 'last_update', true );
+					return ( $last_update > 0 ? wp_date( get_option( 'date_format' ), $last_update ) : '' );
+				case 'total-spent':
+					return $this->get_wc_customer( $customer->ID )->get_total_spent();
+				case 'order-count':
+					return $this->get_wc_customer( $customer->ID )->get_order_count();
+				case 'last-order-date':
+					$last_order = $this->get_wc_customer( $customer->ID )->get_last_order();
+					return ( $last_order ? alg_wc_export_format_date( $last_order->get_date_created() ) : '' );
+				case 'nickname':
+				case 'first-name':
+				case 'last-name':
+				case 'description':
+				case 'billing-first-name':
+				case 'billing-last-name':
+				case 'billing-company':
+				case 'billing-address-1':
+				case 'billing-address-2':
+				case 'billing-city':
+				case 'billing-postcode':
+				case 'billing-country':
+				case 'billing-state':
+				case 'billing-phone':
+				case 'billing-email':
+				case 'shipping-first-name':
+				case 'shipping-last-name':
+				case 'shipping-company':
+				case 'shipping-address-1':
+				case 'shipping-address-2':
+				case 'shipping-city':
+				case 'shipping-postcode':
+				case 'shipping-country':
+				case 'shipping-state':
+					return get_user_meta( $customer->ID, str_replace( '-', '_', $field_id ), true );
+			}
+
+			/**
+			 * Filters the value of a field that was added with the filter `alg_wc_export_fields`.
+			 *
+			 * @since 3.0.0
+			 *
+			 * @param mixed   $value    Value.
+			 * @param string  $field_id Field ID.
+			 * @param WP_User $customer User.
+			 */
+			return apply_filters( 'alg_wc_export_customer_field_value', '', $field_id, $customer );
+		}
+
+		/**
+		 * Get WooCommerce customer. A deleted user gives an empty customer.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param int $customer_id Customer ID.
+		 *
+		 * @return WC_Customer
+		 */
+		public function get_wc_customer( $customer_id ) {
+			static $customer = null;
+			static $id       = null;
+			if ( $id !== $customer_id ) {
+				$id = $customer_id;
+				try {
+					$customer = new WC_Customer( $customer_id );
+				} catch ( Exception $e ) {
+					$customer = new WC_Customer();
+				}
+			}
+			return $customer;
+		}
+
+		/**
+		 * Get a block of customers from orders.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array $columns Columns.
+		 * @param int   $offset  Offset (in orders).
+		 * @param int   $limit   Number of orders.
+		 * @param array $state   Emails that are already in the export, and the totals of the customers.
+		 *
+		 * @return array
+		 */
+		public function get_customers_from_orders_rows( $columns, $offset, $limit, &$state ) {
+			list( $order_ids, $total ) = alg_wc_export_get_orders( 'customers_from_orders', $offset, $limit );
+
+			$state          = array_merge(
+				array(
+					'emails' => array(),
+					'totals' => array(),
+				),
+				(array) $state
+			);
+			$do_totals      = $this->needs_all_blocks( 'customers_from_orders', $columns );
+			$order_statuses = array_keys( wc_get_order_statuses() );
+			$rows           = array();
+			foreach ( $order_ids as $order_id ) {
+				$order = wc_get_order( $order_id );
+				if ( ! $order ) {
+					continue; // An old order that is not in the order tables of WooCommerce.
+				}
+
+				if ( $do_totals && 0 !== (int) $order->get_customer_id() ) {
+					$this->add_order_to_totals( $state['totals'], $order, $order_statuses );
+				}
+
+				$email = (string) $order->get_billing_email();
+				if ( '' === $email || isset( $state['emails'][ $email ] ) ) {
+					continue;
+				}
+				$state['emails'][ $email ] = 1;
+
+				$number = count( $state['emails'] );
+				$get    = function ( $field_id ) use ( $order, $number ) {
+					return $this->get_customer_from_order_field_value( $field_id, $order, $number );
+				};
+
+				/** This filter is documented in includes/exporters/class-alg-wc-export-orders-exporter.php */
+				$rows[] = apply_filters(
+					'alg_wc_export_row',
+					array_map( $get, wp_list_pluck( $columns, 'id' ) ),
+					'customers_from_orders',
+					$columns,
+					array(
+						'object' => $order,
+						'item'   => null,
+						'get'    => $get,
+					)
+				);
+			}
+
+			return array(
+				'rows'  => $rows,
+				'count' => count( $order_ids ),
+				'total' => $total,
+			);
+		}
+
+		/**
+		 * Add an order to the totals of its customer.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array    $totals         Totals of all customers.
+		 * @param WC_Order $order          Order.
+		 * @param array    $order_statuses Order statuses.
+		 */
+		public function add_order_to_totals( &$totals, $order, $order_statuses ) {
+			$customer_id = $order->get_customer_id();
+			if ( ! isset( $totals[ $customer_id ] ) ) {
+				$totals[ $customer_id ] = array(
+					'total-spent' => 0,
+					'order-count' => 0,
+					'item-count'  => 0,
+					'first-order' => '',
+				);
+			}
+			if ( $order->is_paid() ) {
+				$totals[ $customer_id ]['total-spent'] += $order->get_total();
+			}
+			if ( in_array( 'wc-' . $order->get_status(), $order_statuses, true ) ) {
+				$totals[ $customer_id ]['order-count'] += 1;
+				$totals[ $customer_id ]['item-count']  += $order->get_item_count();
+				$totals[ $customer_id ]['first-order']  = alg_wc_export_format_date( $order->get_date_created() );
+			}
+		}
+
+		/**
+		 * Get customer from order field value.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string   $field_id Field ID.
+		 * @param WC_Order $order    Last order of the customer.
+		 * @param int      $number   Number of the customer in the export.
+		 *
+		 * @return mixed
+		 */
+		public function get_customer_from_order_field_value( $field_id, $order, $number ) {
+			$customer_id = (int) $order->get_customer_id();
+
+			if ( isset( $this->period_fields[ $field_id ] ) ) {
+				// Filled in by `finish_row()`.
+				return ( $customer_id ? '%alg-wc-export-replace-' . $this->period_fields[ $field_id ] . '=' . $customer_id . '%' : '' );
+			}
+
+			switch ( $field_id ) {
+				case 'customer-nr':
+					return $number;
+				case 'customer-first-name':
+					return ( $customer_id ? $this->get_wc_customer( $customer_id )->get_first_name() : '' );
+				case 'customer-last-name':
+					return ( $customer_id ? $this->get_wc_customer( $customer_id )->get_last_name() : '' );
+				case 'customer-last-order-date':
+					return alg_wc_export_format_date( $order->get_date_created() );
+				case 'customer-id':
+					return $customer_id;
+				case 'user-roles':
+					$user = ( $customer_id ? get_userdata( $customer_id ) : false );
+					return ( $user ? implode( alg_wc_export_get_option( 'alg_export_csv_separator_2_customers', ' / ' ), $user->roles ) : 'guest' );
+				case 'total-spent':
+					return ( $customer_id ? $this->get_wc_customer( $customer_id )->get_total_spent() : '' );
+				case 'order-count':
+					return ( $customer_id ? $this->get_wc_customer( $customer_id )->get_order_count() : '' );
+			}
+
+			$order_field = str_replace( array( 'customer-', '-' ), array( '', '_' ), $field_id );
+			if ( method_exists( $order, 'get_' . $order_field ) ) {
+				return alg_wc_export_get_order_field( $order, $order_field );
+			}
+
+			/** This filter is documented in includes/exporters/class-alg-wc-export-orders-exporter.php */
+			return apply_filters( 'alg_wc_export_order_field_value', '', $field_id, $order, null );
+		}
+
+		/**
+		 * Fill in the totals of a customer.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array $row   Row.
+		 * @param array $state Data of all blocks.
+		 *
+		 * @return array
+		 */
+		public function finish_row( $row, $state ) {
+			if ( empty( $state['totals'] ) ) {
+				return $row;
+			}
+			foreach ( $row as $i => $value ) {
+				if (
+					is_string( $value ) &&
+					preg_match( '/^%alg-wc-export-replace-([a-z-]+)=(\d+)%$/', $value, $matches ) &&
+					isset( $state['totals'][ $matches[2] ][ $matches[1] ] )
+				) {
+					$row[ $i ] = $state['totals'][ $matches[2] ][ $matches[1] ];
+				}
+			}
+			return $row;
 		}
 	}
 

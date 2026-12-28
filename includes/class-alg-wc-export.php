@@ -45,6 +45,15 @@ if ( ! class_exists( 'Alg_WC_Export' ) ) :
 		public $core;
 
 		/**
+		 * Admin pages.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @var Alg_WC_Export_Admin_Pages
+		 */
+		public $admin_pages;
+
+		/**
 		 * Fields helper.
 		 *
 		 * @version 2.2.0
@@ -97,10 +106,8 @@ if ( ! class_exists( 'Alg_WC_Export' ) ) :
 				return;
 			}
 
-			// Load libs.
-			if ( is_admin() ) {
-				require_once plugin_dir_path( ALG_WC_EXPORT_FILE ) . 'vendor/autoload.php';
-			}
+			// Load libs. The AI library answers its site check on the frontend, too.
+			require_once plugin_dir_path( ALG_WC_EXPORT_FILE ) . 'vendor/autoload.php';
 
 			// Declare compatibility with custom order tables for WooCommerce.
 			add_action( 'before_woocommerce_init', array( $this, 'wc_declare_compatibility' ) );
@@ -157,12 +164,12 @@ if ( ! class_exists( 'Alg_WC_Export' ) ) :
 		public function action_links( $links ) {
 			$custom_links = array();
 
-			$custom_links[] = '<a href="' . admin_url( 'admin.php?page=wc-settings&tab=alg_wc_export' ) . '">' .
+			$custom_links[] = '<a href="' . esc_url( $this->admin_pages->get_section_url() ) . '">' .
 				__( 'Settings', 'export-woocommerce' ) .
 			'</a>';
 
-			$custom_links[] = '<a href="' . admin_url( 'admin.php?page=alg-wc-export-tools' ) . '">' .
-				__( 'Tools', 'export-woocommerce' ) .
+			$custom_links[] = '<a href="' . esc_url( $this->admin_pages->get_tool_url() ) . '">' .
+				__( 'Export', 'export-woocommerce' ) .
 			'</a>';
 
 			if ( 'export-woocommerce.php' === basename( ALG_WC_EXPORT_FILE ) ) {
@@ -191,12 +198,20 @@ if ( ! class_exists( 'Alg_WC_Export' ) ) :
 			// Functions.
 			require_once plugin_dir_path( __FILE__ ) . 'functions/alg-wc-export-functions.php';
 			require_once plugin_dir_path( __FILE__ ) . 'functions/alg-wc-export-functions-ranges.php';
+			require_once plugin_dir_path( __FILE__ ) . 'functions/alg-wc-export-functions-data.php';
+
+			// Files.
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-export-file.php';
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-export-job.php';
 
 			// AJAX.
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-export-ajax.php';
 
 			// Core.
 			$this->core = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-export-core.php';
+
+			// AI.
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-export-ai.php';
 		}
 
 		/**
@@ -206,6 +221,9 @@ if ( ! class_exists( 'Alg_WC_Export' ) ) :
 		 * @since   1.3.0
 		 */
 		public function admin() {
+			// Tools page, header and scripts.
+			$this->admin_pages = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-export-admin-pages.php';
+
 			// Action links.
 			add_filter( 'plugin_action_links_' . plugin_basename( ALG_WC_EXPORT_FILE ), array( $this, 'action_links' ) );
 
@@ -277,6 +295,14 @@ if ( ! class_exists( 'Alg_WC_Export' ) ) :
 		 * @since   1.3.0
 		 */
 		public function version_updated() {
+			if (
+				'' === get_option( 'alg_wc_export_version', '' ) &&
+				false === get_option( 'alg_export_csv_separator', false ) &&
+				false === get_option( 'alg_export_orders_fields', false )
+			) {
+				// The options that change the content of the files are on from the start.
+				update_option( 'alg_wc_export_is_new_store', 'yes' );
+			}
 			update_option( 'alg_wc_export_version', $this->version );
 		}
 

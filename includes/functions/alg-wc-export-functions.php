@@ -14,64 +14,21 @@ defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'alg_wc_export_maybe_add_date_query' ) ) {
 	/**
-	 * Maybe add date query.
+	 * Maybe add date query. Kept for custom code.
 	 *
-	 * @version 2.4.0
-	 * @since   1.1.0
+	 * @version 3.0.0
+	 * @since   1.0.0
 	 *
-	 * @param array  $args             The query arguments.
-	 * @param string $section          The section (e.g., 'product').
-	 * @param bool   $get_from_setting Whether to get the date from settings.
+	 * @param array  $args    Query args.
+	 * @param string $section Section.
 	 *
-	 * @return array Modified query arguments.
+	 * @return array
 	 */
-	function alg_wc_export_maybe_add_date_query( $args, $section = '', $get_from_setting = false ) {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		if (
-			( isset( $_GET['start_date'] ) && '' !== $_GET['start_date'] ) ||
-			( isset( $_GET['end_date'] ) && '' !== $_GET['end_date'] )
-		) {
-			$date_query              = array();
-			$date_query['inclusive'] = true;
-			if ( isset( $_GET['start_date'] ) && '' !== $_GET['start_date'] ) {
-				$date_query['after'] = sanitize_text_field( wp_unslash( $_GET['start_date'] ) );
-			}
-			if ( isset( $_GET['end_date'] ) && '' !== $_GET['end_date'] ) {
-				$date_query['before'] = sanitize_text_field( wp_unslash( $_GET['end_date'] ) );
-			}
-			$args['date_query'] = array( $date_query );
+	function alg_wc_export_maybe_add_date_query( $args, $section = '' ) {
+		$date_query = alg_wc_export_get_date_query( 'product' === $section ? 'products' : $section );
+		if ( ! empty( $date_query ) ) {
+			$args['date_query'] = $date_query;
 		}
-		// phpcs:enable WordPress.Security.NonceVerification.Recommended
-
-		if ( $get_from_setting ) {
-			if ( 'product' === $section ) {
-				$date_filter = get_option( 'alg_export_products_fields_date_filter', '' );
-				if ( ! empty( $date_filter ) ) {
-					if ( 'custom_date_range' === $date_filter ) {
-						$from_date = get_option( 'alg_export_products_fields_from_date', '' );
-						$end_date  = get_option( 'alg_export_products_fields_end_date', '' );
-						if ( ! empty( $from_date ) && ! empty( $end_date ) ) {
-							$date_query['after']  = $from_date;
-							$date_query['before'] = $end_date;
-							$args['date_query']   = array( $date_query );
-						}
-					} else {
-						$ranges = array_merge(
-							alg_wc_export_get_reports_standard_ranges(),
-							alg_wc_export_get_reports_custom_ranges()
-						);
-						foreach ( $ranges as $range_id => $range_data ) {
-							if ( $date_filter === $range_id ) {
-								$date_query['after']  = $range_data['start_date'];
-								$date_query['before'] = $range_data['end_date'];
-								$args['date_query']   = array( $date_query );
-							}
-						}
-					}
-				}
-			}
-		}
-
 		return $args;
 	}
 }
@@ -89,7 +46,7 @@ if ( ! function_exists( 'alg_wc_export_get_order_field' ) ) {
 	 *
 	 * @return mixed The value of the order field.
 	 */
-	function alg_wc_export_get_order_field( $order, $field_id, $is_wc_version_below_3 ) {
+	function alg_wc_export_get_order_field( $order, $field_id, $is_wc_version_below_3 = false ) {
 		if ( $is_wc_version_below_3 ) {
 			return $order->$field_id;
 		} else {
@@ -109,31 +66,42 @@ if ( ! function_exists( 'alg_wc_export_get_export_tools_data' ) ) {
 	 * @todo (dev) Add/expand tools descriptions.
 	 */
 	function alg_wc_export_get_export_tools_data() {
-		return array(
+		$tools = array(
 			'customers'             => array(
 				'title' => __( 'Export Customers', 'export-woocommerce' ),
-				'desc'  => __( 'Export customers tool.', 'export-woocommerce' ) . ' ' .
-					__( 'Customers are exported from WordPress users table, filtering users with WooCommerce customer role.', 'export-woocommerce' ),
+				'tab'   => __( 'Customers', 'export-woocommerce' ),
+				'desc'  => __( 'One row for each user with the customer role. Guests are not in this list.', 'export-woocommerce' ),
 			),
 			'customers_from_orders' => array(
 				'title' => __( 'Export Customers from Orders', 'export-woocommerce' ),
-				'desc'  => __( 'Export customers from orders tool.', 'export-woocommerce' ) . ' ' .
-					__( 'Customers are extracted from orders.', 'export-woocommerce' ) . ' ' .
-					__( 'Customers are identified by billing email.', 'export-woocommerce' ),
+				'tab'   => __( 'Customers from Orders', 'export-woocommerce' ),
+				'desc'  => __( 'One row for each billing email found in the orders, guests included.', 'export-woocommerce' ),
 			),
 			'orders'                => array(
 				'title' => __( 'Export Orders', 'export-woocommerce' ),
-				'desc'  => __( 'Export orders tool.', 'export-woocommerce' ),
+				'tab'   => __( 'Orders', 'export-woocommerce' ),
+				'desc'  => __( 'One row for each order.', 'export-woocommerce' ),
 			),
 			'orders_items'          => array(
 				'title' => __( 'Export Orders Items', 'export-woocommerce' ),
-				'desc'  => __( 'Export orders items tool.', 'export-woocommerce' ),
+				'tab'   => __( 'Orders Items', 'export-woocommerce' ),
+				'desc'  => __( 'One row for each product in an order.', 'export-woocommerce' ),
 			),
 			'products'              => array(
 				'title' => __( 'Export Products', 'export-woocommerce' ),
-				'desc'  => __( 'Export products tool.', 'export-woocommerce' ),
+				'tab'   => __( 'Products', 'export-woocommerce' ),
+				'desc'  => __( 'One row for each product. Variations can have their own rows.', 'export-woocommerce' ),
 			),
 		);
+
+		/**
+		 * Filters the export tools.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param array $tools Tool ID => `title`, `tab` (short title), `desc` and optionally `section` (settings section).
+		 */
+		return apply_filters( 'alg_wc_export_tools', $tools );
 	}
 }
 
@@ -184,8 +152,8 @@ if ( ! function_exists( 'alg_wc_export_get_tool_button_html' ) ) {
 	 * @return string HTML of the tool button.
 	 */
 	function alg_wc_export_get_tool_button_html( $tool_id ) {
-		return '<a class="button-primary alg-button-export-tool-open" href="' . admin_url( 'admin.php?page=alg-wc-export-tools&alg_wc_export_tool=' ) . $tool_id . '">' .
-			__( 'Open Tool', 'export-woocommerce' ) .
+		return '<a class="button-primary alg-button-export-tool-open" href="' . admin_url( 'admin.php?page=wc-settings&tab=alg_wc_export&section=' ) . $tool_id . '">' .
+			__( 'Open', 'export-woocommerce' ) .
 		'</a>';
 	}
 }
@@ -210,6 +178,7 @@ if ( ! function_exists( 'alg_wc_export_get_table_html' ) ) {
 			'table_heading_type' => 'horizontal',
 			'columns_classes'    => array(),
 			'columns_styles'     => array(),
+			'escape'             => false,
 		);
 
 		$args = array_merge( $defaults, $args );
@@ -252,7 +221,7 @@ if ( ! function_exists( 'alg_wc_export_get_table_html' ) ) {
 				);
 
 				$html .= '<' . $th_or_td . $column_class . $column_style . '>';
-				$html .= $value;
+				$html .= ( $args['escape'] ? esc_html( alg_wc_export_to_string( $value ) ) : $value );
 				$html .= '</' . $th_or_td . '>';
 			}
 
@@ -284,7 +253,7 @@ if ( ! function_exists( 'alg_wc_export_get_order_item_product_input_fields' ) ) 
 		$is_wc_version_below_3 = version_compare( get_option( 'woocommerce_version', null ), '3.0.0', '<' );
 		$metadata              = ( $is_wc_version_below_3 ? $_order->has_meta( $item_id ) : $item->get_meta_data() );
 		if ( $metadata ) {
-			$sep3      = get_option( 'alg_export_csv_separator_3_orders', ', ' );
+			$sep3      = alg_wc_export_get_option( 'alg_export_csv_separator_3_orders', ', ' );
 			$meta_info = array();
 			foreach ( $metadata as $meta ) {
 				$_meta_key   = ( $is_wc_version_below_3 ? $meta['meta_key'] : $meta->key );
@@ -329,7 +298,7 @@ if ( ! function_exists( 'alg_wc_export_get_order_item_meta_info' ) ) {
 		$metadata              = ( $is_wc_version_below_3 ? $_order->has_meta( $item_id ) : $item->get_meta_data() );
 
 		if ( $metadata ) {
-			$sep3      = get_option( 'alg_export_csv_separator_3_orders', ', ' );
+			$sep3      = alg_wc_export_get_option( 'alg_export_csv_separator_3_orders', ', ' );
 			$meta_info = array();
 
 			foreach ( $metadata as $meta ) {
@@ -453,9 +422,9 @@ if ( ! function_exists( 'alg_wc_export_get_product_gallery_image_urls' ) ) {
 
 if ( ! function_exists( 'alg_wc_export_get_string_comma_replace' ) ) {
 	/**
-	 * Get string with commas replaced.
+	 * Get string with commas replaced. The option "Keep Commas" keeps them.
 	 *
-	 * @version 2.4.0
+	 * @version 3.0.0
 	 * @since   1.0.0
 	 *
 	 * @param string $str The input string.
@@ -466,7 +435,6 @@ if ( ! function_exists( 'alg_wc_export_get_string_comma_replace' ) ) {
 	 * @todo (dev) Placeholder.
 	 */
 	function alg_wc_export_get_string_comma_replace( $str = '', $del = ' | ' ) {
-		$str = str_replace( ',', $del, $str );
-		return $str;
+		return ( alg_wc_export_get_flag( 'alg_export_csv_standard' ) ? $str : str_replace( ',', $del, $str ) );
 	}
 }

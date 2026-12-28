@@ -2,7 +2,7 @@
 /**
  * Export WooCommerce - General Section Settings
  *
- * @version 2.4.0
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_General' ) ) :
 	/**
 	 * Alg_WC_Export_Settings_General class.
 	 *
-	 * @version 2.4.0
+	 * @version 3.0.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Export_Settings_General extends Alg_WC_Export_Settings_Section {
@@ -25,7 +25,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_General' ) ) :
 		/**
 		 * Constructor.
 		 *
-		 * @version 1.0.0
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 */
 		public function __construct() {
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_General' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 2.4.0
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 *
 		 * @todo (dev) Add link to tools Dashboard.
@@ -66,6 +66,29 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_General' ) ) :
 					'alg_wc_export_raw' => true,
 				),
 				array(
+					'title'    => __( 'Keep Commas', 'export-woocommerce' ),
+					'desc'     => __( 'Keep commas and separators in texts', 'export-woocommerce' ),
+					'desc_tip' => __( 'Puts such texts in quotes, so every program reads them correctly. When off, commas become spaces, as in versions before 3.0.0.', 'export-woocommerce' ),
+					'id'       => 'alg_export_csv_standard',
+					'default'  => alg_wc_export_get_flag_default(),
+					'type'     => 'checkbox',
+				),
+				array(
+					'title'    => __( 'Formula Protection', 'export-woocommerce' ),
+					'desc'     => __( 'Do not let texts run as formulas in a spreadsheet', 'export-woocommerce' ),
+					'desc_tip' => __( 'A customer can type a formula as a name. This puts an apostrophe before texts that start with =, +, - or @, also before phone numbers like +1 555 0100.', 'export-woocommerce' ),
+					'id'       => 'alg_export_csv_escape_formulas',
+					'default'  => alg_wc_export_get_flag_default(),
+					'type'     => 'checkbox',
+				),
+				array(
+					'title'    => __( 'Plain Text', 'export-woocommerce' ),
+					'desc'     => __( 'Remove HTML from names and descriptions', 'export-woocommerce' ),
+					'id'       => 'alg_export_strip_html',
+					'default'  => alg_wc_export_get_flag_default(),
+					'type'     => 'checkbox',
+				),
+				array(
 					'title'    => __( 'UTF-8 BOM', 'export-woocommerce' ),
 					'desc'     => __( 'Add', 'export-woocommerce' ),
 					'desc_tip' => __( 'Add UTF-8 BOM sequence.', 'export-woocommerce' ),
@@ -83,7 +106,7 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_General' ) ) :
 				),
 				array(
 					'title'    => __( 'User Capability', 'export-woocommerce' ),
-					'desc_tip' => __( 'Set required user capability for CSV and XML export. Leave blank if you want all users (including not logged) to be able to export the data (not recommended).', 'export-woocommerce' ),
+					'desc_tip' => __( 'Who can download the files. Leave blank for administrators only.', 'export-woocommerce' ),
 					'desc'     => (
 						sprintf(
 							/* translators: %s: default capability. */
@@ -253,19 +276,11 @@ if ( ! class_exists( 'Alg_WC_Export_Settings_General' ) ) :
 				),
 				array(
 					'title'    => __( 'AJAX Download', 'export-woocommerce' ),
-					'desc_tip' => __( 'Please use for heavy volume data. Currently, only Product CSV and Customers from Orders CSV support this.', 'export-woocommerce' ),
+					'desc_tip' => __( 'Makes the file in steps and shows the progress. Large exports do not stop halfway.', 'export-woocommerce' ),
 					'desc'     => __( 'Enable', 'export-woocommerce' ),
 					'type'     => 'checkbox',
 					'id'       => 'alg_wc_export_ajax_download',
-					'default'  => 'no',
-				),
-				array(
-					'title'    => __( 'Confirm HPOS enabled', 'export-woocommerce' ),
-					'desc_tip' => __( 'Order query differ based on HPOS enabled or not. If you find no order appear on export but store has order, please check with enabling this.', 'export-woocommerce' ),
-					'desc'     => __( 'Enable', 'export-woocommerce' ),
-					'type'     => 'checkbox',
-					'id'       => 'alg_wc_export_confirm_hpos',
-					'default'  => 'no',
+					'default'  => alg_wc_export_get_flag_default(),
 				),
 				array(
 					'type' => 'sectionend',

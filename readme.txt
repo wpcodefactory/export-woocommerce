@@ -2,44 +2,58 @@
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: woocommerce, export
 Tested up to: 7.2
-Stable tag: 2.4.5
+Stable tag: 3.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Advanced export tools for all your WooCommerce store data: Orders, Products Customers & More, export to XML or CSV in one click.
+Export WooCommerce products, orders, order items and customers to CSV or XML. Choose, order and rename the columns. Import products from CSV or XML.
 
 == Description ==
 
-Export ALL your WooCommerce store data to CSV or XML using this free plugin, export Products, Orders, Order Items, Customers, and Customers from Orders in single click.
+Export your WooCommerce store data to CSV or XML: products, orders, order items, customers, and customers from orders. Choose the columns, put them in your order, give them your names, preview the result and download the file.
 
-The plugin will allow you to choose from more 100 fields to include in your exported report, more than 30 unique field in each report to select from.
+**What you can export**
 
-Export & Download your reports to either CSV (with a custom separator of your choice) or XML, and with an easy-to-use interface, the plugin will show each report in a separate tab to have a better control on your reports.
+* **Products**: ID, name, SKU, prices, stock, images, categories, tags, attributes and more. Variations can have their own rows.
+* **Orders**: number, status, dates, totals, tax by rate, coupons, fees, refunds, transaction ID, payment and shipping method, billing and shipping details.
+* **Orders Items**: one row for each product in an order, with quantity, price and tax.
+* **Customers**: all users with the customer role.
+* **Customers from Orders**: everybody who ordered, guests included.
 
-Once you export your data to CSV, you can use your favorite sheets program (Excel or Google Sheets) to rename fields, change order, filter based on categories, tags, and more.
+**What you can do**
 
-**Plugin Main Features:**
+* Choose the columns of each export, drag them into order and rename them.
+* Filter by date range, order status and text.
+* Add your own custom fields as columns.
+* Preview the rows before you download.
+* Export big stores: files are made in steps, so the export does not stop halfway.
+* Remove HTML from texts, choose the CSV separator, and choose which user roles can export.
+* **Import products** from CSV or XML: products with the same ID or SKU are updated, others are added.
+* **Describe the export you need** in your own words, and the AI fills the form for you to check. Optional, off until you connect your site.
 
-With this plugin, you can do the following:
+**Pro version**
 
-* Export WooCommerce **Products**: Choose fields like Product ID, Name, SKU, Reg. Price, Sale Price, Image URL, Status, and more than 40 fields to show in your report.
-* Export WooCommerce **Orders**: Order ID, Number, Status, Dated, Time, Currency, Payment method, you name it, and the plugin will include it in your report.
-* Export WooCommerce **Orders Items**: Customized report for order items (other than Order report) that includes +40 to select from.
-* Export WooCommerce **Customers** (from WordPress users table): Export all your customers details in one report, ID, Email, Name (First & Last), Billing & shipping info and more.
-* Export WooCommerce **Customers from Orders**: Retrieve customers information from your orders with this customized report.
+[Export Products, Orders & Customers for WooCommerce Pro](https://wpfactory.com/item/export-woocommerce/) adds:
 
-**General Options** of the plugin include:
-
-* CSV custom separator.
-* CSV wrap.
-* UTF-8 BOM.
-* User capability.
-* Secondary separators.
+* Automatic exports: every hour, day, week or month, or when an order gets a status. Only new orders, if you like.
+* Sending by email, SFTP, FTP, webhook or private download link.
+* Invoice files for Xero and QuickBooks, and a tax summary by month, rate, country and payment method.
+* One file for each supplier, category, brand or country, each to its own email address.
+* A private live link for Google Sheets and Excel.
+* Excel files (XLSX).
+* Calculated columns: math, joined texts, conditions, date and number formats.
+* Export of the orders you pick in the orders list.
 
 = Feedback =
 * We are open to your suggestions and feedback.
 * Visit the [Export WooCommerce plugin page](https://wpfactory.com/item/export-woocommerce/).
 * Thank you for using or trying out one of our plugins!
+
+== External services ==
+
+This plugin can use WPFactory AI (https://ai.wpfactory.com), a service by WPFactory, for its AI feature, paid with WPFactory credits. Nothing is sent until a site administrator connects the site on the AI Credits screen with an email address and a 6-digit code sent to it. When connecting, the site address and that email address are sent. After that, the text of each AI request the plugin makes is sent when a user starts it; WPFactory AI passes it to Anthropic, its AI provider, to produce the answer. WPFactory AI keeps only numbers about each request (tokens, credits, time), never its content. Terms: https://wpfactory.com/terms-conditions/#wpfactory-ai Privacy: https://wpfactory.com/privacy-policy/#wpfactory-ai
+
+For "Describe the export you need", this plugin sends the text you typed and the names of the exports, fields, order statuses and date ranges. It never sends your orders, customers or products.
 
 == Screenshots ==
 
@@ -55,6 +69,33 @@ With this plugin, you can do the following:
 3. Start by visiting plugin settings at "WPFactory > Export".
 
 == Changelog ==
+
+= 3.0.0 - 28/12/2026 =
+* Feature - Orders, Orders Items, Customers from Orders - Status filter added.
+* Feature - All exports - Columns can be ordered and renamed.
+* Feature - Orders - Fields added: paid and completed dates, tax by rate, shipping tax, discount, coupons, fees, refunded total, total after refunds, transaction ID, customer ID, items with quantity.
+* Feature - "Describe the export you need" (AI, optional) added.
+* Feature - "Remove HTML" option added.
+* Feature - Wizard for each export: one step at a time.
+* Fix - Orders Items - The newest orders were missing in some exports.
+* Fix - Import - Products with the same ID or SKU are updated, no copies are made.
+* Fix - Import - Commas and names are kept.
+* Fix - CSV - Quotes, line breaks and formulas are written safely (on for new stores, optional for current ones).
+* Fix - XML - Control characters no longer break the file.
+* Fix - Links with only a named range (for example "last_month") used all dates.
+* Dev - Security - An empty "User Capability" now means administrators only.
+* Dev - Files are made in steps, in a protected folder, without PHP sessions.
+* Dev - One interface in WPFactory > Export, with one page for each export: columns, rows, preview and download together. WooCommerce > Export and old links open the same pages. Saved settings are kept.
+* Dev - Admin pages have a new look.
+* Dev - WPFactory AI - Library added (v1.8.0).
+* Pro - Feature - Saved and automatic exports, with a log.
+* Pro - Feature - Sending by email, SFTP, FTP, webhook and private link.
+* Pro - Feature - Xero, QuickBooks and Tax Summary exports, and a "Payment Fee" field.
+* Pro - Feature - One file for each supplier, category, brand or country.
+* Pro - Feature - Live link for Google Sheets and Excel.
+* Pro - Feature - Excel files are real XLSX files.
+* Pro - Feature - Calculated columns.
+* Pro - Feature - Export of picked orders from the orders list.
 
 = 2.4.5 - 16/12/2026 =
 * Fix - Security - Path traversal / arbitrary file write in the AJAX export temporary file path validation. Thanks to Miloslav Palik for reporting this issue.

@@ -2,7 +2,7 @@
 /**
  * Export WooCommerce - Exporter Products Class
  *
- * @version 2.4.1
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_Export_Products_Exporter' ) ) :
 	/**
 	 * Alg_WC_Export_Products_Exporter class.
 	 *
-	 * @version 2.4.1
+	 * @version 3.0.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Export_Products_Exporter {
@@ -139,221 +139,189 @@ if ( ! class_exists( 'Alg_WC_Export_Products_Exporter' ) ) :
 						break;
 				}
 			}
-			return implode( get_option( 'alg_export_csv_separator_2_products', '/' ), $all_variations_data );
+			return implode( alg_wc_export_get_option( 'alg_export_csv_separator_2_products', '/' ), $all_variations_data );
 		}
 
 		/**
-		 * Export products.
+		 * Get the columns of an export.
 		 *
-		 * @version 2.4.1
-		 * @since   1.0.0
+		 * @version 3.0.0
+		 * @since   3.0.0
 		 *
-		 * @param object $fields_helper Fields helper object.
-		 * @param bool   $attach_html   Whether to attach HTML.
-		 * @param int    $page          Current page number.
-		 * @param int    $start         Starting index.
-		 * @param bool   $is_ajax       Whether the request is an AJAX request.
+		 * @param string $tool_id Tool ID.
 		 *
-		 * @todo (dev) Export variations; `product-attributes` -> `( ! empty( $_product->get_attributes() ) ? serialize( $_product->get_attributes() ) : '' );`.
+		 * @return array List of columns, each with `id` and `title`.
 		 */
-		public function export_products( $fields_helper, $attach_html = false, $page = 1, $start = 0, $is_ajax = false ) {
-			// Time limit.
-			$time_limit = get_option( 'alg_wc_export_time_limit', -1 );
-			if ( -1 !== (int) $time_limit ) {
-				set_time_limit( $time_limit ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-			}
-
-			$is_prd_attr = false;
+		public function get_export_columns( $tool_id ) {
+			$helper  = alg_wc_export()->fields_helper;
+			$columns = array();
 
 			// Standard fields.
-			$all_fields        = $fields_helper->get_product_export_fields();
-			$fields_ids        = get_option( 'alg_export_products_fields', $fields_helper->get_product_export_default_fields_ids() );
-			$fields_ids_sorted = get_option( 'alg_export_products_fields_sorted', array() );
-
-			if ( ! empty( $fields_ids_sorted ) ) {
-				if ( false !== strpos( $fields_ids_sorted, ',' ) ) {
-					$fields_ids = explode( ',', $fields_ids_sorted );
-				} else {
-					$fields_ids = array( $fields_ids_sorted );
-				}
+			$fields             = alg_wc_export_get_columns( $tool_id, $helper->get_product_export_fields(), $helper->get_product_export_default_fields_ids() );
+			$do_add_attributes  = isset( $fields['product-attributes'] );
+			$has_variation_rows = ( 'yes' === alg_wc_export_get_option( 'alg_export_products_variation_newline', 'no' ) );
+			unset( $fields['product-attributes'] );
+			foreach ( $fields as $field_id => $title ) {
+				$columns[] = array(
+					'id'    => $field_id,
+					'title' => $title,
+				);
 			}
 
-			$titles = array();
-			foreach ( $fields_ids as $field_key => $field_id ) {
-				if ( 'product-attributes' === $field_id ) {
-					$is_prd_attr = true;
-					unset( $fields_ids[ $field_key ] );
-				} else {
-					$titles[] = $all_fields[ $field_id ];
-				}
-			}
-
-			// Variation product parent title.
-			$is_variation_newline = get_option( 'alg_export_products_variation_newline', 'no' );
-			if ( 'yes' === $is_variation_newline ) {
-				$titles[] = __( 'Parent SKU', 'export-woocommerce' );
+			// Variation product parent.
+			if ( $has_variation_rows ) {
+				$columns[] = array(
+					'id'    => 'parent-sku',
+					'title' => __( 'Parent SKU', 'export-woocommerce' ),
+				);
 			}
 
 			// Product attributes.
-			if ( $is_prd_attr ) {
-				$all_attributes = $fields_helper->get_product_export_attribute();
-				$attributes_ids = get_option( 'alg_export_products_attribute', array() );
-				foreach ( $attributes_ids as $attribute_id ) {
-					$titles[] = $all_attributes[ $attribute_id ];
+			if ( $do_add_attributes ) {
+				$all_attributes = $helper->get_product_export_attribute();
+				foreach ( (array) alg_wc_export_get_option( 'alg_export_products_attribute', array() ) as $attribute_id ) {
+					if ( isset( $all_attributes[ $attribute_id ] ) ) {
+						$columns[] = array(
+							'id'        => 'attribute-' . $attribute_id,
+							'title'     => $all_attributes[ $attribute_id ],
+							'attribute' => $attribute_id,
+						);
+					}
 				}
 			}
 
 			// Additional fields.
-			$total_number_additional_fields = get_option( 'alg_export_products_fields_additional_total_number', 1 );
-			for ( $i = 1; $i <= $total_number_additional_fields; $i++ ) {
-				if ( 'yes' === get_option( 'alg_export_products_fields_additional_enabled_' . $i, 'no' ) ) {
-					$titles[] = get_option( 'alg_export_products_fields_additional_title_' . $i, '' );
+			foreach ( alg_wc_export_get_meta_columns( $tool_id ) as $i => $column ) {
+				$columns[] = array(
+					'id'    => 'meta-' . $i,
+					'title' => $column['title'],
+					'meta'  => $column,
+				);
+			}
+
+			/**
+			 * Filters the columns of an export.
+			 *
+			 * @since 3.0.0
+			 *
+			 * @param array  $columns Columns: `id` and `title`.
+			 * @param string $tool_id Tool ID.
+			 */
+			return apply_filters( 'alg_wc_export_columns', $columns, $tool_id );
+		}
+
+		/**
+		 * Get a block of rows.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $tool_id Tool ID.
+		 * @param array  $columns Columns, see `get_export_columns()`.
+		 * @param int    $offset  Offset.
+		 * @param int    $limit   Number of products.
+		 * @param array  $state   Data that is kept between the blocks.
+		 *
+		 * @return array `rows`, `count` (products in this block, zero at the end) and `total` (all products).
+		 */
+		public function get_export_rows( $tool_id, $columns, $offset, $limit, &$state ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+			$args = array(
+				'post_type'      => 'product',
+				'post_status'    => 'any',
+				'posts_per_page' => $limit,
+				'orderby'        => 'ID',
+				'order'          => 'DESC',
+				'offset'         => $offset,
+				'fields'         => 'ids',
+			);
+
+			$date_query = alg_wc_export_get_date_query( $tool_id );
+			if ( ! empty( $date_query ) ) {
+				$args['date_query'] = $date_query;
+			}
+
+			/**
+			 * Filters the product query of an export.
+			 *
+			 * @since 3.0.0
+			 *
+			 * @param array  $args    Query arguments.
+			 * @param string $tool_id Tool ID.
+			 */
+			$query = new WP_Query( apply_filters( 'alg_wc_export_products_query_args', $args, $tool_id ) );
+
+			$is_variation_newline = alg_wc_export_get_option( 'alg_export_products_variation_newline', 'no' );
+
+			$rows = array();
+			foreach ( $query->posts as $product_id ) {
+				$product = wc_get_product( $product_id );
+				if ( ! $product ) {
+					continue;
+				}
+				$rows[] = $this->get_row( $tool_id, $columns, $product, null, $is_variation_newline );
+
+				// Variations on their own rows.
+				if ( 'yes' === $is_variation_newline && $product->is_type( 'variable' ) ) {
+					foreach ( $product->get_children() as $variation_id ) {
+						$variation = wc_get_product( $variation_id );
+						if ( $variation ) {
+							$rows[] = $this->get_row( $tool_id, $columns, $variation, $product, $is_variation_newline );
+						}
+					}
 				}
 			}
 
-			$data   = array();
-			$data[] = $titles;
-			if ( $page > 1 && $is_ajax ) {
-				$data = array();
-			}
+			return array(
+				'rows'  => $rows,
+				'count' => count( $query->posts ),
+				'total' => (int) $query->found_posts,
+			);
+		}
 
-			if ( $attach_html ) {
-				$block_size = get_option( 'alg_wc_export_wp_query_block_size', 1024 );
-				if ( $page <= 1 ) {
-					$offset = 0;
+		/**
+		 * Get one row.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string          $tool_id              Tool ID.
+		 * @param array           $columns              Columns.
+		 * @param WC_Product      $product              Product or variation.
+		 * @param WC_Product|null $parent_product       Parent product of a variation.
+		 * @param string          $is_variation_newline Whether variations have their own rows.
+		 *
+		 * @return array
+		 */
+		public function get_row( $tool_id, $columns, $product, $parent_product, $is_variation_newline ) {
+			$product_id = $product->get_id();
+			$row        = array();
+			foreach ( $columns as $column ) {
+				if ( 'parent-sku' === $column['id'] ) {
+					$row[] = ( $parent_product ? $parent_product->get_sku() : '' );
+				} elseif ( isset( $column['attribute'] ) ) {
+					$value = $product->get_attribute( wc_attribute_taxonomy_name( $column['attribute'] ) );
+					$row[] = alg_wc_export_get_string_comma_replace( ( ! empty( $value ) ? $value : '-' ) );
+				} elseif ( isset( $column['meta'] ) ) {
+					$row[] = ( '' !== $column['meta']['value'] ? get_post_meta( $product_id, $column['meta']['value'], true ) : '' );
 				} else {
-					$offset = ( $page - 1 ) * $block_size;
-				}
-			} else {
-				$offset     = 0;
-				$block_size = get_option( 'alg_wc_export_wp_query_block_size', 1024 );
-			}
-
-			if ( $is_ajax ) {
-				$offset = $start;
-			}
-
-			while ( true ) {
-				$args = array(
-					'post_type'      => 'product',
-					'post_status'    => 'any',
-					'posts_per_page' => $block_size,
-					'orderby'        => 'ID',
-					'order'          => 'DESC',
-					'offset'         => $offset,
-					'fields'         => 'ids',
-				);
-				$args = alg_wc_export_maybe_add_date_query( $args, 'product', true );
-
-				$loop = new WP_Query( $args );
-
-				if ( $is_ajax ) {
-					if ( ! $loop->have_posts() ) {
-						break;
-					}
-				}
-
-				if ( ! $attach_html ) {
-					if ( ! $loop->have_posts() ) {
-						break;
-					}
-				}
-
-				foreach ( $loop->posts as $product_id ) {
-					$_product = wc_get_product( $product_id );
-					if ( ! $_product ) {
-						continue;
-					}
-					$row = array();
-					foreach ( $fields_ids as $field_id ) {
-						$row[] = $this->get_field_value(
-							$field_id,
-							$_product,
-							$product_id,
-							$is_variation_newline
-						);
-					}
-
-					if ( 'yes' === $is_variation_newline ) {
-						$row[] = ''; // Parent SKU.
-					}
-
-					// Product attributes.
-					if ( $is_prd_attr ) {
-						foreach ( $attributes_ids as $attribute_id ) {
-							$txnm        = 'pa_' . $all_attributes[ $attribute_id ];
-							$pa_tax_name = apply_filters( 'sanitize_taxonomy_name', urldecode( sanitize_title( urldecode( $txnm ) ) ), $txnm );
-							$attr_val    = $_product->get_attribute( $pa_tax_name );
-							$row[]       = alg_wc_export_get_string_comma_replace( ( ! empty( $attr_val ) ? $attr_val : '-' ) );
-						}
-					}
-
-					// Additional fields.
-					for ( $i = 1; $i <= $total_number_additional_fields; $i++ ) {
-						if ( 'yes' === get_option( 'alg_export_products_fields_additional_enabled_' . $i, 'no' ) ) {
-							$additional_field_value = get_option( 'alg_export_products_fields_additional_value_' . $i, '' );
-							if ( '' !== (string) $additional_field_value ) {
-								$row[] = get_post_meta( $product_id, $additional_field_value, true );
-							} else {
-								$row[] = '';
-							}
-						}
-					}
-
-					$data[] = $row;
-
-					// Variation product data newline.
-					$variations = $_product->get_children();
-					if (
-						$variations &&
-						'yes' === $is_variation_newline &&
-						$_product->is_type( 'variable' )
-					) {
-						foreach ( $variations as $variation_id ) {
-							$variation = wc_get_product( $variation_id );
-							if ( ! $variation ) {
-								continue;
-							}
-							$row = array();
-							foreach ( $fields_ids as $field_id ) {
-								$row[] = $this->get_field_value(
-									$field_id,
-									$variation,
-									$variation_id,
-									$is_variation_newline
-								);
-							}
-							$row[]  = $_product->get_sku(); // Parent SKU.
-							$data[] = $row;
-						}
-					}
-				}
-				$offset += $block_size;
-				if ( $attach_html || $is_ajax ) {
-					break;
+					$row[] = $this->get_field_value( $column['id'], $product, $product_id, $is_variation_newline );
 				}
 			}
 
-			if ( $attach_html ) {
-				$output_html  = '';
-				$output_html .= '<div class="paginate-ajax-alg-preview">';
-				$output_html .= paginate_links(
-					array(
-						'total'   => $loop->max_num_pages,
-						'current' => $page,
-						'base'    => '#%#%', // will make hrefs like "#3".
-					)
-				);
-				$output_html .= '</div>';
-				$output_html .= (
-					is_array( $data ) ?
-					alg_wc_export_get_table_html( $data, array( 'table_class' => 'widefat striped' ) ) :
-					$data
-				);
-				return $output_html;
-			}
-
-			return $data;
+			/** This filter is documented in includes/exporters/class-alg-wc-export-orders-exporter.php */
+			return apply_filters(
+				'alg_wc_export_row',
+				$row,
+				$tool_id,
+				$columns,
+				array(
+					'object' => ( $parent_product ? $parent_product : $product ),
+					'item'   => $product,
+					'get'    => function ( $field_id ) use ( $product, $product_id, $is_variation_newline ) {
+						return $this->get_field_value( $field_id, $product, $product_id, $is_variation_newline );
+					},
+				)
+			);
 		}
 
 		/**
@@ -414,7 +382,7 @@ if ( ! class_exists( 'Alg_WC_Export_Products_Exporter' ) ) :
 					return $product_id;
 
 				case 'product-name':
-					return $product->get_title();
+					return alg_wc_export_clean_text( $product->get_title() );
 
 				case 'product-sku':
 					return $product->get_sku();
@@ -477,12 +445,12 @@ if ( ! class_exists( 'Alg_WC_Export_Products_Exporter' ) ) :
 				case 'product-short-description':
 					return (
 						! $product->is_type( 'variation' ) ?
-						alg_wc_export_get_string_comma_replace( $product->get_short_description(), '' ) :
+						alg_wc_export_get_string_comma_replace( alg_wc_export_clean_text( $product->get_short_description() ), '' ) :
 						''
 					);
 
 				case 'product-description':
-					return alg_wc_export_get_string_comma_replace( $product->get_description(), '' );
+					return alg_wc_export_get_string_comma_replace( alg_wc_export_clean_text( $product->get_description() ), '' );
 
 				case 'product-status':
 					return $product->get_status();
@@ -602,14 +570,14 @@ if ( ! class_exists( 'Alg_WC_Export_Products_Exporter' ) ) :
 				case 'product-categories':
 					return (
 						! $product->is_type( 'variation' ) ?
-						wp_strip_all_tags( wc_get_product_category_list( $product->get_id() ) ) :
+						alg_wc_export_clean_text( wp_strip_all_tags( wc_get_product_category_list( $product->get_id() ) ) ) :
 						''
 					);
 
 				case 'product-tags':
 					return (
 						! $product->is_type( 'variation' ) ?
-						wp_strip_all_tags( wc_get_product_tag_list( $product->get_id() ) ) :
+						alg_wc_export_clean_text( wp_strip_all_tags( wc_get_product_tag_list( $product->get_id() ) ) ) :
 						''
 					);
 
@@ -617,7 +585,7 @@ if ( ! class_exists( 'Alg_WC_Export_Products_Exporter' ) ) :
 					return wc_format_dimensions( $product->get_dimensions( false ) );
 
 				case 'product-formatted-name':
-					return $product->get_formatted_name();
+					return alg_wc_export_clean_text( $product->get_formatted_name() );
 
 				case 'product-availability':
 					$availability = $product->get_availability();
@@ -628,6 +596,17 @@ if ( ! class_exists( 'Alg_WC_Export_Products_Exporter' ) ) :
 					return $availability['class'];
 
 			}
+
+			/**
+			 * Filters the value of a field that was added with the filter `alg_wc_export_fields`.
+			 *
+			 * @since 3.0.0
+			 *
+			 * @param mixed      $value    Value.
+			 * @param string     $field_id Field ID.
+			 * @param WC_Product $product  Product.
+			 */
+			return apply_filters( 'alg_wc_export_product_field_value', '', $field_id, $product );
 		}
 	}
 
