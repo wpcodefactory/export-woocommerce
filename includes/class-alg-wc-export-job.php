@@ -139,7 +139,10 @@ if ( ! class_exists( 'Alg_WC_Export_Job' ) ) :
 			$state['total']   = $block['total'];
 			$state['rows']   += count( $block['rows'] );
 			$state['done']    = ( 0 === $block['count'] || $state['offset'] >= $block['total'] );
-			self::$current    = array();
+			if ( $state['done'] && '' !== (string) ( $state['args']['text'] ?? '' ) ) {
+				$state['rows'] = iterator_count( self::get_rows( $state ) ); // Only the rows that get into the file.
+			}
+			self::$current = array();
 			return $state;
 		}
 

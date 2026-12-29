@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Export Products, Orders & Customers for WooCommerce 3.0.0\n"
+"Project-Id-Version: Export Products, Orders & Customers for WooCommerce 3.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/export-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T09:02:40+00:00\n"
+"POT-Creation-Date: 2026-12-29T17:44:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: export-woocommerce\n"
@@ -255,7 +255,7 @@ msgid "The AI gets your text and the names of the fields, never your orders or c
 msgstr ""
 
 #: includes/class-alg-wc-export-ai.php:164
-#: includes/class-alg-wc-export-tool-page.php:270
+#: includes/class-alg-wc-export-tool-page.php:274
 #: includes/pro/class-alg-wc-export-pro-exports-page.php:483
 #: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:90
 #: includes/settings/class-alg-wc-export-settings-products.php:150
@@ -953,95 +953,99 @@ msgstr ""
 msgid "When You Open This Page"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:228
+#: includes/class-alg-wc-export-tool-page.php:230
 msgid "The dates and the file type that are chosen at the start. The dates are also used by links and programs that load this file without dates."
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:272
+#: includes/class-alg-wc-export-tool-page.php:231
+msgid "The dates and the file type that are chosen at the start. Links and programs that load this file without dates get all dates."
+msgstr ""
+
+#: includes/class-alg-wc-export-tool-page.php:276
 msgid "Your default dates"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:274
+#: includes/class-alg-wc-export-tool-page.php:278
 msgid "Custom dates"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:278
+#: includes/class-alg-wc-export-tool-page.php:282
 #: includes/pro/class-alg-wc-export-pro-exports-page.php:564
 msgid "Dates"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:285
+#: includes/class-alg-wc-export-tool-page.php:289
 #: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:111
 #: includes/settings/class-alg-wc-export-settings-products.php:171
 msgid "From"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:286
+#: includes/class-alg-wc-export-tool-page.php:290
 #: includes/pro/class-alg-wc-export-pro-exports-page.php:636
 #: includes/settings/class-alg-wc-export-settings-customers-from-orders.php:120
 #: includes/settings/class-alg-wc-export-settings-products.php:180
 msgid "To"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:287
+#: includes/class-alg-wc-export-tool-page.php:291
 #: includes/pro/class-alg-wc-export-pro-exports-page.php:571
 msgid "Only rows with this text"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:346
+#: includes/class-alg-wc-export-tool-page.php:353
 msgid "Choose the columns"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:347
+#: includes/class-alg-wc-export-tool-page.php:354
 msgid "Choose the rows"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:348
+#: includes/class-alg-wc-export-tool-page.php:355
 msgid "Check and download"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:360
+#: includes/class-alg-wc-export-tool-page.php:367
 msgid "Close Wizard"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:360
+#: includes/class-alg-wc-export-tool-page.php:367
 msgid "Open Wizard"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:386
+#: includes/class-alg-wc-export-tool-page.php:393
 msgid "More settings of this export"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:401
+#: includes/class-alg-wc-export-tool-page.php:408
 msgid "Preview"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:417
+#: includes/class-alg-wc-export-tool-page.php:424
 msgid "More options"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:422
+#: includes/class-alg-wc-export-tool-page.php:429
 #: includes/pro/class-alg-wc-export-pro-exports-page.php:780
 msgid "Back"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:423
+#: includes/class-alg-wc-export-tool-page.php:430
 msgid "Next"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:424
+#: includes/class-alg-wc-export-tool-page.php:431
 msgid "Save and Update Preview"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:424
+#: includes/class-alg-wc-export-tool-page.php:431
 msgid "Update Preview"
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:476
+#: includes/class-alg-wc-export-tool-page.php:483
 msgid "The settings of this export have been reset."
 msgstr ""
 
-#: includes/class-alg-wc-export-tool-page.php:477
+#: includes/class-alg-wc-export-tool-page.php:484
 msgid "Saved. The preview and the file use your choices, also next time."
 msgstr ""
 
@@ -1404,7 +1408,7 @@ msgid "Month"
 msgstr ""
 
 #: includes/pro/class-alg-wc-export-pro-accounting.php:194
-#: includes/pro/class-alg-wc-export-pro-exports.php:240
+#: includes/pro/class-alg-wc-export-pro-exports.php:241
 msgid "Country"
 msgstr ""
 
@@ -1444,19 +1448,19 @@ msgstr ""
 msgid "Payment Fees"
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-accounting.php:411
+#: includes/pro/class-alg-wc-export-pro-accounting.php:415
 msgid "Refund"
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-accounting.php:411
+#: includes/pro/class-alg-wc-export-pro-accounting.php:415
 msgid "Rounding"
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-accounting.php:484
+#: includes/pro/class-alg-wc-export-pro-accounting.php:488
 msgid "Guest"
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-accounting.php:622
+#: includes/pro/class-alg-wc-export-pro-accounting.php:626
 msgid "No tax"
 msgstr ""
 
@@ -1827,7 +1831,7 @@ msgid "You can use {store}, {name}, {date}, {rows}, {group} and {order} here and
 msgstr ""
 
 #: includes/pro/class-alg-wc-export-pro-exports-page.php:652
-#: includes/pro/class-alg-wc-export-pro-exports.php:896
+#: includes/pro/class-alg-wc-export-pro-exports.php:897
 msgid "Here is your export \"{name}\"."
 msgstr ""
 
@@ -2065,37 +2069,37 @@ msgstr ""
 msgid "Unknown action."
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-exports.php:228
+#: includes/pro/class-alg-wc-export-pro-exports.php:229
 msgid "Product category"
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-exports.php:230
+#: includes/pro/class-alg-wc-export-pro-exports.php:231
 msgid "Brand"
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-exports.php:237
+#: includes/pro/class-alg-wc-export-pro-exports.php:238
 msgid "Supplier or another custom field of the product"
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-exports.php:429
+#: includes/pro/class-alg-wc-export-pro-exports.php:430
 msgid "The run before this one is not finished."
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-exports.php:470
+#: includes/pro/class-alg-wc-export-pro-exports.php:471
 msgid "The export stopped before it was finished."
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-exports.php:689
+#: includes/pro/class-alg-wc-export-pro-exports.php:690
 msgid "other"
 msgstr ""
 
-#: includes/pro/class-alg-wc-export-pro-exports.php:784
+#: includes/pro/class-alg-wc-export-pro-exports.php:785
 #: includes/pro/class-alg-wc-export-pro-live-sheet.php:174
 msgid "This link is not valid any more."
 msgstr ""
 
 #. translators: %1$s: Store name, %2$s: Export name.
-#: includes/pro/class-alg-wc-export-pro-exports.php:1168
+#: includes/pro/class-alg-wc-export-pro-exports.php:1221
 #, php-format
 msgid "%1$s: the export \"%2$s\" failed"
 msgstr ""

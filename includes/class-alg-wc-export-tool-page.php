@@ -225,7 +225,11 @@ if ( ! class_exists( 'Alg_WC_Export_Tool_Page' ) ) :
 						unset( $field['desc'] );
 					} elseif ( false !== strpos( $id, '_filter_options' ) ) {
 						$field['title'] = __( 'When You Open This Page', 'export-woocommerce' );
-						$field['desc']  = __( 'The dates and the file type that are chosen at the start. The dates are also used by links and programs that load this file without dates.', 'export-woocommerce' );
+						$field['desc']  = (
+							'products' === $tool_id ?
+							__( 'The dates and the file type that are chosen at the start. The dates are also used by links and programs that load this file without dates.', 'export-woocommerce' ) :
+							__( 'The dates and the file type that are chosen at the start. Links and programs that load this file without dates get all dates.', 'export-woocommerce' )
+						);
 					}
 					$card  = array( array( 'type' => 'alg_wc_export_card_start' ), $field );
 					$count = 0;
@@ -308,7 +312,7 @@ if ( ! class_exists( 'Alg_WC_Export_Tool_Page' ) ) :
 				return 'custom';
 			}
 			$saved = array_filter( alg_wc_export_get_saved_date_range( $tool_id ) );
-			return ( ! empty( $saved ) && 'all_time' !== $range && ( 'products' === $tool_id || 'saved' === $range ) ? 'saved' : 'all_time' );
+			return ( ! empty( $saved ) && 'all_time' !== $range ? 'saved' : 'all_time' );
 		}
 
 		/**
@@ -330,7 +334,10 @@ if ( ! class_exists( 'Alg_WC_Export_Tool_Page' ) ) :
 			do_action( 'alg_wc_export_before_settings', $tool_id );
 
 			$range = $this->get_range( $tool_id );
-			$args  = array_filter(
+			if ( 'saved' === $range ) {
+				$_GET['range'] = $range; // The preview and the text about the dates use it too.
+			}
+			$args = array_filter(
 				array(
 					'start_date'                    => ( 'custom' === $range ? $this->pages->get_query_value( 'start_date' ) : '' ),
 					'end_date'                      => ( 'custom' === $range ? $this->pages->get_query_value( 'end_date' ) : '' ),

@@ -2,7 +2,7 @@
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: woocommerce, export
 Tested up to: 7.2
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,6 +69,12 @@ For "Describe the export you need", this plugin sends the text you typed and the
 3. Start by visiting plugin settings at "WPFactory > Export".
 
 == Changelog ==
+
+= 3.0.1 - 29/12/2026 =
+* Fix - Customers from Orders - The saved "Date Filter" is chosen when the page opens.
+* Pro - Fix - Saved exports - "Only rows with this text" - Rows are counted after the filter, and no file is sent when no row has the text.
+* Pro - Fix - Saved exports - "Only new orders" - Orders that the text filter left out are not marked as sent any more.
+* Pro - Fix - Saved exports - "Order statuses" now also work when no fields are ticked.
 
 = 3.0.0 - 28/12/2026 =
 * Feature - Orders, Orders Items, Customers from Orders - Status filter added.
